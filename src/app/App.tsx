@@ -3,7 +3,8 @@ import { FloatingNavbar } from '@/components/layout/FloatingNavbar';
 import { Footer } from '@/components/layout/Footer';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { HeroSection } from '@/features/hero/HeroSection';
-import { profileData } from '@/data/profileData';
+import { AboutSection } from '@/features/about/AboutSection';
+import { PortfolioSection } from '@/features/portfolio/PortfolioSection';
 
 export function App() {
   return (
@@ -13,28 +14,14 @@ export function App() {
 
       <main className="flex-1">
         <HeroSection />
-
-        <section id="about" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-24">
-          <SectionHeader
-            eyebrow="About Me"
-            title={profileData.aboutGreeting}
-            description={profileData.aboutParagraphs[0]}
-          />
-        </section>
-
-        <section id="portfolio" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-24">
-          <SectionHeader
-            eyebrow="Portfolio"
-            title="Karya & Pengalaman"
-            description="Bagian proyek, sertifikat, pencapaian, dan tech stack akan dibangun pada fase berikutnya."
-          />
-        </section>
+        <AboutSection />
+        <PortfolioSection />
 
         <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-24">
           <SectionHeader
             eyebrow="Contact"
             title="Hubungi & Komentar"
-            description="Form kontak dan kolom komentar real-time Supabase akan dibangun pada fase berikutnya."
+            description="Form kontak dan kolom komentar real-time Supabase akan dibangun pada Fase 5."
           />
         </section>
       </main>
