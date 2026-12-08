@@ -20,10 +20,9 @@ import {
 } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { techStackData } from '@/data/techStackData';
-import type { TechStackItem } from '@/types/portfolio.types';
 
 function renderSkillIcon(iconName: string) {
-  const cls = 'w-5 h-5 text-text-primary';
+  const cls = 'w-10 h-10 text-text-primary tech-icon-img';
   switch (iconName) {
     case 'Router':
       return <Router className={cls} />;
@@ -66,47 +65,50 @@ function renderSkillIcon(iconName: string) {
   }
 }
 
-const CATEGORIES: TechStackItem['category'][] = [
-  'Networking & Infrastructure',
-  'Web Development',
-  'Automation & Tools',
-];
-
 /**
- * My Tech Stack section matching ryhar.my.id grouped by domain.
+ * My Tech Stack section matching ryhar.my.id's infinite horizontal marquee scroll.
  */
 export function TechStackSection() {
+  const marqueeItems = [...techStackData, ...techStackData];
+
   return (
     <section
       id="techstack"
-      className="scroll-mt-20 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 bg-background border-t border-text-secondary/10"
+      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10 overflow-hidden"
     >
-      <SectionHeader eyebrow="Skills & Tools" title="My Tech Stack" />
+      <div className="px-6 md:px-12">
+        <SectionHeader eyebrow="Skills & Tools" title="My Tech Stack" />
+      </div>
 
-      <div className="flex flex-col gap-12">
-        {CATEGORIES.map((category) => {
-          const items = techStackData.filter((item) => item.category === category);
-          return (
-            <div key={category} className="space-y-5">
-              <h3 className="text-lg font-bold text-text-primary">{category}</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {items.map((tech) => (
-                  <div
-                    key={tech.id}
-                    className="flex items-center gap-3.5 p-4 rounded-2xl bg-thirdary/60 border border-text-secondary/15 hover:border-text-primary/40 hover:-translate-y-0.5 transition-all"
-                  >
-                    <div className="p-2.5 rounded-xl bg-background border border-text-secondary/15 shrink-0">
-                      {renderSkillIcon(tech.iconName)}
-                    </div>
-                    <span className="text-sm font-semibold text-text-primary leading-snug">
-                      {tech.name}
-                    </span>
-                  </div>
-                ))}
+      {/* Infinite Marquee Row */}
+      <div className="relative w-full overflow-hidden py-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-10"
+        />
+
+        <div className="flex gap-6 animate-infinite-scroll">
+          {marqueeItems.map((tech, index) => (
+            <div
+              key={`${tech.id}-${index}`}
+              className="w-40 sm:w-44 shrink-0 flex flex-col items-center justify-center p-6 bg-thirdary/20 hover:bg-thirdary/50 border border-text-secondary/10 hover:border-text-primary/50 rounded-2xl transition-all duration-300 hover:-translate-y-2"
+            >
+              <div className="w-12 h-12 mb-4 flex items-center justify-center pointer-events-none">
+                {renderSkillIcon(tech.iconName)}
               </div>
+              <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
+                {tech.name}
+              </span>
+              <span className="text-[10px] font-mono text-text-secondary text-center mt-1">
+                {tech.category}
+              </span>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

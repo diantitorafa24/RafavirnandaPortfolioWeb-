@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, FolderGit2 } from 'lucide-react';
 import type { ProjectItem } from '@/types/portfolio.types';
 
@@ -8,21 +9,37 @@ interface ProjectCardProps {
 }
 
 /**
- * Monochrome project card matching ryhar.my.id Selected Works grid.
+ * Selected Works card matching ryhar.my.id with diagonal shine overlay and 16:10 preview.
  */
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <article className="group bg-bg-project-card border border-text-secondary/15 hover:border-text-primary/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-5px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)]">
-      <div className="relative aspect-video bg-thirdary border-b border-text-secondary/10 overflow-hidden">
+    <motion.article
+      initial={{ opacity: 0, filter: 'blur(10px)', y: 40, scale: 0.95 }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6 }}
+      className="relative group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl"
+    >
+      {/* Diagonal glass shine sweep on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          background:
+            'linear-gradient(-45deg, hsla(0,0%,0%,0) 55%, rgba(255,255,255,0.14) 68%, hsla(0,0%,0%,0) 80%)',
+        }}
+      />
+
+      <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
         {!imgError ? (
           <img
             src={project.thumbnailUrl}
             alt={project.title}
             loading="lazy"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">
@@ -55,7 +72,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 rounded-lg bg-background border border-text-secondary/15 font-mono text-[11px] text-text-primary"
+                className="px-2.5 py-1 rounded-lg bg-thirdary/50 border border-text-secondary/10 font-mono text-[11px] text-text-primary"
               >
                 {tech}
               </span>
@@ -72,6 +89,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           </button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

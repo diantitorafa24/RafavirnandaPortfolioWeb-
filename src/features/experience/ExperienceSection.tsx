@@ -1,45 +1,47 @@
-import { Briefcase, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData } from '@/data/profileData';
 
 /**
- * Work Experience section matching ryhar.my.id's clean list layout.
+ * Work Experience section matching ryhar.my.id's signature group/list blur-dimming hover effect.
  */
 export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="scroll-mt-20 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 bg-background border-t border-text-secondary/10"
+      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10"
     >
-      <SectionHeader eyebrow="Career Path" title="Work Experience" />
+      <div className="px-6 md:px-12">
+        <SectionHeader eyebrow="Career Path" title="Work Experience" />
+      </div>
 
-      <div className="flex flex-col divide-y divide-text-secondary/15">
-        {profileData.experience.map((item) => (
-          <article
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col">
+        {profileData.experience.map((item, idx) => (
+          <motion.article
             key={item.id}
-            className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start group"
+            initial={{ opacity: 0, filter: 'blur(5px)', y: 40 }}
+            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: idx * 0.08 }}
+            className="group/item relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 p-6 md:p-8 -mx-6 md:-mx-8 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-40 group-hover/list:blur-[2px] hover:bg-text-secondary/5 hover:shadow-lg border border-transparent hover:border-text-secondary/10"
           >
-            <div className="lg:col-span-4 space-y-1.5">
-              <span className="font-mono text-xs font-semibold text-text-secondary">
+            <div className="md:col-span-1 pt-1 md:pt-2">
+              <span className="text-xs font-bold tracking-widest text-text-secondary uppercase">
                 {item.period}
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-text-primary group-hover:translate-x-1 transition-transform">
-                {item.role}
-              </h3>
-              <p className="text-sm font-semibold text-text-secondary flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 shrink-0" />
-                <span>{item.organization}</span>
-              </p>
-              <p className="text-xs text-text-secondary/80 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 shrink-0" />
-                <span>{item.location}</span>
-              </p>
             </div>
 
-            <div className="lg:col-span-8">
-              <ul className="space-y-2.5 text-sm sm:text-base text-text-secondary leading-relaxed">
+            <div className="md:col-span-3 flex flex-col">
+              <h4 className="text-2xl font-bold text-text-primary tracking-tight mb-1 transition-colors">
+                {item.role}
+              </h4>
+              <h5 className="text-sm font-bold text-text-secondary tracking-wide uppercase mb-6">
+                {item.organization} &bull; {item.location}
+              </h5>
+
+              <ul className="space-y-2 text-base text-text-secondary font-medium leading-relaxed mb-6">
                 {item.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
+                  <li key={point} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
                       className="w-1.5 h-1.5 rounded-full bg-text-primary mt-2.5 shrink-0"
@@ -49,7 +51,7 @@ export function ExperienceSection() {
                 ))}
               </ul>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

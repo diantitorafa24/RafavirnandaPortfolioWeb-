@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
 
 interface SectionHeaderProps {
@@ -7,17 +8,23 @@ interface SectionHeaderProps {
 }
 
 /**
- * Left-aligned editorial section header matching the clean monochrome layout.
+ * Left-aligned editorial section header with blur-reveal animation matching ryhar.my.id.
  */
 export function SectionHeader({ eyebrow, title, className }: SectionHeaderProps) {
   return (
-    <div className={cn('mb-12 md:mb-16 w-full text-left', className)}>
-      <p className="text-xs sm:text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-3">
+    <motion.div
+      initial={{ opacity: 0, filter: 'blur(10px)', y: -40, scale: 0.95 }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: 'easeOut' }}
+      className={cn('mb-16 md:mb-24 w-full text-left', className)}
+    >
+      <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">
         {eyebrow}
-      </p>
-      <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">
-        {title}
       </h2>
-    </div>
+      <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">
+        {title}
+      </h3>
+    </motion.div>
   );
 }

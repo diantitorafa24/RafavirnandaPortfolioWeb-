@@ -1,3 +1,4 @@
+import { Preloader } from '@/components/layout/Preloader';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/features/hero/HeroSection';
@@ -10,6 +11,7 @@ import { ContactSection } from '@/features/contact/ContactSection';
 export function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden flex flex-col bg-background text-text-primary">
+      <Preloader />
       <Navbar />
 
       <main className="flex-1">

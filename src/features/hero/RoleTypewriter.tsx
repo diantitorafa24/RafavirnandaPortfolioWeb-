@@ -5,7 +5,7 @@ interface RoleTypewriterProps {
 }
 
 /**
- * Cycles through role titles with a clean typing animation and blinking cursor.
+ * Cycles through role titles with a clean typing animation and ryhar.my.id cursor blink.
  */
 export function RoleTypewriter({ roles }: RoleTypewriterProps) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -45,13 +45,13 @@ export function RoleTypewriter({ roles }: RoleTypewriterProps) {
   const currentText = (roles[roleIndex] ?? '').slice(0, charCount);
 
   return (
-    <div className="relative min-h-[2rem] flex items-center">
+    <div className="relative min-h-[2rem]">
       <span className="text-text-primary text-xl md:text-2xl lg:text-3xl font-bold tracking-tight">
         {currentText}
       </span>
       <span
         aria-hidden="true"
-        className="text-text-secondary text-2xl lg:text-3xl font-light ml-0.5 animate-pulse"
+        className="animate-cursor text-text-secondary text-2xl lg:text-3xl font-light"
       >
         |
       </span>
