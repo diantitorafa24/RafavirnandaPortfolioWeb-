@@ -72,7 +72,7 @@ function LanyardFallbackCard() {
  */
 export function LanyardCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [cameraConfig, setCameraConfig] = useState({ y: 0.55, z: 8.0, fov: 35 });
+  const [cameraConfig, setCameraConfig] = useState({ y: 0.45, z: 7.2, fov: 35 });
 
   useEffect(() => {
     const el = containerRef.current;
@@ -81,11 +81,11 @@ export function LanyardCanvas() {
     const updateFromSize = (width: number, height: number) => {
       const aspect = width / Math.max(height, 1);
       if (width < 420 || aspect < 0.72) {
-        setCameraConfig({ y: 0.45, z: 10.0, fov: 36 });
+        setCameraConfig({ y: 0.4, z: 9.4, fov: 36 });
       } else if (aspect < 0.95) {
-        setCameraConfig({ y: 0.5, z: 8.8, fov: 35 });
+        setCameraConfig({ y: 0.45, z: 8.2, fov: 35 });
       } else {
-        setCameraConfig({ y: 0.55, z: 8.0, fov: 35 });
+        setCameraConfig({ y: 0.45, z: 7.2, fov: 35 });
       }
     };
 
@@ -130,10 +130,6 @@ export function LanyardCanvas() {
           </Suspense>
         </Canvas>
       </WebGLErrorBoundary>
-
-      <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 whitespace-nowrap">
-        Tarik &amp; ayunkan kartu ID
-      </p>
     </div>
   );
 }

@@ -5,7 +5,7 @@ interface RoleTypewriterProps {
 }
 
 /**
- * Cycles through role titles with a clean typing animation.
+ * Cycles through role titles with a clean typing animation and blinking cursor.
  * Falls back to static display when prefers-reduced-motion is enabled.
  */
 export function RoleTypewriter({ roles }: RoleTypewriterProps) {
@@ -46,12 +46,11 @@ export function RoleTypewriter({ roles }: RoleTypewriterProps) {
   const currentText = (roles[roleIndex] ?? '').slice(0, charCount);
 
   return (
-    <div className="flex items-center gap-2 font-mono text-sm sm:text-base text-blue-300 min-h-[1.75rem]">
-      <span className="text-slate-500">&gt;_</span>
+    <div className="flex items-center font-sans text-base sm:text-lg font-medium text-[#60A5FA] min-h-[1.75rem]">
       <span>{currentText}</span>
       <span
         aria-hidden="true"
-        className="inline-block w-0.5 h-4 bg-blue-400 animate-pulse"
+        className="inline-block w-[2px] h-5 ml-1 bg-[#60A5FA] animate-pulse"
       />
     </div>
   );
