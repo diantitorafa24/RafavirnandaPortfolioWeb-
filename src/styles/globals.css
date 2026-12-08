@@ -189,7 +189,7 @@
 }
 
 .hover-card-lift:hover {
-  transform: scale(1.02) translateY(-4px);
+  transform: scale(1.02) translateY(-4px) !important;
   box-shadow:
     0 20px 42px -12px rgba(15, 23, 42, 0.22),
     0 0 0 1px rgba(15, 23, 42, 0.14);
