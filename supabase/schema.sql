@@ -24,7 +24,11 @@ CREATE TABLE IF NOT EXISTS public.contact_messages (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- 3. Row Level Security (RLS)
+-- 3. Grant & Row Level Security (RLS)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT ON public.comments TO anon, authenticated;
+GRANT INSERT ON public.contact_messages TO anon, authenticated;
+
 ALTER TABLE public.comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
 
