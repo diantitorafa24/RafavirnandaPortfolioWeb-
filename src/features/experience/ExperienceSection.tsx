@@ -3,7 +3,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData } from '@/data/profileData';
 
 /**
- * Work Experience section matching ryhar.my.id's signature group/list blur-dimming hover effect.
+ * Work Experience section matching ryhar.my.id's exact typography,
+ * summary paragraph + skill pills, and group/list blur-dimming hover effect.
  */
 export function ExperienceSection() {
   return (
@@ -23,7 +24,7 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: idx * 0.08 }}
-            className="group/item relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 p-6 md:p-8 -mx-6 md:-mx-8 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-40 group-hover/list:blur-[2px] hover:bg-text-secondary/5 hover:shadow-lg border border-transparent hover:border-text-secondary/10"
+            className="group/item relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 p-6 md:p-8 -mx-6 md:-mx-8 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-40 group-hover/list:blur-[2px] hover:bg-text-secondary/5 hover:shadow-lg border border-transparent hover:border-text-secondary/15"
           >
             <div className="md:col-span-1 pt-1 md:pt-2">
               <span className="text-xs font-bold tracking-widest text-text-secondary uppercase">
@@ -32,24 +33,27 @@ export function ExperienceSection() {
             </div>
 
             <div className="md:col-span-3 flex flex-col">
-              <h4 className="text-2xl font-bold text-text-primary tracking-tight mb-1 transition-colors">
+              <h4 className="text-2xl font-bold text-text-primary tracking-tight mb-1 group-hover/item:translate-x-1 transition-transform duration-300">
                 {item.role}
               </h4>
               <h5 className="text-sm font-bold text-text-secondary tracking-wide uppercase mb-6">
                 {item.organization} &bull; {item.location}
               </h5>
 
-              <ul className="space-y-2 text-base text-text-secondary font-medium leading-relaxed mb-6">
-                {item.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-text-primary mt-2.5 shrink-0"
-                    />
-                    <span>{point}</span>
-                  </li>
+              <p className="text-base text-text-secondary font-medium leading-relaxed mb-6">
+                {item.summary}
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {item.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="text-xs font-bold bg-background md:bg-thirdary/80 text-text-primary px-3 py-1.5 rounded-lg border border-text-secondary/15 uppercase tracking-wider group-hover/item:bg-background group-hover/item:border-text-primary/30 transition-all duration-300"
+                  >
+                    {skill}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           </motion.article>
         ))}

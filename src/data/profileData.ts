@@ -20,7 +20,9 @@ export interface ExperienceItem {
   organization: string;
   location: string;
   period: string;
+  summary: string;
   highlights: string[];
+  skills: string[];
 }
 
 export interface ProfileData {
@@ -138,16 +140,17 @@ export const profileData: ProfileData = {
   experience: [
     {
       id: 'exp-noc-emp',
-      role: 'Network Operations Center (NOC) — Employment',
+      role: 'Network Operations Center (NOC)',
       organization: 'PT Digital Inovasi Solusi Asia (DISA)',
       location: 'Babelan – Bekasi',
       period: 'Oktober 2026 – Sekarang',
+      summary:
+        'Direkrut langsung oleh PT DISA setelah menyelesaikan program PKL untuk menjaga stabilitas jaringan pelanggan ISP, memantau anomali trafik melalui MikroTik Winbox, mengoordinasikan tiket gangguan dengan teknisi lapangan, serta merekapitulasi data ODP pelanggan aktif.',
       highlights: [
-        'Direkrut langsung oleh PT DISA setelah menyelesaikan program PKL.',
         'Monitoring stabilitas konektivitas jaringan pelanggan ISP via MikroTik Winbox.',
-        'Memantau log jaringan untuk mendeteksi anomali trafik dan status disconnect/reconnect.',
-        'Koordinasi tiket gangguan internet ke tim teknisi lapangan & rekapitulasi data ODP pelanggan.',
+        'Deteksi anomali trafik & status disconnect/reconnect serta koordinasi teknisi lapangan.',
       ],
+      skills: ['MikroTik RouterOS', 'Winbox', 'ISP Monitoring', 'ODP & ONT', 'Troubleshooting'],
     },
     {
       id: 'exp-noc-pkl',
@@ -155,23 +158,27 @@ export const profileData: ProfileData = {
       organization: 'PT Digital Inovasi Solusi Asia (DISA)',
       location: 'Babelan – Bekasi',
       period: 'Juli – September 2026',
+      summary:
+        'Menjalani Praktik Kerja Lapangan di divisi NOC dengan fokus pada pemantauan koneksi pelanggan berbasis ODP, pengecekan perangkat modem ONT, pemahaman topologi jaringan ISP (router, switch, ODP, ONT), serta praktik penarikan kabel UTP LAN, crimping RJ45, dan dasar FO splicing.',
       highlights: [
-        'Monitoring koneksi pelanggan via Winbox dan identifikasi pelanggan aktif berdasarkan ODP.',
-        'Memeriksa kondisi fisik modem ONT pelanggan dan mempelajari topologi jaringan ISP (router, switch, ODP, ONT).',
-        'Praktik penarikan kabel UTP LAN, crimping RJ45, dan dasar FO splicing.',
+        'Identifikasi pelanggan aktif berdasarkan ODP dan pemeriksaan kondisi fisik modem ONT.',
+        'Praktik penarikan kabel UTP LAN, crimping RJ45, dan dasar Fiber Optic splicing.',
       ],
+      skills: ['UTP & RJ45', 'Fiber Optic', 'Topologi ISP', 'Winbox', 'ONT Modem'],
     },
     {
       id: 'exp-field-projects',
-      role: 'Field Infrastructure & Server Migration Projects',
-      organization: 'Proyek Lapangan (OSAVE Tangerang, MDI TelkomInfra Jakarta, BIN)',
+      role: 'Field Infrastructure & Server Migration',
+      organization: 'Proyek Lapangan (MDI TelkomInfra • OSAVE • BIN)',
       location: 'Jakarta & Tangerang',
       period: 'Oktober 2026',
+      summary:
+        'Terlibat langsung dalam proyek instalasi infrastruktur jaringan dan server di lapangan, mencakup migrasi rak server MDI TelkomInfra di Jakarta, instalasi access point serta perakitan rack server OSAVE di Tangerang, hingga instalasi perangkat CCTV dan speaker pada proyek BIN.',
       highlights: [
-        'Migrasi Rak Server MDI TelkomInfra Jakarta (penarikan kabel, perakitan rack server, crimping LAN).',
-        'Instalasi Access Point dan perakitan rack server pada proyek OSAVE Tangerang (16–24 Oktober 2026).',
-        'Instalasi perangkat CCTV dan speaker pada proyek BIN (2–5 Oktober 2026).',
+        'Migrasi Rak Server MDI TelkomInfra Jakarta & perakitan rack server OSAVE Tangerang.',
+        'Instalasi Access Point, penarikan kabel jaringan, serta pemasangan CCTV & speaker.',
       ],
+      skills: ['Rack Server', 'Access Point', 'LAN Cabling', 'CCTV & Audio', 'Hardware Setup'],
     },
   ],
 };

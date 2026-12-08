@@ -76,17 +76,17 @@ export function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <a
               href="#projects"
-              className="cursor-pointer text-sm md:text-base font-bold bg-text-primary text-background px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:hover:shadow-[0_8px_30px_rgba(255,255,255,0.1)] transition-all duration-300 ease-out"
+              className="group cursor-pointer text-sm md:text-base font-bold bg-text-primary text-background px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_10px_30px_rgb(0,0,0,0.16)] dark:hover:shadow-[0_10px_30px_rgba(255,255,255,0.12)] transition-all duration-300 ease-out"
             >
               <span>Explore Work</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
             </a>
 
             <a
               href="#contacts"
-              className="cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] hover:bg-thirdary/40 transition-all duration-300 ease-out bg-background/50 backdrop-blur-sm shadow-[0_4px_10px_rgb(0,0,0,0.03)] dark:shadow-[0_4px_10px_rgba(255,255,255,0.02)]"
+              className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
               <span>Contact Me</span>
             </a>
           </div>
@@ -104,7 +104,7 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (${social.handle})`}
                   title={`${social.label} — ${social.handle}`}
-                  className="p-3 border border-text-secondary/20 rounded-xl hover:border-text-primary hover:bg-text-primary hover:text-background text-text-primary transition-all duration-300"
+                  className="p-3 glass-shard rounded-xl hover:border-text-primary hover:bg-text-primary hover:text-background text-text-primary hover:-translate-y-1 active:scale-95 transition-all duration-300"
                 >
                   {getSocialIcon(social.platform)}
                 </a>

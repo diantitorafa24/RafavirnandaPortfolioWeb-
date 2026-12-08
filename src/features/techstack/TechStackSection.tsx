@@ -130,18 +130,22 @@ export function TechStackSection() {
               </motion.div>
 
               <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full">
-                {items.map((tech) => (
-                  <div
+                {items.map((tech, itemIndex) => (
+                  <motion.div
                     key={tech.id}
-                    className="flex flex-col items-center justify-center p-5 glass-shard rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-text-primary/40 h-full"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.35, delay: itemIndex * 0.04 }}
+                    className="group flex flex-col items-center justify-center p-5 glass-shard rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-text-primary/50 hover:shadow-lg h-full"
                   >
-                    <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none">
+                    <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-300">
                       {renderSkillIcon(tech.iconName)}
                     </div>
                     <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
                       {tech.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>

@@ -22,13 +22,13 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       transition={{ duration: 0.6 }}
       className="relative group flex flex-col h-full glass-panel rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-text-primary/50"
     >
-      {/* Diagonal glass shine sweep on hover */}
+      {/* Animated diagonal glass shine sweep on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        className="pointer-events-none absolute inset-0 z-10 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"
         style={{
           background:
-            'linear-gradient(-45deg, hsla(0,0%,0%,0) 55%, rgba(255,255,255,0.14) 68%, hsla(0,0%,0%,0) 80%)',
+            'linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%)',
         }}
       />
 
@@ -82,10 +82,10 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-text-primary hover:opacity-75 transition-opacity"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-text-primary hover:opacity-80 transition-all"
           >
             <span>View Details</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </button>
         </div>
       </div>
