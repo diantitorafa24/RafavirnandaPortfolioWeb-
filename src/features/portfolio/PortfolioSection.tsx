@@ -25,7 +25,7 @@ export function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="portfolio" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 space-y-10">
+    <section id="portfolio" className="scroll-mt-24 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-20 sm:py-24 space-y-10">
       <SectionHeader
         eyebrow="Portfolio"
         title="Karya & Kompetensi"

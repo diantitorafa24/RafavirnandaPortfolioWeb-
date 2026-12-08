@@ -5,16 +5,16 @@ import { Physics } from '@react-three/rapier';
 import { LanyardCard3D } from './LanyardCard3D';
 import { profileData } from '@/data/profileData';
 
-function CameraRig({ z, fov }: { z: number; fov: number }) {
+function CameraRig({ y, z, fov }: { y: number; z: number; fov: number }) {
   const { camera } = useThree();
 
   useEffect(() => {
-    camera.position.set(0, 0.35, z);
+    camera.position.set(0, y, z);
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
-  }, [camera, z, fov]);
+  }, [camera, y, z, fov]);
 
   return null;
 }
@@ -72,7 +72,7 @@ function LanyardFallbackCard() {
  */
 export function LanyardCanvas() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [cameraConfig, setCameraConfig] = useState({ z: 7.8, fov: 34 });
+  const [cameraConfig, setCameraConfig] = useState({ y: 0.55, z: 8.0, fov: 35 });
 
   useEffect(() => {
     const el = containerRef.current;
@@ -80,13 +80,12 @@ export function LanyardCanvas() {
 
     const updateFromSize = (width: number, height: number) => {
       const aspect = width / Math.max(height, 1);
-      // Ensure both horizontal & vertical framing fit comfortably at any zoom level
       if (width < 420 || aspect < 0.72) {
-        setCameraConfig({ z: 9.8, fov: 36 });
+        setCameraConfig({ y: 0.45, z: 10.0, fov: 36 });
       } else if (aspect < 0.95) {
-        setCameraConfig({ z: 8.6, fov: 35 });
+        setCameraConfig({ y: 0.5, z: 8.8, fov: 35 });
       } else {
-        setCameraConfig({ z: 7.6, fov: 34 });
+        setCameraConfig({ y: 0.55, z: 8.0, fov: 35 });
       }
     };
 
@@ -105,21 +104,21 @@ export function LanyardCanvas() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[460px] sm:h-[540px] lg:h-[640px] select-none touch-none"
+      className="relative w-full h-[440px] sm:h-[520px] lg:h-[100dvh] select-none touch-none"
     >
       {/* Subtle spotlight behind the physical ID card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 m-auto w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/10 blur-[90px]"
+        className="pointer-events-none absolute inset-0 m-auto w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/12 blur-[100px]"
       />
 
       <WebGLErrorBoundary fallback={<LanyardFallbackCard />}>
         <Canvas
-          camera={{ position: [0, 0.35, cameraConfig.z], fov: cameraConfig.fov }}
+          camera={{ position: [0, cameraConfig.y, cameraConfig.z], fov: cameraConfig.fov }}
           dpr={[1, 2]}
           gl={{ alpha: true, antialias: true }}
         >
-          <CameraRig z={cameraConfig.z} fov={cameraConfig.fov} />
+          <CameraRig y={cameraConfig.y} z={cameraConfig.z} fov={cameraConfig.fov} />
           <ambientLight intensity={1.45} />
           <directionalLight position={[4, 6, 5]} intensity={1.9} color="#F8FAFC" />
           <directionalLight position={[-4, -2, 3]} intensity={0.85} color="#60A5FA" />

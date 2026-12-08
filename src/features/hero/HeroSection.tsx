@@ -25,31 +25,31 @@ function getSocialIcon(platform: SocialLink['platform']) {
 }
 
 /**
- * Hero section with editorial copy, role typewriter, CTAs, social links,
- * and the interactive 3D physics Lanyard ID Card.
+ * Full-viewport Hero section with fluid container sizing across all zoom levels,
+ * editorial copy, role typewriter, CTAs, and a top-anchored 3D Lanyard ID Card.
  */
 export function HeroSection() {
   return (
     <section
       id="home"
-      className="scroll-mt-24 min-h-[min(100dvh,880px)] max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-12 sm:pb-16 flex items-center"
+      className="scroll-mt-24 relative min-h-[100dvh] w-full flex items-center overflow-hidden"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left: Copy, CTAs & Find Me */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 pt-28 lg:pt-10 pb-4 lg:pb-10 space-y-6 z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-xs font-mono text-blue-300">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             <span>{profileData.fullName}</span>
           </div>
 
           <div className="space-y-3">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-bold leading-[1.08] tracking-tight bg-gradient-to-r from-blue-400 via-blue-200 to-white bg-clip-text text-transparent">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-bold leading-[1.08] tracking-tight bg-gradient-to-r from-blue-400 via-blue-200 to-white bg-clip-text text-transparent">
               {profileData.shortName}
             </h1>
             <RoleTypewriter roles={profileData.roles} />
           </div>
 
-          <p className="text-slate-400 text-base leading-relaxed max-w-xl">
+          <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
             {profileData.heroBio}
           </p>
 
@@ -91,11 +91,11 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Interactive 3D Lanyard ID Card */}
-        <div className="lg:col-span-6">
+        {/* Right: Full-height 3D Lanyard ID Card hanging from top edge */}
+        <div className="lg:col-span-6 pb-10 lg:pb-0">
           <Suspense
             fallback={
-              <div className="w-full h-[430px] sm:h-[500px] lg:h-[580px] flex items-center justify-center">
+              <div className="w-full h-[440px] sm:h-[520px] lg:h-[100dvh] flex items-center justify-center">
                 <div className="w-56 aspect-[2/3] rounded-2xl border border-white/10 bg-slate-900/40 flex items-center justify-center text-xs font-mono text-slate-500">
                   Memuat 3D Lanyard...
                 </div>
