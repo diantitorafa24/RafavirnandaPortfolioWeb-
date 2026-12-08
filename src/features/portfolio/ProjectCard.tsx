@@ -9,7 +9,7 @@ interface ProjectCardProps {
 }
 
 /**
- * Selected Works card matching ryhar.my.id with diagonal shine overlay and 16:10 preview.
+ * Selected Works card with slight zoom and monochrome silhouette shadow on hover.
  */
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false);
@@ -20,18 +20,8 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6 }}
-      className="relative group flex flex-col h-full glass-panel rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-text-primary/50"
+      className="relative group flex flex-col h-full glass-panel hover-card-lift rounded-2xl overflow-hidden"
     >
-      {/* Animated diagonal glass shine sweep on hover */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"
-        style={{
-          background:
-            'linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%)',
-        }}
-      />
-
       <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
         {!imgError ? (
           <img
@@ -39,7 +29,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             alt={project.title}
             loading="lazy"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">

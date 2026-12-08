@@ -31,7 +31,7 @@ export function AboutSection() {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[350px] lg:max-w-[450px] relative"
           >
-            <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group transition-all duration-500 hover:shadow-[0_20px_40px_-5px_rgb(0,0,0,0.15)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)] hover:-translate-y-1">
+            <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group hover-card-lift">
               {!imgError ? (
                 <img
                   src={profileData.avatarUrl}
@@ -90,7 +90,7 @@ export function AboutSection() {
               {education.map((edu) => (
                 <div
                   key={edu.id}
-                  className="p-4 rounded-2xl glass-shard flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="p-4 rounded-2xl glass-shard hover-card-lift flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div>
                     <p className="font-bold text-sm sm:text-base text-text-primary">
@@ -109,7 +109,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl glass-panel space-y-4">
+          <div className="p-6 rounded-2xl glass-panel hover-card-lift space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-widest text-text-secondary">
               Personal Details
             </h3>

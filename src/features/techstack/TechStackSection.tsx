@@ -137,7 +137,7 @@ export function TechStackSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: itemIndex * 0.04 }}
-                    className="group flex flex-col items-center justify-center p-5 glass-shard rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-text-primary/50 hover:shadow-lg h-full"
+                    className="group flex flex-col items-center justify-center p-5 glass-shard hover-card-lift rounded-2xl h-full"
                   >
                     <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-300">
                       {renderSkillIcon(tech.iconName)}

@@ -57,7 +57,7 @@ export function ContactSection() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-8"
         >
           {/* Bekasi Map Card */}
-          <div className="glass-panel rounded-3xl overflow-hidden h-[360px] lg:h-auto min-h-[360px] hover:border-text-primary/50 transition-colors duration-500 relative group">
+          <div className="glass-panel hover-card-lift rounded-3xl overflow-hidden h-[360px] lg:h-auto min-h-[360px] relative group">
             <div className="absolute top-4 left-4 z-10 bg-background/90 backdrop-blur-md px-4 py-2 rounded-xl border border-text-secondary/20 shadow-lg pointer-events-none flex items-center gap-2">
               <MapPin className="w-4 h-4 text-text-primary shrink-0" />
               <div>
@@ -82,7 +82,7 @@ export function ContactSection() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group glass-shard rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between hover:border-text-primary/50 transition-all duration-300"
+                className="group glass-shard hover-card-lift rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-text-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shrink-0">
@@ -101,7 +101,7 @@ export function ContactSection() {
 
         {/* Bottom Row: Supabase Contact Form + Real-Time Guestbook Comments */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 glass-panel rounded-2xl p-6 md:p-8 space-y-6">
+          <div className="lg:col-span-5 glass-panel hover-card-lift rounded-2xl p-6 md:p-8 space-y-6">
             <div className="space-y-1">
               <h3 className="text-xl font-bold text-text-primary">Send a Message</h3>
               <p className="text-sm text-text-secondary">
