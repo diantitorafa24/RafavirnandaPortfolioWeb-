@@ -8,7 +8,7 @@ import { ContactSection } from '@/features/contact/ContactSection';
 
 export function App() {
   return (
-    <div className="relative min-h-screen flex flex-col text-[#F8FAFC]">
+    <div className="relative min-h-screen overflow-x-hidden flex flex-col text-[#F8FAFC]">
       <CosmicBackground />
       <FloatingNavbar />
 

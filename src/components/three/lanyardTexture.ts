@@ -90,48 +90,48 @@ function drawCardFront(ctx: CanvasRenderingContext2D, portrait: HTMLImageElement
 
   // Giant bold DEVELOPER typography behind the subject
   ctx.fillStyle = '#0F172A';
-  ctx.font = '700 232px "Bebas Neue", sans-serif';
+  ctx.font = '700 220px "Bebas Neue", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
-  ctx.fillText(lanyard.heroWord, CARD_WIDTH / 2, 195);
+  ctx.fillText(lanyard.heroWord, CARD_WIDTH / 2, 185);
 
   // Decorative dark accent card on left behind portrait
   ctx.fillStyle = '#1E293B';
-  drawRoundedRect(ctx, 68, 430, 220, 300, 18);
+  drawRoundedRect(ctx, 64, 430, 180, 260, 18);
   ctx.fill();
   ctx.strokeStyle = 'rgba(59, 130, 246, 0.55)';
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(96, 476);
-  ctx.lineTo(256, 476);
+  ctx.moveTo(88, 472);
+  ctx.lineTo(220, 472);
   ctx.stroke();
   ctx.fillStyle = '#94A3B8';
-  ctx.font = '500 20px "JetBrains Mono", monospace';
+  ctx.font = '500 18px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
-  ctx.fillText('ID // 024', 96, 505);
+  ctx.fillText('ID // 024', 88, 502);
   ctx.fillStyle = '#60A5FA';
-  ctx.fillText('NET + WEB', 96, 540);
+  ctx.fillText('NET + WEB', 88, 536);
 
   // Vertical side label inside thin-bordered box
   ctx.save();
   ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
   ctx.lineWidth = 3;
-  drawRoundedRect(ctx, CARD_WIDTH - 134, 430, 66, 560, 12);
+  drawRoundedRect(ctx, CARD_WIDTH - 126, 420, 62, 580, 12);
   ctx.stroke();
-  ctx.translate(CARD_WIDTH - 101, 710);
+  ctx.translate(CARD_WIDTH - 95, 710);
   ctx.rotate(-Math.PI / 2);
   ctx.fillStyle = '#0F172A';
-  ctx.font = '600 24px "JetBrains Mono", monospace';
+  ctx.font = '600 22px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(lanyard.verticalLabel, 0, 0);
   ctx.restore();
 
   // Portrait layer (cutout PNG or framed photo fallback)
-  const px = 172;
-  const py = 330;
-  const pw = 680;
-  const ph = 780;
+  const px = 212;
+  const py = 385;
+  const pw = 600;
+  const ph = 640;
 
   if (portrait) {
     ctx.save();

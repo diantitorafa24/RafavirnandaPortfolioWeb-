@@ -1,8 +1,23 @@
-import { Component, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import * as THREE from 'three';
+import { Canvas, useThree } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { LanyardCard3D } from './LanyardCard3D';
 import { profileData } from '@/data/profileData';
+
+function CameraRig({ z, fov }: { z: number; fov: number }) {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    camera.position.set(0, 0.35, z);
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, z, fov]);
+
+  return null;
+}
 
 interface ErrorBoundaryProps {
   fallback: ReactNode;
@@ -52,43 +67,62 @@ function LanyardFallbackCard() {
 
 /**
  * Responsive Three.js + Rapier Physics canvas for the 3D Lanyard ID Card.
- * Adjusts camera distance on smaller viewports so the card is never clipped.
+ * Uses ResizeObserver on the container so the card scales cleanly across all
+ * screen sizes and browser zoom levels (e.g. 75%, 100%, 125%) without clipping.
  */
 export function LanyardCanvas() {
-  const [cameraZ, setCameraZ] = useState(8.5);
-  const [fov, setFov] = useState(32);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [cameraConfig, setCameraConfig] = useState({ z: 7.8, fov: 34 });
 
   useEffect(() => {
-    const updateCamera = () => {
-      const width = window.innerWidth;
-      if (width < 640) {
-        setCameraZ(10.8);
-        setFov(36);
-      } else if (width < 1024) {
-        setCameraZ(9.6);
-        setFov(34);
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateFromSize = (width: number, height: number) => {
+      const aspect = width / Math.max(height, 1);
+      // Ensure both horizontal & vertical framing fit comfortably at any zoom level
+      if (width < 420 || aspect < 0.72) {
+        setCameraConfig({ z: 9.8, fov: 36 });
+      } else if (aspect < 0.95) {
+        setCameraConfig({ z: 8.6, fov: 35 });
       } else {
-        setCameraZ(8.4);
-        setFov(32);
+        setCameraConfig({ z: 7.6, fov: 34 });
       }
     };
 
-    updateCamera();
-    window.addEventListener('resize', updateCamera);
-    return () => window.removeEventListener('resize', updateCamera);
+    updateFromSize(el.clientWidth, el.clientHeight);
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateFromSize(entry.contentRect.width, entry.contentRect.height);
+      }
+    });
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="relative w-full h-[430px] sm:h-[500px] lg:h-[580px] select-none touch-none">
+    <div
+      ref={containerRef}
+      className="relative w-full h-[460px] sm:h-[540px] lg:h-[640px] select-none touch-none"
+    >
+      {/* Subtle spotlight behind the physical ID card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 m-auto w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/10 blur-[90px]"
+      />
+
       <WebGLErrorBoundary fallback={<LanyardFallbackCard />}>
         <Canvas
-          camera={{ position: [0, 0.2, cameraZ], fov }}
+          camera={{ position: [0, 0.35, cameraConfig.z], fov: cameraConfig.fov }}
           dpr={[1, 2]}
           gl={{ alpha: true, antialias: true }}
         >
-          <ambientLight intensity={1.35} />
-          <directionalLight position={[4, 6, 5]} intensity={1.8} color="#F8FAFC" />
-          <directionalLight position={[-4, -2, 3]} intensity={0.75} color="#60A5FA" />
+          <CameraRig z={cameraConfig.z} fov={cameraConfig.fov} />
+          <ambientLight intensity={1.45} />
+          <directionalLight position={[4, 6, 5]} intensity={1.9} color="#F8FAFC" />
+          <directionalLight position={[-4, -2, 3]} intensity={0.85} color="#60A5FA" />
 
           <Suspense fallback={null}>
             <Physics gravity={[0, -32, 0]} timeStep={1 / 60}>

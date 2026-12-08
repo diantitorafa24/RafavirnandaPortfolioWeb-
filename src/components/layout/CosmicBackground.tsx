@@ -40,8 +40,8 @@ export function CosmicBackground() {
       Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: Math.random() * 1.1 + 0.35,
-        baseAlpha: Math.random() * 0.45 + 0.15,
+        radius: Math.random() * 1.3 + 0.45,
+        baseAlpha: Math.random() * 0.55 + 0.25,
         twinkleSpeed: Math.random() * 0.015 + 0.005,
         phase: Math.random() * Math.PI * 2,
       }));
@@ -60,7 +60,7 @@ export function CosmicBackground() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const starCount = width < 768 ? 45 : 85;
+      const starCount = width < 768 ? 55 : 110;
       stars = createStars(starCount);
     };
 
@@ -150,9 +150,17 @@ export function CosmicBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030712]">
       {/* Disciplined ambient radial orbs */}
-      <div className="absolute -top-40 -left-32 h-[480px] w-[480px] rounded-full bg-[#1E3A8A]/20 blur-[130px]" />
-      <div className="absolute top-[38%] -right-40 h-[520px] w-[520px] rounded-full bg-[#1E3A8A]/15 blur-[150px]" />
-      <div className="absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-blue-900/15 blur-[140px]" />
+      <div className="absolute -top-40 -left-32 h-[540px] w-[540px] rounded-full bg-[#1E3A8A]/25 blur-[130px]" />
+      <div className="absolute top-[30%] -right-40 h-[560px] w-[560px] rounded-full bg-[#1D4ED8]/15 blur-[150px]" />
+      <div className="absolute -bottom-48 left-1/3 h-[460px] w-[460px] rounded-full bg-blue-900/20 blur-[140px]" />
+      <div
+        className="absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(148, 163, 184, 0.9) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
 
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>

@@ -32,18 +32,18 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="scroll-mt-24 min-h-screen max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 flex items-center"
+      className="scroll-mt-24 min-h-[min(100dvh,880px)] max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-12 sm:pb-16 flex items-center"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
         {/* Left: Copy, CTAs & Find Me */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-xs font-mono text-blue-300">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-xs font-mono text-blue-300">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             <span>{profileData.fullName}</span>
           </div>
 
           <div className="space-y-3">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] tracking-tight bg-gradient-to-r from-blue-400 via-blue-200 to-white bg-clip-text text-transparent">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-bold leading-[1.08] tracking-tight bg-gradient-to-r from-blue-400 via-blue-200 to-white bg-clip-text text-transparent">
               {profileData.shortName}
             </h1>
             <RoleTypewriter roles={profileData.roles} />

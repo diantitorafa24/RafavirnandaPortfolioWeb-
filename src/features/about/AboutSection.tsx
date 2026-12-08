@@ -17,7 +17,7 @@ export function AboutSection() {
   const [hasDefaultImage, setHasDefaultImage] = useState(true);
 
   return (
-    <section id="about" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-24 space-y-16">
+    <section id="about" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 space-y-16">
       <SectionHeader
         eyebrow="About Me"
         title="Mengenal Lebih Dekat"
