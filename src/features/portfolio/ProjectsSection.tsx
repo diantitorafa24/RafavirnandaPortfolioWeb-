@@ -14,7 +14,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 bg-background border-t border-text-secondary/10"
+      className="scroll-mt-20 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 border-t border-text-secondary/10"
     >
       <SectionHeader eyebrow="Portfolio" title="Selected Works" />
 

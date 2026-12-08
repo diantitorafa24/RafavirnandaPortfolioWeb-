@@ -15,7 +15,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background overflow-hidden border-t border-text-secondary/10"
+      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default overflow-hidden border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
         <SectionHeader eyebrow="Discover" title="About Me" className="px-0" />
