@@ -11,7 +11,7 @@ interface ModalProps {
 }
 
 /**
- * Accessible modal dialog with Escape key handling, backdrop click dismiss, and body scroll lock.
+ * Accessible modal dialog with Escape key handling, backdrop dismiss, and scroll lock.
  */
 export function Modal({
   isOpen,
@@ -46,25 +46,25 @@ export function Modal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         className={cn(
-          'relative w-full bg-[#0B1120] border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col',
+          'relative w-full bg-background border border-text-secondary/20 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col',
           maxWidthClass
         )}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-          <h3 className="font-display text-lg sm:text-xl font-semibold text-slate-100 truncate pr-4">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-text-secondary/15">
+          <h3 className="text-lg sm:text-xl font-bold text-text-primary truncate pr-4">
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-thirdary transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

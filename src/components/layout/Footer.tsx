@@ -1,11 +1,13 @@
-import { ArrowUp, Github, Instagram, Linkedin, Mail, Music2 } from 'lucide-react';
+import { ArrowUp, Github, Instagram, MessageCircle, Music2 } from 'lucide-react';
 import { profileData, type SocialLink } from '@/data/profileData';
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#techstack', label: 'Tech Stack' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#contacts', label: 'Contacts' },
 ];
 
 function getSocialIcon(platform: SocialLink['platform']) {
@@ -16,15 +18,15 @@ function getSocialIcon(platform: SocialLink['platform']) {
       return <Instagram className="w-4 h-4" />;
     case 'TikTok':
       return <Music2 className="w-4 h-4" />;
-    case 'LinkedIn':
-      return <Linkedin className="w-4 h-4" />;
-    case 'Email':
-      return <Mail className="w-4 h-4" />;
+    case 'WhatsApp':
+      return <MessageCircle className="w-4 h-4" />;
+    default:
+      return null;
   }
 }
 
 /**
- * 3-column footer with brand summary, anchor navigation, social links, and Back to Top button.
+ * Minimalist 3-column footer matching ryhar.my.id with theme tokens and Back to Top.
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -34,31 +36,30 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#030712]/80 backdrop-blur-md">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-12">
+    <footer className="border-t border-text-secondary/15 bg-background">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Column 1: Brand summary */}
           <div className="space-y-3">
-            <p className="font-display text-lg font-bold tracking-tight text-slate-100">
-              {profileData.shortName}
+            <p className="text-xl font-black tracking-tighter text-text-primary">
+              {profileData.brandName}
+              <span className="text-text-secondary">.</span>
             </p>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
-              {profileData.roles.join(' & ')}. Membangun antarmuka web modern dan infrastruktur
-              jaringan yang terstruktur.
+            <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
+              NOC Engineer &amp; Web Developer. Fokus pada stabilitas jaringan ISP, pengembangan web
+              modern, dan automasi workflow.
             </p>
           </div>
 
-          {/* Column 2: Navigation */}
           <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500">
-              Navigasi
+            <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">
+              Navigation
             </p>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-slate-400 hover:text-blue-400 transition-colors"
+                    className="text-sm text-text-secondary hover:text-text-primary transition-colors"
                   >
                     {link.label}
                   </a>
@@ -67,10 +68,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Social media */}
           <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500">
-              Find Me
+            <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">
+              Connect
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
               {profileData.socialLinks.map((social) => (
@@ -80,7 +80,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (${social.handle})`}
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-white/10 text-slate-300 hover:text-white hover:border-blue-400/40 transition-colors text-xs"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-text-secondary/20 text-text-secondary hover:text-text-primary hover:border-text-primary transition-colors text-xs font-medium"
                 >
                   {getSocialIcon(social.platform)}
                   <span>{social.label}</span>
@@ -90,17 +90,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500 text-center sm:text-left">
+        <div className="mt-10 pt-6 border-t border-text-secondary/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-text-secondary text-center sm:text-left">
             &copy; {currentYear} {profileData.fullName}. All rights reserved.
           </p>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-800/80 border border-white/10 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
           >
-            <span>Kembali ke Atas</span>
+            <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

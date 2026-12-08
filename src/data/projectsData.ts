@@ -1,60 +1,83 @@
 import type { ProjectItem } from '@/types/portfolio.types';
 
 /**
- * Daftar proyek portfolio.
- * Silakan tambah atau ubah entri di array ini sesuai proyek nyata Anda.
+ * Daftar proyek pilihan dari CV & catatan pribadi Rafavirnanda.
  */
 export const projectsData: ProjectItem[] = [
   {
-    id: 'rafavirnanda-portfolio',
-    title: 'Personal Portfolio & 3D Lanyard',
+    id: 'cika-assistant',
+    title: 'CIKA – Chat Intelligence & Knowledge Assistant',
+    category: 'AI Chatbot',
+    status: 'In Progress',
     shortDescription:
-      'Website portfolio interaktif dengan kartu ID 3D berbasis fisika dan kolom komentar real-time.',
+      'Bot Telegram terintegrasi n8n untuk otomatisasi modul pembelajaran yang terhubung dengan database MySQL.',
     fullDescription:
-      'Dibangun menggunakan React, TypeScript, Tailwind CSS, dan React Three Fiber untuk menghadirkan kartu lanyard 3D yang bisa ditarik dan berayun secara realistis, serta terintegrasi dengan Supabase untuk form kontak dan buku tamu.',
+      'Asisten berbasis chat Telegram yang dirancang menggunakan workflow automation n8n dan database MySQL untuk membantu pengelolaan serta distribusi modul pembelajaran secara otomatis.',
     features: [
-      'Simulasi fisika tali dan kartu ID 3D interaktif',
-      'Komentar pengunjung real-time dengan upload foto profil maks. 5 MB',
-      'Form kontak dengan proteksi honeypot dan notifikasi status',
-      'Desain responsif untuk layar mobile hingga desktop',
+      'Integrasi Telegram Bot API dengan workflow n8n',
+      'Penyimpanan dan query modul pembelajaran pada MySQL',
+      'Alur respons otomatis untuk permintaan materi pengguna',
     ],
-    techStack: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Supabase'],
-    thumbnailUrl: '/images/projects/portfolio-3d.jpg',
+    techStack: ['n8n', 'Telegram Bot API', 'MySQL', 'REST API'],
+    thumbnailUrl: '/images/projects/cika-bot.jpg',
+    repoUrl: 'https://github.com/diantitorafa24',
+    year: '2026',
+  },
+  {
+    id: 'personal-portfolio-web',
+    title: 'Personal Portfolio Website',
+    category: 'Web Development',
+    status: 'In Progress',
+    shortDescription:
+      'Website portofolio responsif yang dibangun dengan stack web modern serta versi Laravel, Blade, Bootstrap 5, dan MySQL.',
+    fullDescription:
+      'Proyek pengembangan website portofolio pribadi untuk menampilkan profil, riwayat PKL/kerja NOC, daftar proyek, serta integrasi form kontak dan buku tamu.',
+    features: [
+      'Layout responsif untuk perangkat mobile dan desktop',
+      'Integrasi form kontak dan komentar pengunjung real-time',
+      'Struktur kode modular yang mudah dirawat',
+    ],
+    techStack: ['PHP', 'Laravel', 'Blade', 'Bootstrap 5', 'MySQL'],
+    thumbnailUrl: '/images/projects/portfolio-web.jpg',
     repoUrl: 'https://github.com/diantitorafa24/RafavirnandaPortfolioWeb-',
     year: '2026',
   },
   {
-    id: 'netmon-dashboard',
-    title: 'Network Monitoring & VLAN Manager',
+    id: 'disacloud-website',
+    title: 'DisaCloud Website Development',
+    category: 'Web Development',
+    status: 'Prototype',
     shortDescription:
-      'Dashboard pemantauan status perangkat jaringan lokal, latensi ICMP, dan dokumentasi alokasi VLAN.',
+      'Prototipe website layanan ISP dengan identitas visual soft blue & coral yang bersih dan informatif.',
     fullDescription:
-      'Aplikasi web internal untuk memantau ketersediaan router, switch, dan server lokal secara terpusat. Membantu administrator jaringan mencatat subnet, gateway, serta mendeteksi gangguan koneksi lebih cepat.',
+      'Perancangan antarmuka web prototipe untuk layanan internet service provider (ISP) dengan fokus pada keterbacaan paket layanan dan identitas visual modern.',
     features: [
-      'Pemantauan uptime host & latensi ping berkala',
-      'Tabel inventaris IP address dan pemetaan VLAN',
-      'Log insiden jaringan dengan filter status perangkat',
+      'Identitas visual soft blue & coral yang konsisten',
+      'Struktur halaman informasi layanan ISP dan kontak',
+      'Desain responsif untuk calon pelanggan',
     ],
-    techStack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Linux'],
-    thumbnailUrl: '/images/projects/network-monitor.jpg',
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap 5'],
+    thumbnailUrl: '/images/projects/disacloud.jpg',
     repoUrl: 'https://github.com/diantitorafa24',
-    year: '2025',
+    year: '2026',
   },
   {
-    id: 'mikrotik-hotspot-portal',
-    title: 'Captive Portal & Bandwidth Profiles',
+    id: 'n8n-workflow-automation',
+    title: 'n8n AI Workflow Automation',
+    category: 'Automation',
+    status: 'Prototype',
     shortDescription:
-      'Halaman login hotspot MikroTik responsif dengan manajemen profil bandwidth dan voucher.',
+      'Otomasi Telegram Bot yang terintegrasi langsung dengan Google Sheets dan Google Calendar.',
     fullDescription:
-      'Antarmuka captive portal ringan yang dirancang agar cepat dimuat pada perangkat mobile pengguna, lengkap dengan informasi paket akses dan halaman status koneksi aktif.',
+      'Sistem automasi alur kerja menggunakan n8n untuk menghubungkan perintah Telegram Bot dengan pencatatan spreadsheet dan penjadwalan agenda secara otomatis.',
     features: [
-      'UI login ringan dan responsif untuk perangkat mobile',
-      'Halaman status sesi aktif dan sisa kuota waktu',
-      'Integrasi konfigurasi profil user MikroTik RouterOS',
+      'Sinkronisasi data otomatis ke Google Sheets',
+      'Pembuatan dan pengingat jadwal melalui Google Calendar',
+      'Trigger instan berbasis Telegram Bot API',
     ],
-    techStack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'MikroTik'],
-    thumbnailUrl: '/images/projects/hotspot-portal.jpg',
+    techStack: ['n8n', 'Telegram Bot API', 'Google Sheets', 'JSON'],
+    thumbnailUrl: '/images/projects/n8n-automation.jpg',
     repoUrl: 'https://github.com/diantitorafa24',
-    year: '2024',
+    year: '2026',
   },
 ];

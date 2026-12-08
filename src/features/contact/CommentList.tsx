@@ -29,13 +29,12 @@ export function CommentList({
 }: CommentListProps) {
   if (!isConfigured) {
     return (
-      <div className="rounded-xl border border-dashed border-white/15 bg-slate-950/50 p-6 text-center space-y-1.5">
-        <p className="text-sm font-medium text-slate-200">Supabase Belum Terhubung</p>
-        <p className="text-xs text-slate-400">
-          Isi <code className="font-mono text-blue-300">VITE_SUPABASE_URL</code> dan{' '}
-          <code className="font-mono text-blue-300">VITE_SUPABASE_ANON_KEY</code> di file{' '}
-          <code className="font-mono text-slate-300">.env</code> untuk mengaktifkan komentar
-          real-time.
+      <div className="rounded-xl border border-dashed border-text-secondary/25 bg-background p-6 text-center space-y-1.5">
+        <p className="text-sm font-semibold text-text-primary">Supabase Belum Terhubung</p>
+        <p className="text-xs text-text-secondary">
+          Isi <code className="font-mono">VITE_SUPABASE_URL</code> dan{' '}
+          <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> di file{' '}
+          <code className="font-mono">.env</code> untuk mengaktifkan komentar real-time.
         </p>
       </div>
     );
@@ -43,8 +42,8 @@ export function CommentList({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-400">
-        <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+      <div className="flex items-center justify-center gap-2 py-10 text-sm text-text-secondary">
+        <Loader2 className="w-4 h-4 animate-spin" />
         <span>Memuat komentar...</span>
       </div>
     );
@@ -52,8 +51,8 @@ export function CommentList({
 
   if (error) {
     return (
-      <div className="rounded-xl border border-red-500/20 bg-red-950/20 p-6 text-center space-y-3">
-        <div className="flex items-center justify-center gap-2 text-red-300 text-sm">
+      <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-6 text-center space-y-3">
+        <div className="flex items-center justify-center gap-2 text-red-500 text-sm">
           <AlertCircle className="w-4 h-4" />
           <span>{error}</span>
         </div>
@@ -67,9 +66,11 @@ export function CommentList({
 
   if (comments.length === 0) {
     return (
-      <div className="rounded-xl border border-white/5 bg-slate-900/40 p-8 text-center space-y-2">
-        <MessageSquareOff className="w-6 h-6 text-slate-500 mx-auto" />
-        <p className="text-sm text-slate-400">Belum ada komentar. Jadilah yang pertama menulis!</p>
+      <div className="rounded-xl border border-text-secondary/10 bg-background p-8 text-center space-y-2">
+        <MessageSquareOff className="w-6 h-6 text-text-secondary mx-auto" />
+        <p className="text-sm text-text-secondary">
+          Belum ada komentar. Jadilah yang pertama menulis!
+        </p>
       </div>
     );
   }

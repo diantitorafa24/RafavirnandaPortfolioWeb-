@@ -8,7 +8,7 @@ interface ContactFormProps {
 }
 
 /**
- * Contact form ("Hubungi") with validation, hidden honeypot anti-spam, and submit feedback.
+ * Contact form with validation, hidden honeypot anti-spam, and submit feedback.
  */
 export function ContactForm({ onNotify }: ContactFormProps) {
   const {
@@ -26,11 +26,10 @@ export function ContactForm({ onNotify }: ContactFormProps) {
   } = useContactForm(onNotify);
 
   const inputClass =
-    'w-full bg-slate-950/70 border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors';
+    'w-full bg-background border border-text-secondary/20 focus:border-text-primary focus:outline-none rounded-xl px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary/60 transition-colors';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -44,7 +43,7 @@ export function ContactForm({ onNotify }: ContactFormProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="contact-name" className="block text-xs font-semibold text-text-primary">
           Nama
         </label>
         <input
@@ -57,11 +56,11 @@ export function ContactForm({ onNotify }: ContactFormProps) {
           onChange={(e) => setSenderName(e.target.value)}
           className={inputClass}
         />
-        {errors.senderName && <p className="text-xs text-red-400">{errors.senderName}</p>}
+        {errors.senderName && <p className="text-xs text-red-500">{errors.senderName}</p>}
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="contact-email" className="block text-xs font-semibold text-text-primary">
           Email
         </label>
         <input
@@ -74,11 +73,11 @@ export function ContactForm({ onNotify }: ContactFormProps) {
           onChange={(e) => setSenderEmail(e.target.value)}
           className={inputClass}
         />
-        {errors.senderEmail && <p className="text-xs text-red-400">{errors.senderEmail}</p>}
+        {errors.senderEmail && <p className="text-xs text-red-500">{errors.senderEmail}</p>}
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="contact-message" className="block text-xs font-semibold text-text-primary">
           Pesan
         </label>
         <textarea
@@ -91,10 +90,10 @@ export function ContactForm({ onNotify }: ContactFormProps) {
           onChange={(e) => setMessage(e.target.value)}
           className={`${inputClass} resize-none`}
         />
-        {errors.message && <p className="text-xs text-red-400">{errors.message}</p>}
+        {errors.message && <p className="text-xs text-red-500">{errors.message}</p>}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full py-3">
+      <Button type="submit" disabled={isSubmitting} className="w-full py-3.5">
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />

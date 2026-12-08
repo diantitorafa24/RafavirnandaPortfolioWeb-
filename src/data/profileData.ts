@@ -1,6 +1,6 @@
 export interface SocialLink {
   id: string;
-  platform: 'GitHub' | 'Instagram' | 'TikTok' | 'LinkedIn' | 'Email';
+  platform: 'GitHub' | 'Instagram' | 'TikTok' | 'WhatsApp' | 'Email';
   label: string;
   handle: string;
   url: string;
@@ -11,68 +11,79 @@ export interface EducationItem {
   institution: string;
   major: string;
   period: string;
-  description: string;
+  description?: string;
 }
 
 export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
+  location: string;
   period: string;
-  description: string;
+  highlights: string[];
 }
 
 export interface ProfileData {
+  brandName: string;
   fullName: string;
   shortName: string;
   roles: string[];
   heroBio: string;
-  aboutGreeting: string;
-  aboutParagraphs: string[];
-  lanyard: {
-    badgeRole: string;
-    heroWord: string;
-    verticalLabel: string;
-    footerMotto: string;
-    avatarCutoutUrl: string;
+  heroBadges: string[];
+  avatarUrl: string;
+  whoAmI: string;
+  myApproach: string;
+  personalDetails: {
+    fullName: string;
+    domicile: string;
+    email: string;
+    whatsapp: string;
+    whatsappUrl: string;
+    educationLevel: string;
+    status: string;
   };
-  aboutImages: {
-    defaultUrl: string;
-    hoverUrl: string;
-  };
+  interests: string[];
   socialLinks: SocialLink[];
   education: EducationItem[];
   experience: ExperienceItem[];
-  spotifyEmbedUrl: string;
-  ambientAudioUrl: string;
 }
 
 /**
- * Data profil utama pemilik portfolio.
- * Silakan sesuaikan nilai di file ini jika ingin memperbarui biodata, foto, atau tautan.
+ * Data profil pribadi Rafadiantito Yuga Virnanda (dari CV PDF & catatan profil MD).
  */
 export const profileData: ProfileData = {
+  brandName: 'Rafavirnanda',
   fullName: 'Rafadiantito Yuga Virnanda',
-  shortName: 'Rafavirnanda',
-  roles: ['Web Developer', 'Network Engineer'],
+  shortName: 'Rafa',
+  roles: ['NOC Engineer', 'Web Developer', 'Workflow Automation'],
   heroBio:
-    'Membangun aplikasi web yang rapi dan mengelola infrastruktur jaringan yang andal. Tertarik pada pengembangan antarmuka modern, sistem terdistribusi, dan otomasi jaringan.',
-  aboutGreeting: 'Halo, saya Rafavirnanda.',
-  aboutParagraphs: [
-    'Saya Rafadiantito Yuga Virnanda, seorang Web Developer dan Network Engineer yang fokus merancang antarmuka web yang cepat sekaligus memahami fondasi jaringan di baliknya.',
-    'Di luar menulis kode React dan TypeScript, saya sering bereksperimen dengan konfigurasi router, firewall, dan server Linux agar layanan tetap stabil dan aman.',
+    'Siswa kelas XII Rekayasa Perangkat Lunak (SMKN 6 Kota Bekasi) dengan pengalaman kerja nyata di divisi Network Operations Center (NOC) PT Digital Inovasi Solusi Asia (DISA). Fokus pada monitoring jaringan ISP, pengembangan web, dan automasi workflow.',
+  heroBadges: [
+    'NOC Engineer @ PT DISA',
+    'RPL — SMKN 6 Kota Bekasi',
+    'MikroTik • Laravel • n8n',
   ],
-  lanyard: {
-    badgeRole: 'WEB & NET',
-    heroWord: 'DEVELOPER',
-    verticalLabel: 'WEB & NETWORK ENG.',
-    footerMotto: 'Build clean. Route smart.',
-    avatarCutoutUrl: '/images/avatar-primary.png',
+  avatarUrl: '/images/avatar-about-default.jpg',
+  whoAmI:
+    'Saya adalah siswa kelas XII Rekayasa Perangkat Lunak di SMKN 6 Kota Bekasi yang memulai karier industri melalui program PKL di PT Digital Inovasi Solusi Asia (DISA), lalu direkrut langsung sebagai staff Network Operations Center (NOC) dengan izin resmi sekolah.',
+  myApproach:
+    'Saya menggabungkan ketelitian operasional jaringan ISP—mulai dari monitoring MikroTik Winbox hingga instalasi perangkat lapangan—dengan pengembangan web (PHP, Laravel, MySQL) dan automasi workflow berbasis n8n serta Telegram Bot API.',
+  personalDetails: {
+    fullName: 'Rafadiantito Yuga Virnanda',
+    domicile: 'Bekasi, Jawa Barat',
+    email: 'diantitorafa24@gmail.com',
+    whatsapp: '088976625331',
+    whatsappUrl: 'https://wa.me/6288976625331',
+    educationLevel: 'SMKN 6 Kota Bekasi (RPL, 2024–2027)',
+    status: 'Active — NOC Engineer & Student',
   },
-  aboutImages: {
-    defaultUrl: '/images/avatar-about-default.jpg',
-    hoverUrl: '/images/avatar-about-hover.jpg',
-  },
+  interests: [
+    'Network Engineering',
+    'Web Development',
+    'AI & Automation',
+    'Cybersecurity',
+    'Open Source',
+  ],
   socialLinks: [
     {
       id: 'github',
@@ -85,35 +96,82 @@ export const profileData: ProfileData = {
       id: 'instagram',
       platform: 'Instagram',
       label: 'Instagram',
-      handle: '@rafavirnanda',
-      url: 'https://instagram.com/',
+      handle: '@rafavirnanda_',
+      url: 'https://www.instagram.com/rafavirnanda_/',
     },
     {
       id: 'tiktok',
       platform: 'TikTok',
       label: 'TikTok',
-      handle: '@rafavirnanda',
-      url: 'https://tiktok.com/',
+      handle: '@rfayv_',
+      url: 'https://www.tiktok.com/@rfayv_',
+    },
+    {
+      id: 'whatsapp',
+      platform: 'WhatsApp',
+      label: 'WhatsApp',
+      handle: '088976625331',
+      url: 'https://wa.me/6288976625331',
     },
   ],
   education: [
     {
-      id: 'edu-1',
-      institution: 'Silakan isi nama institusi / sekolah / universitas',
-      major: 'Teknik Komputer & Jaringan / Informatika',
-      period: '2022 — Sekarang',
-      description: 'Fokus pada pengembangan aplikasi web dan administrasi jaringan komputer.',
+      id: 'edu-smk',
+      institution: 'SMK Negeri 6 Kota Bekasi',
+      major: 'Rekayasa Perangkat Lunak (RPL)',
+      period: '2024 – 2027',
+      description: 'Siswa Kelas XII Semester 1 dengan izin khusus sekolah untuk bekerja di industri ISP.',
+    },
+    {
+      id: 'edu-smp',
+      institution: 'SMP Negeri 8 Tambun Selatan',
+      major: 'Tambun Selatan, Bekasi',
+      period: '2021 – 2024',
+    },
+    {
+      id: 'edu-sd',
+      institution: 'SD Negeri Duren Jaya XII',
+      major: 'Bekasi',
+      period: '2016 – 2021',
     },
   ],
   experience: [
     {
-      id: 'exp-1',
-      role: 'Web Developer & Network Engineer',
-      organization: 'Freelance / Project Mandiri',
-      period: '2023 — Sekarang',
-      description: 'Merancang website modern berbasis React/TypeScript serta menangani setup jaringan lokal dan server.',
+      id: 'exp-noc-emp',
+      role: 'Network Operations Center (NOC) — Employment',
+      organization: 'PT Digital Inovasi Solusi Asia (DISA)',
+      location: 'Babelan – Bekasi',
+      period: 'Oktober 2026 – Sekarang',
+      highlights: [
+        'Direkrut langsung oleh PT DISA setelah menyelesaikan program PKL.',
+        'Monitoring stabilitas konektivitas jaringan pelanggan ISP via MikroTik Winbox.',
+        'Memantau log jaringan untuk mendeteksi anomali trafik dan status disconnect/reconnect.',
+        'Koordinasi tiket gangguan internet ke tim teknisi lapangan & rekapitulasi data ODP pelanggan.',
+      ],
+    },
+    {
+      id: 'exp-noc-pkl',
+      role: 'Network Operations Center (NOC) Intern — PKL',
+      organization: 'PT Digital Inovasi Solusi Asia (DISA)',
+      location: 'Babelan – Bekasi',
+      period: 'Juli – September 2026',
+      highlights: [
+        'Monitoring koneksi pelanggan via Winbox dan identifikasi pelanggan aktif berdasarkan ODP.',
+        'Memeriksa kondisi fisik modem ONT pelanggan dan mempelajari topologi jaringan ISP (router, switch, ODP, ONT).',
+        'Praktik penarikan kabel UTP LAN, crimping RJ45, dan dasar FO splicing.',
+      ],
+    },
+    {
+      id: 'exp-field-projects',
+      role: 'Field Infrastructure & Server Migration Projects',
+      organization: 'Proyek Lapangan (OSAVE Tangerang, MDI TelkomInfra Jakarta, BIN)',
+      location: 'Jakarta & Tangerang',
+      period: 'Oktober 2026',
+      highlights: [
+        'Migrasi Rak Server MDI TelkomInfra Jakarta (penarikan kabel, perakitan rack server, crimping LAN).',
+        'Instalasi Access Point dan perakitan rack server pada proyek OSAVE Tangerang (16–24 Oktober 2026).',
+        'Instalasi perangkat CCTV dan speaker pada proyek BIN (2–5 Oktober 2026).',
+      ],
     },
   ],
-  spotifyEmbedUrl: '',
-  ambientAudioUrl: '/audio/ambient-space.mp3',
 };

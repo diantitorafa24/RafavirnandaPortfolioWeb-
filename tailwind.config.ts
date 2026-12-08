@@ -1,30 +1,23 @@
 import type { Config } from 'tailwindcss';
 
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        cosmic: {
-          primary: '#030712',
-          secondary: '#070D1F',
-          surface: 'rgba(15, 23, 42, 0.65)',
-          hover: 'rgba(30, 41, 59, 0.75)',
-        },
-        accent: {
-          primary: '#3B82F6',
-          bright: '#60A5FA',
-        },
-        card: {
-          cream: '#F3EDE2',
-          ink: '#0F172A',
-          stripe: '#1E293B',
-        },
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        thirdary: 'var(--thirdary)',
+        'text-primary': 'var(--text-primary)',
+        'text-secondary': 'var(--text-secondary)',
+        'button-hover': 'var(--button-hover)',
+        'bg-project-card': 'var(--bg-project-card)',
+        'text-project-card': 'var(--text-project-card)',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        lanyard: ['"Bebas Neue"', 'sans-serif'],
+        sans: ['"Poppins"', 'sans-serif'],
+        display: ['"Poppins"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },

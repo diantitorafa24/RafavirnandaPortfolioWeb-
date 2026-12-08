@@ -27,22 +27,19 @@ export function CommentSection({ onNotify }: CommentSectionProps) {
   } = useComments();
 
   return (
-    <div className="bg-[#0B1120]/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-400">
-            <MessageSquare className="w-5 h-5" />
-          </div>
-          <h3 className="font-display text-xl font-semibold text-slate-100">
-            Komentar{' '}
-            <span className="font-mono text-sm text-blue-400">({totalCount})</span>
-          </h3>
+    <div className="bg-thirdary/60 border border-text-secondary/15 rounded-2xl p-6 md:p-8 space-y-6">
+      <div className="flex items-center gap-3">
+        <div className="p-2.5 rounded-xl bg-background border border-text-secondary/15 text-text-primary">
+          <MessageSquare className="w-5 h-5" />
         </div>
+        <h3 className="text-xl font-bold text-text-primary">
+          Komentar <span className="font-mono text-sm text-text-secondary">({totalCount})</span>
+        </h3>
       </div>
 
       <CommentForm isSubmitting={isSubmitting} onSubmit={submitComment} onNotify={onNotify} />
 
-      <div className="pt-4 border-t border-white/10">
+      <div className="pt-4 border-t border-text-secondary/15">
         <CommentList
           comments={comments}
           hasMore={hasMore}

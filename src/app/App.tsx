@@ -1,21 +1,23 @@
-import { CosmicBackground } from '@/components/layout/CosmicBackground';
-import { FloatingNavbar } from '@/components/layout/FloatingNavbar';
+import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { AboutSection } from '@/features/about/AboutSection';
-import { PortfolioSection } from '@/features/portfolio/PortfolioSection';
+import { ExperienceSection } from '@/features/experience/ExperienceSection';
+import { TechStackSection } from '@/features/techstack/TechStackSection';
+import { ProjectsSection } from '@/features/portfolio/ProjectsSection';
 import { ContactSection } from '@/features/contact/ContactSection';
 
 export function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden flex flex-col text-[#F8FAFC]">
-      <CosmicBackground />
-      <FloatingNavbar />
+    <div className="relative min-h-screen overflow-x-hidden flex flex-col bg-background text-text-primary">
+      <Navbar />
 
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
-        <PortfolioSection />
+        <ExperienceSection />
+        <TechStackSection />
+        <ProjectsSection />
         <ContactSection />
       </main>
 

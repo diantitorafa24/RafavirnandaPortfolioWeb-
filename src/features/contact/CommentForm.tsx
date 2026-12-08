@@ -85,12 +85,12 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
   };
 
   const inputClass =
-    'w-full bg-slate-950/70 border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors';
+    'w-full bg-background border border-text-secondary/20 focus:border-text-primary focus:outline-none rounded-xl px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary/60 transition-colors';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5">
-        <label htmlFor="comment-author" className="block text-xs font-medium text-slate-300">
+        <label htmlFor="comment-author" className="block text-xs font-semibold text-text-primary">
           Nama
         </label>
         <input
@@ -107,10 +107,10 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <label htmlFor="comment-content" className="block text-xs font-medium text-slate-300">
+          <label htmlFor="comment-content" className="block text-xs font-semibold text-text-primary">
             Komentar
           </label>
-          <span className="font-mono text-[11px] text-slate-500">{content.length}/500</span>
+          <span className="font-mono text-[11px] text-text-secondary">{content.length}/500</span>
         </div>
         <textarea
           id="comment-content"
@@ -124,22 +124,23 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
         />
       </div>
 
-      {/* Optional Profile Photo Upload */}
       <div className="space-y-1.5">
-        <span className="block text-xs font-medium text-slate-300">Foto Profil (Opsional)</span>
+        <span className="block text-xs font-semibold text-text-primary">
+          Foto Profil (Opsional)
+        </span>
         {!avatarFile || !previewUrl ? (
           <label
             htmlFor="comment-avatar-upload"
-            className="flex items-center gap-3.5 border border-dashed border-white/15 hover:border-blue-400/50 rounded-xl p-4 cursor-pointer bg-slate-950/40 transition-colors"
+            className="flex items-center gap-3.5 border border-dashed border-text-secondary/30 hover:border-text-primary rounded-xl p-4 cursor-pointer bg-background transition-colors"
           >
-            <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-400/20 text-blue-400 shrink-0">
+            <div className="p-2.5 rounded-lg bg-thirdary border border-text-secondary/15 text-text-primary shrink-0">
               <ImagePlus className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-medium text-slate-200">
+              <p className="text-xs sm:text-sm font-semibold text-text-primary">
                 Pilih Foto Profil (Opsional)
               </p>
-              <p className="text-[11px] text-slate-500">JPG, PNG, WEBP &bull; Maks. 5 MB</p>
+              <p className="text-[11px] text-text-secondary">JPG, PNG, WEBP &bull; Maks. 5 MB</p>
             </div>
             <input
               ref={fileInputRef}
@@ -151,16 +152,18 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
             />
           </label>
         ) : (
-          <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-white/10 bg-slate-950/60">
+          <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-text-secondary/20 bg-background">
             <div className="flex items-center gap-3 min-w-0">
               <img
                 src={previewUrl}
                 alt="Preview foto profil"
-                className="w-12 h-12 rounded-full object-cover border border-white/15 shrink-0"
+                className="w-12 h-12 rounded-full object-cover border border-text-secondary/20 shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-xs font-medium text-slate-200 truncate">{avatarFile.name}</p>
-                <p className="font-mono text-[11px] text-slate-400">
+                <p className="text-xs font-semibold text-text-primary truncate">
+                  {avatarFile.name}
+                </p>
+                <p className="font-mono text-[11px] text-text-secondary">
                   {formatFileSize(avatarFile.size)}
                 </p>
               </div>
@@ -169,16 +172,16 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
               type="button"
               onClick={clearAvatar}
               aria-label="Hapus foto profil"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-thirdary transition-colors shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
-        {fileError && <p className="text-xs text-red-400">{fileError}</p>}
+        {fileError && <p className="text-xs text-red-500">{fileError}</p>}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full py-3">
+      <Button type="submit" disabled={isSubmitting} className="w-full py-3.5">
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />

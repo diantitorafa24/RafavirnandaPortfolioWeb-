@@ -6,7 +6,8 @@ import { FindMeCardList } from './FindMeCardList';
 import { CommentSection } from './CommentSection';
 
 /**
- * Contact & Visitor Comments section in a 2-column desktop layout.
+ * Contact & Guestbook section matching ryhar.my.id monochrome aesthetic
+ * with Supabase-backed contact form and real-time visitor comments.
  */
 export function ContactSection() {
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -20,20 +21,19 @@ export function ContactSection() {
   }, []);
 
   return (
-    <section id="contact" className="scroll-mt-24 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 py-20 sm:py-24 space-y-12">
-      <SectionHeader
-        eyebrow="Contact"
-        title="Terhubung & Buku Tamu"
-        description="Kirim pesan langsung untuk kolaborasi, atau tinggalkan komentar di buku tamu pengunjung."
-      />
+    <section
+      id="contacts"
+      className="scroll-mt-20 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 bg-background border-t border-text-secondary/10"
+    >
+      <SectionHeader eyebrow="Get In Touch" title="Contact Me" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Hubungi & Find Me */}
-        <div className="lg:col-span-5 bg-[#0B1120]/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+        {/* Left Column: Contact Form & Find Me */}
+        <div className="lg:col-span-5 bg-thirdary/60 border border-text-secondary/15 rounded-2xl p-6 md:p-8 space-y-6">
           <div className="space-y-1">
-            <h3 className="font-display text-xl font-semibold text-slate-100">Hubungi</h3>
-            <p className="text-sm text-slate-400">
-              Punya pertanyaan atau tawaran proyek? Silakan kirim pesan di bawah.
+            <h3 className="text-xl font-bold text-text-primary">Send a Message</h3>
+            <p className="text-sm text-text-secondary">
+              Punya pertanyaan, kebutuhan jaringan, atau tawaran proyek? Silakan kirim pesan di bawah.
             </p>
           </div>
 
@@ -41,7 +41,7 @@ export function ContactSection() {
           <FindMeCardList />
         </div>
 
-        {/* Right Column: Komentar (N) */}
+        {/* Right Column: Guestbook / Komentar (N) */}
         <div className="lg:col-span-7">
           <CommentSection onNotify={handleNotify} />
         </div>

@@ -1,8 +1,8 @@
-export type PortfolioTab = 'projects' | 'certificates' | 'achievements' | 'tech-stack';
-
 export interface ProjectItem {
   id: string;
   title: string;
+  category: string;
+  status: string;
   shortDescription: string;
   fullDescription: string;
   features: string[];
@@ -13,27 +13,9 @@ export interface ProjectItem {
   year: string;
 }
 
-export interface CertificateItem {
-  id: string;
-  title: string;
-  issuer: string;
-  issueDate: string;
-  credentialUrl?: string;
-  imageUrl: string;
-}
-
-export interface AchievementItem {
-  id: string;
-  title: string;
-  organizer: string;
-  year: string;
-  description: string;
-  imageUrl: string;
-}
-
 export interface TechStackItem {
   id: string;
   name: string;
-  category: 'Frontend' | 'Backend & Database' | 'Networking & Infra' | 'Tools';
+  category: 'Networking & Infrastructure' | 'Web Development' | 'Automation & Tools';
   iconName: string;
 }
