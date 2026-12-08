@@ -56,7 +56,7 @@ export function Navbar() {
                 className={cn(
                   'px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap',
                   isActive
-                    ? 'bg-text-primary text-background font-semibold shadow-sm'
+                    ? 'bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] font-semibold shadow-sm'
                     : 'text-text-secondary hover:text-text-primary hover:bg-text-secondary/10'
                 )}
               >
