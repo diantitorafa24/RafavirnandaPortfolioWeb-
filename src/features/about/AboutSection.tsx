@@ -90,7 +90,7 @@ export function AboutSection() {
               {education.map((edu) => (
                 <div
                   key={edu.id}
-                  className="p-4 rounded-2xl bg-thirdary/40 border border-text-secondary/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="p-4 rounded-2xl glass-shard flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div>
                     <p className="font-bold text-sm sm:text-base text-text-primary">
@@ -109,7 +109,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-thirdary/40 border border-text-secondary/10 space-y-4">
+          <div className="p-6 rounded-2xl glass-panel space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-widest text-text-secondary">
               Personal Details
             </h3>

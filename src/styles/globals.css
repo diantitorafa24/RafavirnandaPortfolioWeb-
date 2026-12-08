@@ -138,3 +138,36 @@
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #3f3f46;
 }
+
+/* Monochrome futuristic frosted glass surfaces */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 10px 30px -10px rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-panel {
+  background-color: rgba(18, 18, 18, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+.glass-shard {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .glass-shard {
+  background-color: rgba(23, 23, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}

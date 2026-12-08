@@ -145,7 +145,7 @@ export function HeroSection() {
             {profileData.heroBadges.map((badge, index) => (
               <div
                 key={badge}
-                className="floating flex items-center gap-3 bg-background/90 backdrop-blur-md border border-text-secondary/10 p-3 pr-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300"
+                className="floating flex items-center gap-3 glass-panel p-3 pr-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300"
                 style={{ animationDelay: `${index * 150}ms` }}
               >
                 <div className="bg-text-primary text-background p-2 rounded-xl shrink-0">

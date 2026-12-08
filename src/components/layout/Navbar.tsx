@@ -16,8 +16,8 @@ const NAV_ITEMS = [
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 /**
- * Sticky top navigation bar matching ryhar.my.id with brand logo,
- * section links, dark/light theme switcher, and mobile drawer.
+ * Floating monochrome frosted-glass navigation bar with active pill indicator,
+ * dark/light mode switcher, and responsive mobile drawer.
  */
 export function Navbar() {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
@@ -34,11 +34,11 @@ export function Navbar() {
   }, [isDark]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-text-secondary/10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 md:h-20 flex items-center justify-between">
+    <header className="sticky top-4 z-50 w-full px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between">
         <a
           href="#home"
-          className="text-xl md:text-2xl font-black tracking-tighter text-text-primary"
+          className="text-xl md:text-2xl font-black tracking-tighter text-text-primary shrink-0"
         >
           {profileData.brandName}
           <span className="text-text-secondary">.</span>
@@ -54,10 +54,10 @@ export function Navbar() {
                 href={`#${item.id}`}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
+                  'px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap',
                   isActive
-                    ? 'bg-thirdary text-text-primary font-semibold'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-thirdary/60'
+                    ? 'bg-text-primary text-background font-semibold shadow-sm'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-text-secondary/10'
                 )}
               >
                 {item.label}
@@ -71,7 +71,7 @@ export function Navbar() {
             type="button"
             onClick={() => setIsDark((prev) => !prev)}
             aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-            className="p-2.5 rounded-xl border border-text-secondary/20 text-text-primary hover:bg-thirdary transition-colors"
+            className="p-2.5 rounded-xl glass-shard text-text-primary hover:scale-105 transition-transform"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -81,18 +81,18 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2.5 rounded-xl border border-text-secondary/20 text-text-primary hover:bg-thirdary transition-colors"
+            className="md:hidden p-2.5 rounded-xl glass-shard text-text-primary"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile drawer */}
       {mobileOpen && (
         <nav
           aria-label="Navigasi mobile"
-          className="md:hidden border-t border-text-secondary/10 bg-background px-6 py-4 flex flex-col gap-1.5"
+          className="md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-3 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -104,8 +104,8 @@ export function Navbar() {
                 className={cn(
                   'px-4 py-2.5 rounded-xl text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-thirdary text-text-primary font-semibold'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-thirdary/60'
+                    ? 'bg-text-primary text-background font-semibold'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-text-secondary/10'
                 )}
               >
                 {item.label}

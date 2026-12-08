@@ -27,7 +27,7 @@ export function CommentSection({ onNotify }: CommentSectionProps) {
   } = useComments();
 
   return (
-    <div className="bg-thirdary/60 border border-text-secondary/15 rounded-2xl p-6 md:p-8 space-y-6">
+    <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-6">
       <div className="flex items-center gap-3">
         <div className="p-2.5 rounded-xl bg-background border border-text-secondary/15 text-text-primary">
           <MessageSquare className="w-5 h-5" />

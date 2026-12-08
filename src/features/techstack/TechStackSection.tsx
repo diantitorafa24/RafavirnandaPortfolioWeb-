@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   Activity,
   Bot,
@@ -20,9 +21,10 @@ import {
 } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { techStackData } from '@/data/techStackData';
+import type { TechStackItem } from '@/types/portfolio.types';
 
 function renderSkillIcon(iconName: string) {
-  const cls = 'w-10 h-10 text-text-primary tech-icon-img';
+  const cls = 'w-9 h-9 text-text-primary tech-icon-img';
   switch (iconName) {
     case 'Router':
       return <Router className={cls} />;
@@ -65,12 +67,36 @@ function renderSkillIcon(iconName: string) {
   }
 }
 
+const GROUPS: Array<{
+  category: TechStackItem['category'];
+  title: string;
+  description: string;
+}> = [
+  {
+    category: 'Networking & Infrastructure',
+    title: 'Networking & ISP',
+    description:
+      'Monitoring jaringan pelanggan via MikroTik Winbox, manajemen ODP/ONT, hingga instalasi kabel LAN & fiber optic.',
+  },
+  {
+    category: 'Web Development',
+    title: 'Web Development',
+    description:
+      'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, JavaScript, dan MySQL.',
+  },
+  {
+    category: 'Automation & Tools',
+    title: 'Automation & Tools',
+    description:
+      'Otomasi alur kerja dengan n8n & Telegram Bot API serta pengelolaan kode menggunakan Git dan GitHub.',
+  },
+];
+
 /**
- * My Tech Stack section matching ryhar.my.id's infinite horizontal marquee scroll.
+ * My Tech Stack section matching ryhar.my.id's 2-column grouped layout
+ * with futuristic frosted-glass skill cards.
  */
 export function TechStackSection() {
-  const marqueeItems = [...techStackData, ...techStackData];
-
   return (
     <section
       id="techstack"
@@ -80,35 +106,47 @@ export function TechStackSection() {
         <SectionHeader eyebrow="Skills & Tools" title="My Tech Stack" />
       </div>
 
-      {/* Infinite Marquee Row */}
-      <div className="relative w-full overflow-hidden py-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-10"
-        />
-
-        <div className="flex gap-6 animate-infinite-scroll">
-          {marqueeItems.map((tech, index) => (
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16">
+        {GROUPS.map((group, groupIndex) => {
+          const items = techStackData.filter((item) => item.category === group.category);
+          return (
             <div
-              key={`${tech.id}-${index}`}
-              className="w-40 sm:w-44 shrink-0 flex flex-col items-center justify-center p-6 bg-thirdary/20 hover:bg-thirdary/50 border border-text-secondary/10 hover:border-text-primary/50 rounded-2xl transition-all duration-300 hover:-translate-y-2"
+              key={group.category}
+              className="flex flex-col md:flex-row gap-8 md:gap-16 items-start"
             >
-              <div className="w-12 h-12 mb-4 flex items-center justify-center pointer-events-none">
-                {renderSkillIcon(tech.iconName)}
+              <motion.div
+                initial={{ opacity: 0, filter: 'blur(8px)', y: 20 }}
+                whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
+                className="md:w-1/3"
+              >
+                <h4 className="text-2xl font-black text-text-primary tracking-tight mb-2">
+                  {group.title}
+                </h4>
+                <p className="text-text-secondary font-medium text-sm leading-relaxed">
+                  {group.description}
+                </p>
+              </motion.div>
+
+              <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full">
+                {items.map((tech) => (
+                  <div
+                    key={tech.id}
+                    className="flex flex-col items-center justify-center p-5 glass-shard rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-text-primary/40 h-full"
+                  >
+                    <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none">
+                      {renderSkillIcon(tech.iconName)}
+                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
               </div>
-              <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
-                {tech.name}
-              </span>
-              <span className="text-[10px] font-mono text-text-secondary text-center mt-1">
-                {tech.category}
-              </span>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

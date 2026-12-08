@@ -20,7 +20,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6 }}
-      className="relative group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl"
+      className="relative group flex flex-col h-full glass-panel rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-text-primary/50"
     >
       {/* Diagonal glass shine sweep on hover */}
       <div
