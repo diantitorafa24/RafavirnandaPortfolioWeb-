@@ -26,11 +26,11 @@
   --text-primary: #ededec;
   --text-secondary: #9a9aa0;
   --button-hover: #26262a;
-  --bg-project-card: rgba(14, 14, 17, 0.88);
+  --bg-project-card: rgba(20, 20, 24, 0.9);
   --text-project-card: #0b0b0c;
 
-  --glass: rgba(14, 14, 17, 0.88);
-  --glass-fallback: rgba(14, 14, 17, 0.96);
+  --glass: rgba(20, 20, 24, 0.9);
+  --glass-fallback: rgba(20, 20, 24, 0.96);
   --glass-border: rgba(255, 255, 255, 0.18);
   --crack: rgba(255, 255, 255, 0.55);
   --glow: #7df9ff;

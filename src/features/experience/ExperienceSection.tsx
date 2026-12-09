@@ -16,7 +16,7 @@ export function ExperienceSection() {
         <SectionHeader eyebrow="Career Path" title="Work Experience" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col gap-5">
         {profileData.experience.map((item, idx) => (
           <motion.article
             key={item.id}
@@ -24,7 +24,7 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: idx * 0.08 }}
-            className="group/item hover-card-lift relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 p-6 md:p-8 -mx-6 md:-mx-8 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-40 group-hover/list:blur-[2px] hover:bg-text-secondary/5 border border-transparent"
+            className="group/item glass-panel hover-card-lift relative grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 p-6 md:p-8 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-55 group-hover/list:blur-[1.5px]"
           >
             <div className="md:col-span-1 pt-1 md:pt-2">
               <span className="text-xs font-bold tracking-widest text-text-secondary uppercase">

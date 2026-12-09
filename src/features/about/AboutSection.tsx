@@ -57,10 +57,10 @@ export function AboutSection() {
           whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-7 space-y-12"
+          className="lg:col-span-7 space-y-6"
         >
           {/* Side-by-side Who Am I & My Approach */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="glass-panel hover-card-lift rounded-2xl p-6 md:p-7 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
               <h3 className="text-base font-bold text-text-primary pb-2.5 mb-4 border-b border-text-secondary/20">
                 Who Am I
@@ -79,7 +79,7 @@ export function AboutSection() {
           </div>
 
           {/* Personal Details (matching ryhar.my.id vertical accent bar + 2-col key/value grid) */}
-          <div>
+          <div className="glass-panel hover-card-lift rounded-2xl p-6 md:p-7">
             <div className="flex items-center gap-3 pb-3 mb-6 border-b border-text-secondary/20">
               <span aria-hidden="true" className="w-1 h-5 bg-text-primary rounded-full" />
               <h3 className="text-base font-bold text-text-primary">Personal Details</h3>
