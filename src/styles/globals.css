@@ -9,12 +9,12 @@
   --text-primary: #17171a;
   --text-secondary: #5c5c66;
   --button-hover: #e2e2e0;
-  --bg-project-card: rgba(255, 255, 255, 0.45);
+  --bg-project-card: rgba(255, 255, 255, 0.88);
   --text-project-card: #f2f2f1;
 
-  --glass: rgba(255, 255, 255, 0.48);
-  --glass-fallback: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-fallback: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(15, 23, 42, 0.14);
   --crack: rgba(20, 20, 30, 0.55);
   --glow: #5b6cff;
 }
@@ -26,12 +26,12 @@
   --text-primary: #ededec;
   --text-secondary: #9a9aa0;
   --button-hover: #26262a;
-  --bg-project-card: rgba(255, 255, 255, 0.05);
+  --bg-project-card: rgba(14, 14, 17, 0.88);
   --text-project-card: #0b0b0c;
 
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-fallback: rgba(18, 18, 22, 0.88);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass: rgba(14, 14, 17, 0.88);
+  --glass-fallback: rgba(14, 14, 17, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.18);
   --crack: rgba(255, 255, 255, 0.55);
   --glow: #7df9ff;
 }
@@ -167,14 +167,14 @@
 @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
   .glass-panel {
     background-color: var(--glass);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
   }
 
   .glass-shard {
     background-color: var(--glass);
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 }
 
