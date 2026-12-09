@@ -73,5 +73,7 @@ Website harus terasa dibuat oleh engineer manusia yang teliti, **bukan** hasil g
    - Komponen UI (`src/features/...`, `src/components/...`) **tidak boleh** memanggil `supabase.from(...)` secara langsung. Semua query database/storage wajib lewat `src/services/...` dan dipanggil melalui custom hooks (`src/hooks/...`).
 5. **Tidak Ada Dead Code:**
    - Hapus `console.log`, import yang tidak terpakai, variabel nganggur, dan kode yang di-comment sebelum melakukan commit.
-6. **Dokumentasi Singkat:**
+6. **Wajib Hapus File & Aset Tak Terpakai (Zero Clutter):**
+   - Setiap kali melakukan revisi desain, refactor, atau mengganti aset (gambar, komponen, CSS, utilitas), **wajib langsung menghapus** file kode, komponen, maupun aset lama di `src/` dan `public/` yang sudah tidak digunakan agar struktur folder tetap rapi, bersih, dan mudah di-maintain.
+7. **Dokumentasi Singkat:**
    - Tambahkan JSDoc ringkas pada fungsi service, custom hook, dan utility. Komentar di dalam kode hanya untuk menjelaskan **"mengapa"** (*why*), bukan mengulang **"apa"** yang sudah jelas dari nama fungsi.
