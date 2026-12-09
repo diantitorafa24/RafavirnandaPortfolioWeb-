@@ -24,4 +24,15 @@ export const certificatesData: CertificateItem[] = [
     description:
       'Sertifikat kelulusan atas penyelesaian seluruh materi, kuis, tugas, dan lab praktik pada kursus Mikrotik Dasar (ID-Networkers / learn.idn.id).',
   },
+  {
+    id: 'idn-cisco-dasar',
+    title: 'Cisco Dasar',
+    issuer: 'ID-Networkers (IDN.ID) — Learning Portal',
+    certificateNumber: 'LIDN-9324196540',
+    issueDate: '30 September 2026',
+    verifyUrl: 'https://learn.idn.id/sertifikat',
+    imageUrl: '/images/certificates/idn-cisco-dasar.svg',
+    description:
+      'Sertifikat kelulusan atas penyelesaian seluruh materi, kuis, tugas, dan lab praktik pada kursus Cisco Dasar (ID-Networkers / learn.idn.id).',
+  },
 ];
