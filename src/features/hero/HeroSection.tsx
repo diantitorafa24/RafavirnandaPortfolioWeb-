@@ -129,47 +129,78 @@ export function HeroSection() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
-        <div className="relative w-full max-w-[440px] flex items-center justify-center py-6">
-          {/* Dashed circular orbit & dashed inner frame */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute w-[300px] sm:w-[360px] aspect-square rounded-full border border-dashed border-text-secondary/25"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute w-[240px] sm:w-[290px] h-[300px] sm:h-[360px] rounded-3xl border border-dashed border-text-secondary/20"
-          />
+        <div className="relative w-full max-w-[540px] flex items-center justify-center sm:justify-start sm:pl-10 py-8">
+          {/* Portrait stage with orbit rings centered behind the portrait */}
+          <div className="relative flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[300px] sm:w-[350px] aspect-square rounded-full border border-dashed border-text-secondary/25"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[235px] sm:w-[275px] h-[290px] sm:h-[340px] rounded-3xl border border-dashed border-text-secondary/20"
+            />
 
-          {/* Tilted </> glass badge on upper-left */}
-          <div
-            aria-hidden="true"
-            className="floating hidden sm:flex items-center justify-center w-16 h-16 glass-shard rounded-2xl -rotate-12 absolute top-14 left-2 sm:left-4 z-10 text-text-primary"
-          >
-            <Code2 className="w-7 h-7" style={{ color: 'var(--glow)' }} />
+            {/* Tilted </> glass badge on upper-left */}
+            <div
+              aria-hidden="true"
+              className="floating hidden sm:flex items-center justify-center w-14 h-14 bg-white/90 dark:bg-[#16161a]/90 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-xl rounded-2xl -rotate-12 absolute top-8 -left-7 z-20"
+            >
+              <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
+            </div>
+
+            {/* Center Portrait with smooth bottom fade */}
+            <div className="relative z-10 w-56 sm:w-64 aspect-[3/4] rounded-3xl overflow-hidden group shadow-2xl">
+              {!imgError ? (
+                <img
+                  src={profileData.avatarUrl}
+                  alt={profileData.fullName}
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
+                  RV
+                </div>
+              )}
+            </div>
+
+            {/* Floating Card 2: Bottom-left stat */}
+            <div className="hidden sm:block floating absolute bottom-6 -left-10 z-20 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl px-4 py-3">
+              <p
+                className="font-display text-lg font-bold leading-none"
+                style={{ color: 'var(--glow)' }}
+              >
+                {projectsData.length}+
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+                Project Selesai
+              </p>
+            </div>
+
+            {/* Floating Card 3: Bottom-right stat */}
+            <div
+              className="hidden sm:block floating absolute -bottom-2 -right-8 z-20 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl px-4 py-3"
+              style={{ animationDelay: '300ms' }}
+            >
+              <p
+                className="font-display text-lg font-bold leading-none"
+                style={{ color: 'var(--glow)' }}
+              >
+                {techStackData.length}+
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+                Tools &amp; Skills
+              </p>
+            </div>
           </div>
 
-          {/* Center Portrait with smooth bottom fade */}
-          <div className="relative z-10 w-60 sm:w-72 aspect-[3/4] rounded-3xl overflow-hidden group border border-text-secondary/15 glass-shard">
-            {!imgError ? (
-              <img
-                src={profileData.avatarUrl}
-                alt={profileData.fullName}
-                onError={() => setImgError(true)}
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
-                }}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
-                RV
-              </div>
-            )}
-          </div>
-
-          {/* Floating Card 1: Keahlian Utama (Right side on sm+, stacked below on xs) */}
-          <div className="hidden sm:block absolute top-10 -right-2 lg:-right-4 z-20 w-56 lg:w-64 glass-panel hover-card-lift rounded-2xl p-4 space-y-3">
+          {/* Floating Card 1: Keahlian Utama (positioned to the right of portrait, never covering face) */}
+          <div className="hidden sm:block absolute top-10 right-0 z-20 w-56 lg:w-64 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl p-4 space-y-3">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
               <p className="text-xs font-bold text-text-primary tracking-wide">Keahlian Utama</p>
@@ -193,29 +224,6 @@ export function HeroSection() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Floating Card 2: Bottom-left stat */}
-          <div className="hidden sm:block floating absolute bottom-12 left-0 lg:-left-4 z-20 glass-panel hover-card-lift rounded-2xl px-4 py-3">
-            <p className="font-display text-lg font-bold leading-none" style={{ color: 'var(--glow)' }}>
-              {projectsData.length}+
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
-              Project Selesai
-            </p>
-          </div>
-
-          {/* Floating Card 3: Bottom-right stat */}
-          <div
-            className="hidden sm:block floating absolute bottom-6 right-2 lg:right-0 z-20 glass-panel hover-card-lift rounded-2xl px-4 py-3"
-            style={{ animationDelay: '300ms' }}
-          >
-            <p className="font-display text-lg font-bold leading-none" style={{ color: 'var(--glow)' }}>
-              {techStackData.length}+
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
-              Tools &amp; Skills
-            </p>
           </div>
         </div>
 
