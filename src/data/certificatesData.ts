@@ -5,6 +5,7 @@ export interface CertificateItem {
   certificateNumber: string;
   issueDate: string;
   verifyUrl: string;
+  imageUrl: string;
   description: string;
 }
 
@@ -19,6 +20,7 @@ export const certificatesData: CertificateItem[] = [
     certificateNumber: 'LIDN-4135420473',
     issueDate: '30 September 2026',
     verifyUrl: 'https://learn.idn.id/sertifikat',
+    imageUrl: '/images/certificates/idn-mikrotik-dasar.svg',
     description:
       'Sertifikat kelulusan atas penyelesaian seluruh materi, kuis, tugas, dan lab praktik pada kursus Mikrotik Dasar (ID-Networkers / learn.idn.id).',
   },

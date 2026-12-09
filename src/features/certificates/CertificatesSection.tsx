@@ -6,10 +6,11 @@ import { Modal } from '@/components/ui/Modal';
 import { certificatesData, type CertificateItem } from '@/data/certificatesData';
 
 /**
- * Certificates section showcasing verified training & competency credentials.
+ * Certificates section showcasing verified training & competency credentials with image preview.
  */
 export function CertificatesSection() {
   const [selected, setSelected] = useState<CertificateItem | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
     <section
@@ -21,63 +22,78 @@ export function CertificatesSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {certificatesData.map((cert, idx) => (
-          <motion.article
-            key={cert.id}
-            initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: idx * 0.08 }}
-            onClick={() => setSelected(cert)}
-            className="cursor-pointer group glass-panel hover-card-lift rounded-2xl p-6 md:p-7 flex flex-col justify-between gap-6"
-          >
-            <div className="space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="p-3 rounded-xl glass-shard text-text-primary shrink-0">
-                  <Award className="w-6 h-6" />
-                </div>
-                <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded-lg bg-background/80 border border-text-secondary/15 text-text-secondary">
+        {certificatesData.map((cert, idx) => {
+          const hasError = Boolean(failedImages[cert.id]);
+          return (
+            <motion.article
+              key={cert.id}
+              initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
+              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: idx * 0.08 }}
+              onClick={() => setSelected(cert)}
+              className="cursor-pointer group glass-panel hover-card-lift rounded-2xl overflow-hidden flex flex-col justify-between"
+            >
+              <div className="relative aspect-[16/11] bg-thirdary border-b border-text-secondary/10 overflow-hidden">
+                {!hasError ? (
+                  <img
+                    src={cert.imageUrl}
+                    alt={`Sertifikat ${cert.title}`}
+                    loading="lazy"
+                    onError={() => setFailedImages((prev) => ({ ...prev, [cert.id]: true }))}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">
+                    <Award className="w-8 h-8" />
+                    <span className="font-mono text-xs">{cert.certificateNumber}</span>
+                  </div>
+                )}
+
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-background/90 backdrop-blur-sm border border-text-secondary/15 font-mono text-[11px] font-semibold text-text-primary">
                   {cert.issueDate}
                 </span>
               </div>
 
-              <div className="space-y-1.5">
-                <h3 className="text-xl font-semibold text-text-primary leading-snug">
-                  {cert.title}
-                </h3>
-                <p className="text-sm font-medium text-text-secondary">{cert.issuer}</p>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <h3 className="text-xl font-semibold text-text-primary leading-snug">
+                    {cert.title}
+                  </h3>
+                  <p className="text-sm font-medium text-text-secondary">{cert.issuer}</p>
+                  <p className="text-sm text-text-secondary leading-relaxed">{cert.description}</p>
+                </div>
+
+                <div className="pt-4 border-t border-text-secondary/10 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono text-text-secondary flex items-center gap-1.5">
+                    <Hash className="w-3.5 h-3.5" />
+                    <span>{cert.certificateNumber}</span>
+                  </span>
+                  <span className="font-bold text-text-primary inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Lihat Sertifikat</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
               </div>
-
-              <p className="text-sm text-text-secondary leading-relaxed">{cert.description}</p>
-            </div>
-
-            <div className="pt-4 border-t border-text-secondary/10 flex items-center justify-between gap-2 text-xs">
-              <span className="font-mono text-text-secondary flex items-center gap-1.5">
-                <Hash className="w-3.5 h-3.5" />
-                <span>{cert.certificateNumber}</span>
-              </span>
-              <span className="font-bold text-text-primary inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                <span>Detail</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          );
+        })}
       </div>
 
       <Modal
         isOpen={selected !== null}
         onClose={() => setSelected(null)}
         title={selected?.title ?? ''}
+        maxWidthClass="max-w-3xl"
       >
         {selected && (
           <div className="space-y-5">
-            <div className="p-5 rounded-2xl glass-shard space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-text-secondary">
-                Sertifikat Kelulusan
-              </p>
-              <h4 className="text-2xl font-semibold text-text-primary">{selected.title}</h4>
-              <p className="text-sm text-text-secondary">{selected.issuer}</p>
+            <div className="rounded-xl overflow-hidden border border-text-secondary/15 bg-thirdary">
+              <img
+                src={selected.imageUrl}
+                alt={`Sertifikat ${selected.title}`}
+                className="w-full h-auto object-contain"
+              />
             </div>
 
             <p className="text-sm text-text-secondary leading-relaxed">{selected.description}</p>

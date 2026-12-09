@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 848" fill="none">
+  <!-- Paper base -->
+  <rect width="1200" height="848" fill="#FFFFFF" />
+  <!-- Maroon outer frame -->
+  <rect x="14" y="14" width="1172" height="820" stroke="#991B1B" stroke-width="10" />
+  <rect x="28" y="28" width="1144" height="792" stroke="#FCA5A5" stroke-opacity="0.4" stroke-width="1.5" />
+
+  <!-- Corner accents -->
+  <polygon points="1186,14 1186,130 1110,14" fill="#991B1B" fill-opacity="0.85" />
+  <polygon points="1186,14 1186,80 1140,14" fill="#DC2626" fill-opacity="0.6" />
+  <polygon points="14,834 14,760 95,834" fill="#991B1B" fill-opacity="0.85" />
+
+  <!-- Subtle dot pattern top-left -->
+  <g fill="#DC2626" fill-opacity="0.22">
+    <circle cx="64" cy="64" r="2.5" /><circle cx="84" cy="64" r="2.5" /><circle cx="104" cy="64" r="2.5" /><circle cx="124" cy="64" r="2.5" /><circle cx="144" cy="64" r="2.5" />
+    <circle cx="64" cy="84" r="2.5" /><circle cx="84" cy="84" r="2.5" /><circle cx="104" cy="84" r="2.5" /><circle cx="124" cy="84" r="2.5" /><circle cx="144" cy="84" r="2.5" />
+    <circle cx="64" cy="104" r="2.5" /><circle cx="84" cy="104" r="2.5" /><circle cx="104" cy="104" r="2.5" /><circle cx="124" cy="104" r="2.5" /><circle cx="144" cy="104" r="2.5" />
+  </g>
+
+  <!-- Brand Header -->
+  <g transform="translate(430, 96)">
+    <rect x="0" y="6" width="54" height="54" rx="14" fill="#DC2626" transform="rotate(45 27 33)" />
+    <path d="M18 24 L36 42 M36 24 L18 42" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+    <line x1="76" y1="6" x2="76" y2="62" stroke="#DC2626" stroke-width="2" />
+    <text x="96" y="34" fill="#DC2626" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="28">
+      ID-Networkers
+    </text>
+    <text x="96" y="56" fill="#B91C1C" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="14">
+      Indonesian IT Expert Factory
+    </text>
+  </g>
+
+  <text x="600" y="206" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="16">
+    Learning Portal · learn.idn.id
+  </text>
+
+  <text x="600" y="254" text-anchor="middle" fill="#991B1B" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="18" letter-spacing="6">
+    SERTIFIKAT KELULUSAN
+  </text>
+
+  <text x="600" y="294" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="18">
+    Diberikan kepada
+  </text>
+
+  <!-- Recipient Name -->
+  <text x="600" y="366" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="48" letter-spacing="-0.5">
+    Rafadiantito Yuga Virnanda
+  </text>
+  <line x1="250" y1="390" x2="950" y2="390" stroke="#FECACA" stroke-width="2" />
+
+  <text x="600" y="426" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="18">
+    atas keberhasilannya menyelesaikan seluruh materi, kuis, tugas, dan lab pada kursus
+  </text>
+
+  <!-- Course Title -->
+  <text x="600" y="478" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="32">
+    Mikrotik Dasar
+  </text>
+
+  <!-- Footer Metadata -->
+  <text x="108" y="690" fill="#0F172A" font-family="monospace" font-weight="700" font-size="18">
+    LIDN-4135420473
+  </text>
+  <text x="108" y="714" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    Nomor sertifikat — dapat diperiksa di learn.idn.id/sertifikat
+  </text>
+
+  <text x="108" y="756" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="17">
+    30 September 2026
+  </text>
+  <text x="108" y="778" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    Tanggal terbit
+  </text>
+
+  <!-- Verification badge center -->
+  <g transform="translate(555, 650)">
+    <rect width="90" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="12" y="12" width="22" height="22" stroke="#0F172A" stroke-width="4" fill="none" />
+    <rect x="56" y="12" width="22" height="22" stroke="#0F172A" stroke-width="4" fill="none" />
+    <rect x="12" y="56" width="22" height="22" stroke="#0F172A" stroke-width="4" fill="none" />
+    <rect x="42" y="42" width="12" height="12" fill="#0F172A" />
+    <rect x="60" y="60" width="16" height="16" fill="#0F172A" />
+    <text x="45" y="112" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+      learn.idn.id/sertifikat
+    </text>
+  </g>
+
+  <!-- Signature right -->
+  <text x="1000" y="752" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="17">
+    Dedi Gunawan, M.T., CCIE
+  </text>
+  <text x="1000" y="774" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+    CEO of ID-Networkers (IDN.ID)
+  </text>
+</svg>
