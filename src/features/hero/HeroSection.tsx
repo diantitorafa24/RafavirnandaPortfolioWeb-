@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Cpu,
+  Code2,
   Github,
-  GraduationCap,
   Instagram,
   Mail,
   MessageCircle,
   Music2,
-  Server,
+  ShieldCheck,
 } from 'lucide-react';
 import { profileData, type SocialLink } from '@/data/profileData';
+import { projectsData } from '@/data/projectsData';
+import { techStackData } from '@/data/techStackData';
 import { RoleTypewriter } from './RoleTypewriter';
 
 function getSocialIcon(platform: SocialLink['platform']) {
@@ -29,16 +30,24 @@ function getSocialIcon(platform: SocialLink['platform']) {
   }
 }
 
-const BADGE_ICONS = [
-  <Server key="server" className="w-4 h-4" />,
-  <GraduationCap key="grad" className="w-4 h-4" />,
-  <Cpu key="cpu" className="w-4 h-4" />,
+const CORE_SKILLS = [
+  {
+    title: 'Jaringan & NOC',
+    detail: 'Monitoring & troubleshooting jaringan MikroTik',
+  },
+  {
+    title: 'Pengembangan Web',
+    detail: 'Pengembangan web & manajemen database',
+  },
+  {
+    title: 'Automasi Workflow',
+    detail: 'Integrasi n8n & Telegram Bot API',
+  },
 ];
 
 /**
- * Hero section matching ryhar.my.id: blur-slide entrance, monochrome typography,
- * typewriter role, CTA buttons, Connect icons, circular grayscale-to-color portrait,
- * and floating credential badges.
+ * Hero section with Cracked Glass Futuristik typography and HUD-style
+ * portrait composition featuring orbit rings, tilted </> badge, and floating skill/stat cards.
  */
 export function HeroSection() {
   const [imgError, setImgError] = useState(false);
@@ -46,7 +55,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center px-6 md:px-12 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
+      className="w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center px-6 md:px-12 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
     >
       {/* Left column */}
       <motion.div
@@ -113,48 +122,144 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Right column: Circular portrait + floating badges */}
+      {/* Right column: HUD portrait with dashed orbit rings, tilted </> badge & floating cards */}
       <motion.div
         initial={{ opacity: 0, filter: 'blur(10px)', x: 40, scale: 0.95 }}
         animate={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
-        <div className="flex flex-col items-center justify-center relative mt-12 md:mt-0">
+        <div className="relative w-full max-w-[440px] flex items-center justify-center py-6">
+          {/* Dashed circular orbit & dashed inner frame */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-tr from-thirdary to-background rounded-full scale-110 opacity-50 blur-2xl"
+            className="pointer-events-none absolute w-[300px] sm:w-[360px] aspect-square rounded-full border border-dashed border-text-secondary/25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute w-[240px] sm:w-[290px] h-[300px] sm:h-[360px] rounded-3xl border border-dashed border-text-secondary/20"
           />
 
-          <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group w-64 sm:w-80 lg:w-[400px] aspect-square">
+          {/* Tilted </> glass badge on upper-left */}
+          <div
+            aria-hidden="true"
+            className="floating hidden sm:flex items-center justify-center w-16 h-16 glass-shard rounded-2xl -rotate-12 absolute top-14 left-2 sm:left-4 z-10 text-text-primary"
+          >
+            <Code2 className="w-7 h-7" style={{ color: 'var(--glow)' }} />
+          </div>
+
+          {/* Center Portrait with smooth bottom fade */}
+          <div className="relative z-10 w-60 sm:w-72 aspect-[3/4] rounded-3xl overflow-hidden group border border-text-secondary/15 glass-shard">
             {!imgError ? (
               <img
                 src={profileData.avatarUrl}
                 alt={profileData.fullName}
                 onError={() => setImgError(true)}
-                className="w-full h-full rounded-full object-cover aspect-square floating grayscale hover:grayscale-0 group-hover:grayscale-0 transition-all duration-700 cursor-pointer"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 74%, transparent 100%)',
+                }}
               />
             ) : (
-              <div className="w-full h-full rounded-full bg-thirdary flex items-center justify-center text-5xl font-black text-text-primary">
+              <div className="w-full h-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
                 RV
               </div>
             )}
           </div>
 
-          <div className="mt-6 md:mt-0 md:absolute md:-bottom-10 md:-left-4 lg:-left-12 z-20 flex flex-col gap-3">
-            {profileData.heroBadges.map((badge, index) => (
-              <div
-                key={badge}
-                className="floating flex items-center gap-3 glass-panel p-3 pr-5 rounded-2xl hover:-translate-y-1 transition-transform duration-300"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="bg-text-primary text-background p-2 rounded-xl shrink-0">
-                  {BADGE_ICONS[index] ?? <Cpu className="w-4 h-4" />}
+          {/* Floating Card 1: Keahlian Utama (Right side on sm+, stacked below on xs) */}
+          <div className="hidden sm:block absolute top-10 -right-2 lg:-right-4 z-20 w-56 lg:w-64 glass-panel hover-card-lift rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
+              <p className="text-xs font-bold text-text-primary tracking-wide">Keahlian Utama</p>
+            </div>
+            <ul className="space-y-2.5">
+              {CORE_SKILLS.map((skill) => (
+                <li key={skill.title} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0"
+                    style={{ backgroundColor: 'var(--glow)' }}
+                  />
+                  <div>
+                    <p className="text-xs font-semibold text-text-primary leading-tight">
+                      {skill.title}
+                    </p>
+                    <p className="text-[11px] text-text-secondary leading-snug mt-0.5">
+                      {skill.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Floating Card 2: Bottom-left stat */}
+          <div className="hidden sm:block floating absolute bottom-12 left-0 lg:-left-4 z-20 glass-panel hover-card-lift rounded-2xl px-4 py-3">
+            <p className="font-display text-lg font-bold leading-none" style={{ color: 'var(--glow)' }}>
+              {projectsData.length}+
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+              Project Selesai
+            </p>
+          </div>
+
+          {/* Floating Card 3: Bottom-right stat */}
+          <div
+            className="hidden sm:block floating absolute bottom-6 right-2 lg:right-0 z-20 glass-panel hover-card-lift rounded-2xl px-4 py-3"
+            style={{ animationDelay: '300ms' }}
+          >
+            <p className="font-display text-lg font-bold leading-none" style={{ color: 'var(--glow)' }}>
+              {techStackData.length}+
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+              Tools &amp; Skills
+            </p>
+          </div>
+        </div>
+
+        {/* Mobile-only clean stacked summary cards */}
+        <div className="sm:hidden w-full max-w-sm space-y-3 mt-2">
+          <div className="glass-panel rounded-2xl p-4 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
+              <p className="text-xs font-bold text-text-primary">Keahlian Utama</p>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              {CORE_SKILLS.map((skill) => (
+                <div key={skill.title} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0"
+                    style={{ backgroundColor: 'var(--glow)' }}
+                  />
+                  <p className="text-xs text-text-secondary">
+                    <span className="font-semibold text-text-primary">{skill.title}:</span>{' '}
+                    {skill.detail}
+                  </p>
                 </div>
-                <span className="text-xs md:text-sm font-semibold text-text-primary whitespace-nowrap">
-                  {badge}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+              <p className="font-display text-lg font-bold" style={{ color: 'var(--glow)' }}>
+                {projectsData.length}+
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                Project Selesai
+              </p>
+            </div>
+            <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+              <p className="font-display text-lg font-bold" style={{ color: 'var(--glow)' }}>
+                {techStackData.length}+
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
+                Tools &amp; Skills
+              </p>
+            </div>
           </div>
         </div>
       </motion.div>
