@@ -129,16 +129,25 @@ export function HeroSection() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
-        <div className="relative w-full max-w-[580px] flex items-center justify-center sm:justify-start sm:pl-6 py-8">
+        <div className="relative w-full max-w-[620px] flex items-center justify-center sm:justify-start sm:pl-4 py-8">
           {/* Portrait stage with orbit rings centered behind the enlarged portrait */}
           <div className="relative flex items-center justify-center">
+            {/* Soft natural ambient aura behind portrait (never clipped) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[340px] sm:w-[420px] aspect-square rounded-full border border-dashed border-text-secondary/25"
+              className="pointer-events-none absolute -inset-10 rounded-full blur-3xl opacity-55 dark:opacity-40 transition-opacity duration-500"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 45%, var(--glow) 0%, transparent 68%)',
+              }}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[285px] sm:w-[350px] aspect-square rounded-full border border-dashed border-text-secondary/20"
+              className="pointer-events-none absolute w-[370px] sm:w-[450px] aspect-square rounded-full border border-dashed border-text-secondary/25"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[310px] sm:w-[380px] aspect-square rounded-full border border-dashed border-text-secondary/20"
             />
 
             {/* Tilted </> solid high-contrast badge on upper-left */}
@@ -149,19 +158,21 @@ export function HeroSection() {
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait: larger borderless transparent cutout with theme glow outline */}
-            <div className="relative z-10 w-72 sm:w-80 lg:w-[360px] aspect-[3/4] flex items-end justify-center group">
+            {/* Center Portrait: larger borderless transparent cutout with unclipped spreading glow */}
+            <div className="relative z-10 w-80 sm:w-[350px] lg:w-[400px] aspect-[3/4] flex items-end justify-center group overflow-visible">
               {!imgError ? (
-                <img
-                  src={profileData.heroAvatarUrl}
-                  alt={profileData.fullName}
-                  onError={() => setImgError(true)}
-                  className="w-full h-full object-contain object-bottom hero-cutout-glow group-hover:scale-105 transition-transform duration-700"
-                  style={{
-                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  }}
-                />
+                <div className="w-full h-full hero-cutout-glow group-hover:scale-105 transition-transform duration-700">
+                  <img
+                    src={profileData.heroAvatarUrl}
+                    alt={profileData.fullName}
+                    onError={() => setImgError(true)}
+                    className="w-full h-full object-contain object-bottom"
+                    style={{
+                      maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    }}
+                  />
+                </div>
               ) : (
                 <div className="w-full h-full rounded-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
                   RV
