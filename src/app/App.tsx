@@ -18,7 +18,7 @@ export function App() {
       <Preloader />
       <Navbar />
 
-      <main className="relative z-[5] flex-1">
+      <main className="relative z-10 flex-1">
         <HeroSection />
         <AboutSection />
         <TechStackSection />
