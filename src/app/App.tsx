@@ -12,7 +12,7 @@ import { ContactSection } from '@/features/contact/ContactSection';
 
 export function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden flex flex-col text-text-primary">
+    <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
       <ThemeBackground />
       <CrackedGlassOverlay />
       <Preloader />
