@@ -11,7 +11,8 @@ export function AboutSection() {
   const { personalDetails, education, whoAmI, myApproach } = profileData;
   const [imgError, setImgError] = useState(false);
 
-  const watermarkText = `Hello I'm ${profileData.brandName} • NOC Engineer & Web Developer • `;
+  const topWatermark = `Hello I'm ${profileData.brandName} `;
+  const bottomWatermark = 'NOC Engineer & Web Developer ';
 
   return (
     <section
@@ -170,11 +171,18 @@ export function AboutSection() {
         </motion.div>
       </div>
 
-      {/* Subtle watermark marquee at bottom of About section */}
-      <div aria-hidden="true" className="mt-16 overflow-hidden select-none pointer-events-none">
-        <div className="flex animate-infinite-scroll text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-text-primary/[0.045] whitespace-nowrap">
-          <span>{watermarkText.repeat(4)}</span>
-          <span>{watermarkText.repeat(4)}</span>
+      {/* Subtle 2-row opposite-direction watermark marquee (top -> right, bottom -> left) */}
+      <div
+        aria-hidden="true"
+        className="mt-16 overflow-hidden select-none pointer-events-none py-4 space-y-1"
+      >
+        <div className="flex animate-infinite-scroll-reverse text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-text-primary/[0.03] whitespace-nowrap py-1">
+          <span>{topWatermark.repeat(6)}</span>
+          <span>{topWatermark.repeat(6)}</span>
+        </div>
+        <div className="flex animate-infinite-scroll text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-text-primary/[0.03] whitespace-nowrap py-1">
+          <span>{bottomWatermark.repeat(6)}</span>
+          <span>{bottomWatermark.repeat(6)}</span>
         </div>
       </div>
     </section>
