@@ -129,28 +129,28 @@ export function HeroSection() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
-        <div className="relative w-full max-w-[540px] flex items-center justify-center sm:justify-start sm:pl-10 py-8">
-          {/* Portrait stage with orbit rings centered behind the portrait */}
+        <div className="relative w-full max-w-[580px] flex items-center justify-center sm:justify-start sm:pl-6 py-8">
+          {/* Portrait stage with orbit rings centered behind the enlarged portrait */}
           <div className="relative flex items-center justify-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[300px] sm:w-[350px] aspect-square rounded-full border border-dashed border-text-secondary/25"
+              className="pointer-events-none absolute w-[340px] sm:w-[420px] aspect-square rounded-full border border-dashed border-text-secondary/25"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[260px] sm:w-[295px] aspect-square rounded-full border border-dashed border-text-secondary/20"
+              className="pointer-events-none absolute w-[285px] sm:w-[350px] aspect-square rounded-full border border-dashed border-text-secondary/20"
             />
 
-            {/* Tilted </> glass badge on upper-left */}
+            {/* Tilted </> solid high-contrast badge on upper-left */}
             <div
               aria-hidden="true"
-              className="floating hidden sm:flex items-center justify-center w-14 h-14 bg-white/90 dark:bg-[#16161a]/90 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-xl rounded-2xl -rotate-12 absolute top-8 -left-7 z-20"
+              className="floating hidden sm:flex items-center justify-center w-14 h-14 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_12px_32px_rgba(15,23,42,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.85)] rounded-2xl -rotate-12 absolute top-10 -left-5 z-20"
             >
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait: borderless transparent cutout with theme glow outline */}
-            <div className="relative z-10 w-60 sm:w-72 aspect-[3/4] flex items-end justify-center group">
+            {/* Center Portrait: larger borderless transparent cutout with theme glow outline */}
+            <div className="relative z-10 w-72 sm:w-80 lg:w-[360px] aspect-[3/4] flex items-end justify-center group">
               {!imgError ? (
                 <img
                   src={profileData.heroAvatarUrl}
@@ -158,8 +158,8 @@ export function HeroSection() {
                   onError={() => setImgError(true)}
                   className="w-full h-full object-contain object-bottom hero-cutout-glow group-hover:scale-105 transition-transform duration-700"
                   style={{
-                    maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
+                    maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
                   }}
                 />
               ) : (
@@ -169,41 +169,43 @@ export function HeroSection() {
               )}
             </div>
 
-            {/* Floating Card 2: Bottom-left stat */}
-            <div className="hidden sm:block floating absolute bottom-6 -left-10 z-20 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl px-4 py-3">
+            {/* Floating Card 2: Bottom-left stat (solid high-contrast) */}
+            <div className="hidden sm:block floating absolute bottom-10 -left-6 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3">
               <p
-                className="font-display text-lg font-bold leading-none"
+                className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
                 {projectsData.length}+
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 Project Selesai
               </p>
             </div>
 
-            {/* Floating Card 3: Bottom-right stat */}
+            {/* Floating Card 3: Bottom-right stat (solid high-contrast) */}
             <div
-              className="hidden sm:block floating absolute -bottom-2 -right-8 z-20 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl px-4 py-3"
+              className="hidden sm:block floating absolute bottom-2 -right-4 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3"
               style={{ animationDelay: '300ms' }}
             >
               <p
-                className="font-display text-lg font-bold leading-none"
+                className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
                 {techStackData.length}+
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mt-1">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 Tools &amp; Skills
               </p>
             </div>
           </div>
 
-          {/* Floating Card 1: Keahlian Utama (positioned to the right of portrait, never covering face) */}
-          <div className="hidden sm:block absolute top-10 right-0 z-20 w-56 lg:w-64 bg-white/92 dark:bg-[#16161a]/92 backdrop-blur-xl border border-black/10 dark:border-white/15 shadow-2xl hover-card-lift rounded-2xl p-4 space-y-3">
-            <div className="flex items-center gap-2">
+          {/* Floating Card 1: Keahlian Utama (solid high-contrast, never overlaps face) */}
+          <div className="hidden sm:block absolute top-12 right-0 z-20 w-56 lg:w-64 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_20px_48px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.92)] hover-card-lift rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-slate-900/10 dark:border-white/10">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
-              <p className="text-xs font-bold text-text-primary tracking-wide">Keahlian Utama</p>
+              <p className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">
+                Keahlian Utama
+              </p>
             </div>
             <ul className="space-y-2.5">
               {CORE_SKILLS.map((skill) => (
@@ -214,10 +216,10 @@ export function HeroSection() {
                     style={{ backgroundColor: 'var(--glow)' }}
                   />
                   <div>
-                    <p className="text-xs font-semibold text-text-primary leading-tight">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                       {skill.title}
                     </p>
-                    <p className="text-[11px] text-text-secondary leading-snug mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5">
                       {skill.detail}
                     </p>
                   </div>
