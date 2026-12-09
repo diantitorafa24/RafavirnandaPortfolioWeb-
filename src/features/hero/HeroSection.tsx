@@ -107,39 +107,59 @@ export function HeroSection() {
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
         <div className="relative w-full max-w-[620px] flex items-center justify-center sm:justify-start sm:pl-4 py-8">
-          {/* Portrait stage with orbit rings centered behind the enlarged portrait */}
+          {/* Portrait stage with torn-paper kinetic text band & jagged sticker cutout */}
           <div className="relative flex items-center justify-center">
-            {/* Soft natural ambient aura behind portrait (never clipped) */}
+            {/* Torn-paper dark strip + giant kinetic moving text behind the cutout portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-10 rounded-full blur-3xl opacity-55 dark:opacity-40 transition-opacity duration-500"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 45%, var(--glow) 0%, transparent 68%)',
-              }}
-            />
-            {/* Outer rotating dashed HUD ring with orbital nodes (black in light, white in dark) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute w-[370px] sm:w-[450px] aspect-square rounded-full border border-dashed border-slate-900/35 dark:border-white/35 animate-[spin_28s_linear_infinite] motion-reduce:animate-none"
+              className="pointer-events-none absolute -left-8 -right-8 sm:-left-12 sm:-right-32 top-1/2 -translate-y-1/2 -rotate-2 z-0"
             >
-              <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-slate-900 dark:bg-white shadow-[0_0_10px_rgba(15,23,42,0.75)] dark:shadow-[0_0_12px_rgba(255,255,255,0.9)]" />
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-slate-900/75 dark:bg-white/80 shadow-[0_0_8px_rgba(15,23,42,0.5)] dark:shadow-[0_0_10px_rgba(255,255,255,0.7)]" />
-            </div>
+              {/* Top torn paper edge */}
+              <svg
+                viewBox="0 0 1200 32"
+                preserveAspectRatio="none"
+                className="w-full h-5 sm:h-6 text-[#111114] dark:text-[#070709] drop-shadow-[0_-4px_6px_rgba(0,0,0,0.25)] block -mb-px"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0,32 L0,18 L34,12 L68,22 L106,9 L142,20 L185,11 L226,23 L268,8 L314,19 L355,10 L398,24 L442,12 L486,21 L530,9 L576,22 L620,10 L664,20 L710,8 L754,23 L798,11 L844,21 L888,9 L932,22 L978,12 L1022,20 L1068,10 L1114,22 L1158,13 L1200,19 L1200,32 Z"
+                />
+              </svg>
 
-            {/* Middle counter-rotating futuristic arc ring */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute w-[325px] sm:w-[395px] aspect-square rounded-full border-2 border-transparent border-t-slate-900/65 border-r-slate-900/20 border-b-slate-900/50 dark:border-t-white/70 dark:border-r-white/20 dark:border-b-white/50 animate-[spin_18s_linear_infinite_reverse] motion-reduce:animate-none"
-            >
-              <span className="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-900/80 dark:bg-white/85" />
-            </div>
+              {/* Kinetic scrolling typography strip */}
+              <div className="bg-[#111114] dark:bg-[#070709] py-6 sm:py-8 overflow-hidden shadow-[0_18px_38px_rgba(0,0,0,0.38)]">
+                <div className="animate-infinite-scroll flex items-center gap-8 whitespace-nowrap">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="flex items-center gap-8">
+                      <span className="font-display font-black italic uppercase tracking-tight text-white/90 text-5xl sm:text-6xl lg:text-7xl leading-none">
+                        RAFAVIRNANDA
+                      </span>
+                      <span className="text-[#ef233c] text-3xl sm:text-4xl font-black">&#9670;</span>
+                      <span className="font-display font-black italic uppercase tracking-tight text-white/75 text-5xl sm:text-6xl lg:text-7xl leading-none">
+                        WEB DEVELOPER
+                      </span>
+                      <span className="text-[#ef233c] text-3xl sm:text-4xl font-black">&#9670;</span>
+                      <span className="font-display font-black italic uppercase tracking-tight text-white/90 text-5xl sm:text-6xl lg:text-7xl leading-none">
+                        NOC ENGINEER
+                      </span>
+                      <span className="text-[#ef233c] text-3xl sm:text-4xl font-black">&#9670;</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-            {/* Inner breathing dotted ring */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute w-[280px] sm:w-[340px] aspect-square rounded-full border border-dotted border-slate-900/35 dark:border-white/35 animate-[pulse_4s_ease-in-out_infinite] motion-reduce:animate-none"
-            />
+              {/* Bottom torn paper edge */}
+              <svg
+                viewBox="0 0 1200 32"
+                preserveAspectRatio="none"
+                className="w-full h-5 sm:h-6 text-[#111114] dark:text-[#070709] drop-shadow-[0_6px_8px_rgba(0,0,0,0.28)] block -mt-px"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0,0 L1200,0 L1200,14 L1162,22 L1120,11 L1076,23 L1030,10 L986,21 L940,9 L896,22 L850,12 L804,23 L760,9 L714,20 L670,11 L624,24 L578,10 L534,21 L488,9 L444,22 L398,11 L354,23 L308,10 L264,20 L218,9 L174,22 L128,12 L84,21 L40,10 L0,18 Z"
+                />
+              </svg>
+            </div>
 
             {/* Tilted </> solid high-contrast badge on upper-left */}
             <div
@@ -149,21 +169,21 @@ export function HeroSection() {
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait: larger borderless transparent cutout with gentle floating & unclipped glow */}
+            {/* Center Portrait: jagged paper-cutout sticker with gentle floating */}
             <div
               className="floating relative z-10 w-80 sm:w-[350px] lg:w-[400px] aspect-[3/4] flex items-end justify-center group overflow-visible"
               style={{ animationDuration: '5s' }}
             >
               {!imgError ? (
-                <div className="w-full h-full hero-cutout-glow group-hover:scale-105 transition-transform duration-700">
+                <div className="w-full h-full drop-shadow-[0_18px_32px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-700">
                   <img
                     src={profileData.heroAvatarUrl}
                     alt={profileData.fullName}
                     onError={() => setImgError(true)}
                     className="w-full h-full object-contain object-bottom"
                     style={{
-                      maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                      WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                      maskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
                     }}
                   />
                 </div>

@@ -67,7 +67,7 @@ export const profileData: ProfileData = {
     'MikroTik • Laravel • n8n',
   ],
   avatarUrl: '/images/avatar-about-default.jpg',
-  heroAvatarUrl: '/images/avatar-hero.png',
+  heroAvatarUrl: '/images/avatar-hero-sticker.png',
   whoAmI:
     'Saya adalah siswa kelas XII Rekayasa Perangkat Lunak di SMKN 6 Kota Bekasi yang memulai karier industri melalui program PKL di PT Digital Inovasi Solusi Asia (DISA), lalu direkrut langsung sebagai staff Network Operations Center (NOC) dengan izin resmi sekolah.',
   myApproach:

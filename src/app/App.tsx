@@ -1,6 +1,5 @@
 import { Preloader } from '@/components/layout/Preloader';
 import { ThemeBackground } from '@/components/layout/ThemeBackground';
-import { CrackedGlassOverlay } from '@/components/layout/CrackedGlassOverlay';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/features/hero/HeroSection';
@@ -16,7 +15,6 @@ export function App() {
   return (
     <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
       <ThemeBackground />
-      <CrackedGlassOverlay />
       <Preloader />
       <Navbar />
 
