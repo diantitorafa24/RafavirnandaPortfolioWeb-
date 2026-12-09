@@ -19,10 +19,10 @@ export function SectionHeader({ eyebrow, title, className }: SectionHeaderProps)
       transition={{ duration: 0.65, ease: 'easeOut' }}
       className={cn('mb-16 md:mb-24 w-full text-left', className)}
     >
-      <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">
+      <h2 className="font-mono text-xs sm:text-sm font-medium tracking-[0.25em] text-text-secondary uppercase mb-3">
         {eyebrow}
       </h2>
-      <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">
+      <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-text-primary tracking-tight">
         {title}
       </h3>
     </motion.div>

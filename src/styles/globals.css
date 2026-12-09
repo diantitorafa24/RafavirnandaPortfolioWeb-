@@ -187,12 +187,6 @@
 /* Cracked glass SVG overlay */
 .cracks-overlay {
   pointer-events: none;
-  mask-image: radial-gradient(ellipse at 85% 15%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 75%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at 85% 15%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.25) 75%
-  );
 }
 
 .cracks-overlay path {

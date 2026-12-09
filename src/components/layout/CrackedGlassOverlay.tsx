@@ -159,7 +159,16 @@ export function CrackedGlassOverlay() {
       aria-hidden="true"
       className="cracks-overlay fixed inset-0 w-full h-full z-[3] text-text-primary"
     >
-      <g ref={shardsRef} className="transition-transform duration-300 ease-out" />
+      <defs>
+        <radialGradient id="impact-fade" cx="85%" cy="16%" r="65%">
+          <stop offset="0%" stopColor="white" stopOpacity="1" />
+          <stop offset="100%" stopColor="white" stopOpacity="0.22" />
+        </radialGradient>
+        <mask id="impact-mask">
+          <rect width="100%" height="100%" fill="url(#impact-fade)" />
+        </mask>
+      </defs>
+      <g ref={shardsRef} mask="url(#impact-mask)" className="transition-transform duration-300 ease-out" />
       <g ref={cracksRef} className="transition-transform duration-300 ease-out" />
     </svg>
   );

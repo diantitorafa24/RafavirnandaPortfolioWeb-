@@ -56,9 +56,9 @@ export function HeroSection() {
       >
         <div className="flex flex-col gap-2">
           <div>
-            <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter leading-tight">
+            <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-normal tracking-tight leading-tight">
               Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-[#0f172a] to-[#64748b] dark:from-[#f8fafc] dark:to-[#94a3b8] bg-clip-text text-transparent">
+              <span className="font-medium bg-gradient-to-r from-[#17171a] to-[#5c5c66] dark:from-[#ededec] dark:to-[#9a9aa0] bg-clip-text text-transparent">
                 {profileData.shortName}
               </span>
             </h1>
