@@ -149,14 +149,18 @@ export function HeroSection() {
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait: clean circular frame nested inside the dashed HUD orbit */}
-            <div className="relative z-10 w-56 sm:w-64 aspect-square rounded-full p-1.5 bg-background/80 border border-text-secondary/20 overflow-hidden group shadow-2xl">
+            {/* Center Portrait: borderless transparent cutout with theme glow outline */}
+            <div className="relative z-10 w-60 sm:w-72 aspect-[3/4] flex items-end justify-center group">
               {!imgError ? (
                 <img
-                  src={profileData.avatarUrl}
+                  src={profileData.heroAvatarUrl}
                   alt={profileData.fullName}
                   onError={() => setImgError(true)}
-                  className="w-full h-full rounded-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-contain object-bottom hero-cutout-glow group-hover:scale-105 transition-transform duration-700"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
+                  }}
                 />
               ) : (
                 <div className="w-full h-full rounded-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
