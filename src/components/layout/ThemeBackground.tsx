@@ -1,6 +1,6 @@
 /**
- * Fixed full-bleed crumpled grid paper background that smoothly crossfades
- * between light (/images/bg-paper-light.jpg) and dark (/images/bg-paper-dark.jpg) modes.
+ * Fixed full-bleed crumpled paper background (portrait on mobile, landscape on desktop)
+ * paired with a crisp graph-paper grid ("jaring kotak-kotak") for both Light and Dark modes.
  */
 export function ThemeBackground() {
   return (
@@ -8,15 +8,50 @@ export function ThemeBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background transition-colors duration-700"
     >
-      <img
-        src="/images/bg-paper-light.jpg"
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-100 dark:opacity-0 transition-opacity duration-700 ease-in-out"
+      {/* Mobile (Portrait) */}
+      <div className="md:hidden absolute inset-0">
+        <img
+          src="/images/bg-paper-mobile-light.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-100 dark:opacity-0 transition-opacity duration-700 ease-in-out"
+        />
+        <img
+          src="/images/bg-paper-mobile-dark.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-700 ease-in-out"
+        />
+      </div>
+
+      {/* Desktop / Laptop (Landscape) */}
+      <div className="hidden md:block absolute inset-0">
+        <img
+          src="/images/bg-paper-desktop-light.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-100 dark:opacity-0 transition-opacity duration-700 ease-in-out"
+        />
+        <img
+          src="/images/bg-paper-desktop-dark.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-700 ease-in-out"
+        />
+      </div>
+
+      {/* Crisp graph-paper grid ("jaring kotak-kotak") */}
+      <div
+        className="absolute inset-0 dark:hidden"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
       />
-      <img
-        src="/images/bg-paper-dark.jpg"
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-700 ease-in-out"
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
       />
     </div>
   );
