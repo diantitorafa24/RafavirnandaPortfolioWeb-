@@ -141,13 +141,27 @@ export function HeroSection() {
                   'radial-gradient(circle at 50% 45%, var(--glow) 0%, transparent 68%)',
               }}
             />
+            {/* Outer rotating dashed HUD ring with orbital nodes (black in light, white in dark) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[370px] sm:w-[450px] aspect-square rounded-full border border-dashed border-text-secondary/25"
-            />
+              className="pointer-events-none absolute w-[370px] sm:w-[450px] aspect-square rounded-full border border-dashed border-slate-900/35 dark:border-white/35 animate-[spin_28s_linear_infinite] motion-reduce:animate-none"
+            >
+              <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-slate-900 dark:bg-white shadow-[0_0_10px_rgba(15,23,42,0.75)] dark:shadow-[0_0_12px_rgba(255,255,255,0.9)]" />
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-slate-900/75 dark:bg-white/80 shadow-[0_0_8px_rgba(15,23,42,0.5)] dark:shadow-[0_0_10px_rgba(255,255,255,0.7)]" />
+            </div>
+
+            {/* Middle counter-rotating futuristic arc ring */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[310px] sm:w-[380px] aspect-square rounded-full border border-dashed border-text-secondary/20"
+              className="pointer-events-none absolute w-[325px] sm:w-[395px] aspect-square rounded-full border-2 border-transparent border-t-slate-900/65 border-r-slate-900/20 border-b-slate-900/50 dark:border-t-white/70 dark:border-r-white/20 dark:border-b-white/50 animate-[spin_18s_linear_infinite_reverse] motion-reduce:animate-none"
+            >
+              <span className="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-900/80 dark:bg-white/85" />
+            </div>
+
+            {/* Inner breathing dotted ring */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[280px] sm:w-[340px] aspect-square rounded-full border border-dotted border-slate-900/35 dark:border-white/35 animate-[pulse_4s_ease-in-out_infinite] motion-reduce:animate-none"
             />
 
             {/* Tilted </> solid high-contrast badge on upper-left */}
