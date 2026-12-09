@@ -16,8 +16,8 @@ export default {
         'text-project-card': 'var(--text-project-card)',
       },
       fontFamily: {
-        sans: ['"Poppins"', 'sans-serif'],
-        display: ['"Poppins"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },

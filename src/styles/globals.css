@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
+  --background: #f2f2f1;
   --foreground: #ffffff;
-  --thirdary: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --button-hover: #e2e8f0;
-  --bg-project-card: #ffffff;
-  --text-project-card: #f8fafc;
+  --thirdary: #e8e8e6;
+  --text-primary: #17171a;
+  --text-secondary: #5c5c66;
+  --button-hover: #e2e2e0;
+  --bg-project-card: rgba(255, 255, 255, 0.45);
+  --text-project-card: #f2f2f1;
+
+  --glass: rgba(255, 255, 255, 0.48);
+  --glass-fallback: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --crack: rgba(20, 20, 30, 0.55);
+  --glow: #5b6cff;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #121212;
-  --thirdary: #171717;
-  --text-primary: #ececec;
-  --text-secondary: #a1a1aa;
-  --button-hover: #262626;
-  --bg-project-card: #171717;
-  --text-project-card: #0a0a0a;
+  --background: #0b0b0c;
+  --foreground: #121214;
+  --thirdary: #17171a;
+  --text-primary: #ededec;
+  --text-secondary: #9a9aa0;
+  --button-hover: #26262a;
+  --bg-project-card: rgba(255, 255, 255, 0.05);
+  --text-project-card: #0b0b0c;
+
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-fallback: rgba(18, 18, 22, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --crack: rgba(255, 255, 255, 0.55);
+  --glow: #7df9ff;
 }
 
 @layer base {
@@ -29,11 +41,19 @@
     background-color: var(--background);
     color: var(--text-primary);
     scroll-behavior: smooth;
-    transition: background-color 0.5s ease, color 0.4s ease;
+    transition: background-color 0.45s ease, color 0.35s ease;
   }
 
   body {
-    transition: background-color 0.5s ease, color 0.4s ease;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.45s ease, color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', sans-serif;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -101,6 +121,104 @@
   }
 }
 
+/* Cracked Glass Futuristik panels with backdrop-filter fallback */
+.glass-panel {
+  background-color: var(--glass-fallback);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 20px 50px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dark .glass-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 60px rgba(0, 0, 0, 0.42);
+}
+
+.glass-shard {
+  background-color: var(--glass-fallback);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: background-color 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dark .glass-shard {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+  .glass-panel {
+    background-color: var(--glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .glass-shard {
+    background-color: var(--glass);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+}
+
+/* Subtle zoom + silhouette shadow on hover (black in light mode, white in dark mode) */
+.hover-card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.hover-card-lift:hover {
+  transform: scale(1.02) translateY(-4px) !important;
+  border-color: color-mix(in srgb, var(--glow) 40%, var(--glass-border));
+  box-shadow:
+    0 20px 42px -12px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(15, 23, 42, 0.14);
+}
+
+.dark .hover-card-lift:hover {
+  box-shadow:
+    0 20px 44px -12px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+/* Cracked glass SVG overlay */
+.cracks-overlay {
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 85% 15%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 75%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 85% 15%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.25) 75%
+  );
+}
+
+.cracks-overlay path {
+  fill: none;
+  stroke: var(--crack);
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+@media (min-width: 768px) {
+  .cracks-overlay path {
+    filter: drop-shadow(0 0 3px var(--glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card-lift:hover {
+    transform: none !important;
+  }
+
+  .cracks-overlay path {
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -144,65 +262,4 @@
 
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #3f3f46;
-}
-
-/* Monochrome futuristic frosted glass surfaces */
-.glass-panel {
-  background-color: rgba(255, 255, 255, 0.58);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 10px 30px -10px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.5s ease, border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.dark .glass-panel {
-  background-color: rgba(18, 18, 18, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 12px 36px -10px rgba(0, 0, 0, 0.55);
-}
-
-.glass-shard {
-  background-color: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.dark .glass-shard {
-  background-color: rgba(23, 23, 23, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Subtle zoom + silhouette shadow on hover (black in light mode, white in dark mode) */
-.hover-card-lift {
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.hover-card-lift:hover {
-  transform: scale(1.02) translateY(-4px) !important;
-  box-shadow:
-    0 20px 42px -12px rgba(15, 23, 42, 0.22),
-    0 0 0 1px rgba(15, 23, 42, 0.14);
-}
-
-.dark .hover-card-lift:hover {
-  box-shadow:
-    0 20px 44px -12px rgba(255, 255, 255, 0.16),
-    0 0 0 1px rgba(255, 255, 255, 0.22);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hover-card-lift:hover {
-    transform: none;
-  }
 }
