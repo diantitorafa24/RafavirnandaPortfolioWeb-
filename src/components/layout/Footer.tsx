@@ -4,10 +4,12 @@ import { profileData, type SocialLink } from '@/data/profileData';
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
-  { href: '#techstack', label: 'Tech Stack' },
   { href: '#projects', label: 'Projects' },
-  { href: '#contacts', label: 'Contacts' },
+  { href: '#certificates', label: 'Certificates' },
+  { href: '#service', label: 'Service' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 function getSocialIcon(platform: SocialLink['platform']) {

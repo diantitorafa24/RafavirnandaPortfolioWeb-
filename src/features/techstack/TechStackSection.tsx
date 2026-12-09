@@ -99,8 +99,8 @@ const GROUPS: Array<{
 export function TechStackSection() {
   return (
     <section
-      id="techstack"
-      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative border-t border-text-secondary/10 overflow-hidden"
+      id="skills"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative border-t border-text-secondary/10 overflow-hidden"
     >
       <div className="px-6 md:px-12">
         <SectionHeader eyebrow="Skills & Tools" title="My Tech Stack" />

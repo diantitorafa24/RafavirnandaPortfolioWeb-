@@ -5,9 +5,11 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { AboutSection } from '@/features/about/AboutSection';
-import { ExperienceSection } from '@/features/experience/ExperienceSection';
 import { TechStackSection } from '@/features/techstack/TechStackSection';
+import { ExperienceSection } from '@/features/experience/ExperienceSection';
 import { ProjectsSection } from '@/features/portfolio/ProjectsSection';
+import { CertificatesSection } from '@/features/certificates/CertificatesSection';
+import { ServicesSection } from '@/features/services/ServicesSection';
 import { ContactSection } from '@/features/contact/ContactSection';
 
 export function App() {
@@ -21,9 +23,11 @@ export function App() {
       <main className="relative z-[5] flex-1">
         <HeroSection />
         <AboutSection />
-        <ExperienceSection />
         <TechStackSection />
+        <ExperienceSection />
         <ProjectsSection />
+        <CertificatesSection />
+        <ServicesSection />
         <ContactSection />
       </main>
 

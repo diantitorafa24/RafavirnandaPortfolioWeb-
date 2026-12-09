@@ -40,8 +40,8 @@ export function ContactSection() {
 
   return (
     <section
-      id="contacts"
-      className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative overflow-hidden border-t border-text-secondary/10"
+      id="contact"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative overflow-hidden border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
         <SectionHeader eyebrow="Get In Touch" title="Contact Me" />

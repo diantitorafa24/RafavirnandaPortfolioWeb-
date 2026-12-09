@@ -82,7 +82,7 @@ export function HeroSection() {
             </a>
 
             <a
-              href="#contacts"
+              href="#contact"
               className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
             >
               <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
