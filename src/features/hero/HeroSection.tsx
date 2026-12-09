@@ -138,7 +138,7 @@ export function HeroSection() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute w-[235px] sm:w-[275px] h-[290px] sm:h-[340px] rounded-3xl border border-dashed border-text-secondary/20"
+              className="pointer-events-none absolute w-[260px] sm:w-[295px] aspect-square rounded-full border border-dashed border-text-secondary/20"
             />
 
             {/* Tilted </> glass badge on upper-left */}
@@ -149,21 +149,17 @@ export function HeroSection() {
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait with smooth bottom fade */}
-            <div className="relative z-10 w-56 sm:w-64 aspect-[3/4] rounded-3xl overflow-hidden group shadow-2xl">
+            {/* Center Portrait: clean circular frame nested inside the dashed HUD orbit */}
+            <div className="relative z-10 w-56 sm:w-64 aspect-square rounded-full p-1.5 bg-background/80 border border-text-secondary/20 overflow-hidden group shadow-2xl">
               {!imgError ? (
                 <img
                   src={profileData.avatarUrl}
                   alt={profileData.fullName}
                   onError={() => setImgError(true)}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                  style={{
-                    maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
-                  }}
+                  className="w-full h-full rounded-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
+                <div className="w-full h-full rounded-full flex items-center justify-center bg-thirdary text-4xl font-bold text-text-primary">
                   RV
                 </div>
               )}
