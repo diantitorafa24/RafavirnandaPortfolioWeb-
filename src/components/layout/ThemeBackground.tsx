@@ -13,12 +13,12 @@ export function ThemeBackground() {
         <img
           src="/images/bg-paper-mobile-light.jpg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-100 dark:opacity-0 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 w-full h-full object-cover opacity-55 dark:opacity-0 transition-opacity duration-700 ease-in-out"
         />
         <img
           src="/images/bg-paper-mobile-dark.jpg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-50 transition-opacity duration-700 ease-in-out"
         />
       </div>
 
@@ -27,21 +27,24 @@ export function ThemeBackground() {
         <img
           src="/images/bg-paper-desktop-light.jpg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-100 dark:opacity-0 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 w-full h-full object-cover opacity-55 dark:opacity-0 transition-opacity duration-700 ease-in-out"
         />
         <img
           src="/images/bg-paper-desktop-dark.jpg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-50 transition-opacity duration-700 ease-in-out"
         />
       </div>
 
-      {/* Crisp graph-paper grid ("jaring kotak-kotak") */}
+      {/* Soft dimming veil so text and cards remain the primary focus */}
+      <div className="absolute inset-0 bg-[#f4f4f2]/40 dark:bg-[#09090b]/45 transition-colors duration-700" />
+
+      {/* Crisp subtle graph-paper grid ("jaring kotak-kotak") */}
       <div
         className="absolute inset-0 dark:hidden"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -49,7 +52,7 @@ export function ThemeBackground() {
         className="absolute inset-0 hidden dark:block"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
