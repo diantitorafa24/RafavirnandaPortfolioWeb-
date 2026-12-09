@@ -1,27 +1,12 @@
 import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Instagram, Mail, MapPin, MessageCircle, Music2 } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { ToastNotification, type ToastState } from '@/components/ui/ToastNotification';
-import { profileData, type SocialLink } from '@/data/profileData';
+import { profileData } from '@/data/profileData';
 import { ContactForm } from './ContactForm';
 import { CommentSection } from './CommentSection';
-
-function getPlatformIcon(platform: SocialLink['platform']) {
-  const cls = 'w-5 h-5 text-text-primary';
-  switch (platform) {
-    case 'GitHub':
-      return <Github className={cls} />;
-    case 'Instagram':
-      return <Instagram className={cls} />;
-    case 'TikTok':
-      return <Music2 className={cls} />;
-    case 'WhatsApp':
-      return <MessageCircle className={cls} />;
-    case 'Email':
-      return <Mail className={cls} />;
-  }
-}
 
 /**
  * Contact Me section matching ryhar.my.id's map + social cards grid,
@@ -86,7 +71,7 @@ export function ContactSection() {
               >
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-text-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shrink-0">
-                    {getPlatformIcon(social.platform)}
+                    <SocialBrandIcon platform={social.platform} className="w-7 h-7" />
                   </div>
                   <div className="hidden sm:block">
                     <h4 className="text-lg font-bold text-text-primary">{social.label}</h4>

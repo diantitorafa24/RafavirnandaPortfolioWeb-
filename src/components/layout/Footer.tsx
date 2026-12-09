@@ -1,5 +1,6 @@
-import { ArrowUp, Github, Instagram, MessageCircle, Music2 } from 'lucide-react';
-import { profileData, type SocialLink } from '@/data/profileData';
+import { ArrowUp } from 'lucide-react';
+import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
+import { profileData } from '@/data/profileData';
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
@@ -11,21 +12,6 @@ const NAV_LINKS = [
   { href: '#service', label: 'Service' },
   { href: '#contact', label: 'Contact' },
 ];
-
-function getSocialIcon(platform: SocialLink['platform']) {
-  switch (platform) {
-    case 'GitHub':
-      return <Github className="w-4 h-4" />;
-    case 'Instagram':
-      return <Instagram className="w-4 h-4" />;
-    case 'TikTok':
-      return <Music2 className="w-4 h-4" />;
-    case 'WhatsApp':
-      return <MessageCircle className="w-4 h-4" />;
-    default:
-      return null;
-  }
-}
 
 /**
  * Minimalist 3-column footer matching ryhar.my.id with theme tokens and Back to Top.
@@ -84,7 +70,7 @@ export function Footer() {
                   aria-label={`${social.label} (${social.handle})`}
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-text-secondary/20 text-text-secondary hover:text-text-primary hover:border-text-primary transition-colors text-xs font-medium"
                 >
-                  {getSocialIcon(social.platform)}
+                  <SocialBrandIcon platform={social.platform} className="w-4 h-4" />
                   <span>{social.label}</span>
                 </a>
               ))}

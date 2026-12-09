@@ -1,34 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Code2,
-  Github,
-  Instagram,
-  Mail,
-  MessageCircle,
-  Music2,
-  ShieldCheck,
-} from 'lucide-react';
-import { profileData, type SocialLink } from '@/data/profileData';
+import { ArrowRight, Code2, Mail, ShieldCheck } from 'lucide-react';
+import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
+import { profileData } from '@/data/profileData';
 import { projectsData } from '@/data/projectsData';
 import { techStackData } from '@/data/techStackData';
 import { RoleTypewriter } from './RoleTypewriter';
-
-function getSocialIcon(platform: SocialLink['platform']) {
-  switch (platform) {
-    case 'GitHub':
-      return <Github className="w-5 h-5" />;
-    case 'Instagram':
-      return <Instagram className="w-5 h-5" />;
-    case 'TikTok':
-      return <Music2 className="w-5 h-5" />;
-    case 'WhatsApp':
-      return <MessageCircle className="w-5 h-5" />;
-    default:
-      return <Mail className="w-5 h-5" />;
-  }
-}
 
 const CORE_SKILLS = [
   {
@@ -112,9 +89,9 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (${social.handle})`}
                   title={`${social.label} — ${social.handle}`}
-                  className="p-3 glass-shard rounded-xl hover:border-text-primary hover:bg-text-primary hover:text-background text-text-primary hover:-translate-y-1 active:scale-95 transition-all duration-300"
+                  className="p-2.5 glass-shard rounded-xl hover:border-text-primary hover:-translate-y-1 active:scale-95 transition-all duration-300"
                 >
-                  {getSocialIcon(social.platform)}
+                  <SocialBrandIcon platform={social.platform} className="w-6 h-6" />
                 </a>
               ))}
             </div>
@@ -172,8 +149,11 @@ export function HeroSection() {
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
 
-            {/* Center Portrait: larger borderless transparent cutout with unclipped spreading glow */}
-            <div className="relative z-10 w-80 sm:w-[350px] lg:w-[400px] aspect-[3/4] flex items-end justify-center group overflow-visible">
+            {/* Center Portrait: larger borderless transparent cutout with gentle floating & unclipped glow */}
+            <div
+              className="floating relative z-10 w-80 sm:w-[350px] lg:w-[400px] aspect-[3/4] flex items-end justify-center group overflow-visible"
+              style={{ animationDuration: '5s' }}
+            >
               {!imgError ? (
                 <div className="w-full h-full hero-cutout-glow group-hover:scale-105 transition-transform duration-700">
                   <img
@@ -225,7 +205,10 @@ export function HeroSection() {
           </div>
 
           {/* Floating Card 1: Keahlian Utama (solid high-contrast, never overlaps face) */}
-          <div className="hidden sm:block absolute top-12 right-0 z-20 w-56 lg:w-64 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_20px_48px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.92)] hover-card-lift rounded-2xl p-4 space-y-3">
+          <div
+            className="hidden sm:block floating absolute top-12 right-0 z-20 w-56 lg:w-64 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_20px_48px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.92)] hover-card-lift rounded-2xl p-4 space-y-3"
+            style={{ animationDelay: '600ms' }}
+          >
             <div className="flex items-center gap-2 pb-2 border-b border-slate-900/10 dark:border-white/10">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
               <p className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">
