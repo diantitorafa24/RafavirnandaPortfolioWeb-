@@ -1,5 +1,6 @@
--- Admin Dashboard Schema & Storage Policies for Rafavirnanda Portfolio
--- Jalankan SQL ini satu kali di Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
+-- Admin Dashboard Schema, Visitor Analytics & Owner-Only RLS Policies
+-- Jalankan SQL ini di Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
+-- Hanya akun pemilik (diantitorafa24@gmail.com) yang diizinkan mengakses/mengubah data admin.
 
 -- 1. Site Settings (Hero & About Photo URLs)
 CREATE TABLE IF NOT EXISTS public.site_settings (
@@ -22,11 +23,12 @@ CREATE POLICY "Public read site_settings"
   USING (true);
 
 DROP POLICY IF EXISTS "Authenticated manage site_settings" ON public.site_settings;
-CREATE POLICY "Authenticated manage site_settings"
+DROP POLICY IF EXISTS "Owner manage site_settings" ON public.site_settings;
+CREATE POLICY "Owner manage site_settings"
   ON public.site_settings FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
 -- 2. Dynamic Projects
 CREATE TABLE IF NOT EXISTS public.portfolio_projects (
@@ -54,11 +56,12 @@ CREATE POLICY "Public read portfolio_projects"
   USING (true);
 
 DROP POLICY IF EXISTS "Authenticated manage portfolio_projects" ON public.portfolio_projects;
-CREATE POLICY "Authenticated manage portfolio_projects"
+DROP POLICY IF EXISTS "Owner manage portfolio_projects" ON public.portfolio_projects;
+CREATE POLICY "Owner manage portfolio_projects"
   ON public.portfolio_projects FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
 -- 3. Dynamic Certificates
 CREATE TABLE IF NOT EXISTS public.portfolio_certificates (
@@ -82,32 +85,69 @@ CREATE POLICY "Public read portfolio_certificates"
   USING (true);
 
 DROP POLICY IF EXISTS "Authenticated manage portfolio_certificates" ON public.portfolio_certificates;
-CREATE POLICY "Authenticated manage portfolio_certificates"
+DROP POLICY IF EXISTS "Owner manage portfolio_certificates" ON public.portfolio_certificates;
+CREATE POLICY "Owner manage portfolio_certificates"
   ON public.portfolio_certificates FOR ALL
   TO authenticated
-  USING (true)
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+-- 4. Visitor Analytics (site_visits)
+CREATE TABLE IF NOT EXISTS public.site_visits (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  page_path TEXT NOT NULL DEFAULT '/',
+  referrer TEXT NOT NULL DEFAULT 'Direct',
+  device_type TEXT NOT NULL DEFAULT 'Desktop',
+  browser TEXT NOT NULL DEFAULT 'Other',
+  screen_size TEXT NOT NULL DEFAULT '-',
+  visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_site_visits_visited_at ON public.site_visits (visited_at DESC);
+
+ALTER TABLE public.site_visits ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public insert site_visits" ON public.site_visits;
+CREATE POLICY "Public insert site_visits"
+  ON public.site_visits FOR INSERT
+  TO anon, authenticated
   WITH CHECK (true);
 
--- 4. Admin Moderation Policies for existing contact_messages & comments
+DROP POLICY IF EXISTS "Owner read site_visits" ON public.site_visits;
+CREATE POLICY "Owner read site_visits"
+  ON public.site_visits FOR SELECT
+  TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+DROP POLICY IF EXISTS "Owner delete site_visits" ON public.site_visits;
+CREATE POLICY "Owner delete site_visits"
+  ON public.site_visits FOR DELETE
+  TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+-- 5. Owner-Only Moderation Policies for contact_messages & comments
 DROP POLICY IF EXISTS "Authenticated read contact_messages" ON public.contact_messages;
-CREATE POLICY "Authenticated read contact_messages"
+DROP POLICY IF EXISTS "Owner read contact_messages" ON public.contact_messages;
+CREATE POLICY "Owner read contact_messages"
   ON public.contact_messages FOR SELECT
   TO authenticated
-  USING (true);
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
 DROP POLICY IF EXISTS "Authenticated delete contact_messages" ON public.contact_messages;
-CREATE POLICY "Authenticated delete contact_messages"
+DROP POLICY IF EXISTS "Owner delete contact_messages" ON public.contact_messages;
+CREATE POLICY "Owner delete contact_messages"
   ON public.contact_messages FOR DELETE
   TO authenticated
-  USING (true);
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
 DROP POLICY IF EXISTS "Authenticated delete comments" ON public.comments;
-CREATE POLICY "Authenticated delete comments"
+DROP POLICY IF EXISTS "Owner delete comments" ON public.comments;
+CREATE POLICY "Owner delete comments"
   ON public.comments FOR DELETE
   TO authenticated
-  USING (true);
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
--- 5. Storage Bucket for Admin Media Uploads (Hero, About, Projects, Certificates, Gallery)
+-- 6. Storage Bucket for Admin Media Uploads (Owner-only write/delete)
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('portfolio-media', 'portfolio-media', true)
 ON CONFLICT (id) DO NOTHING;
@@ -119,13 +159,21 @@ CREATE POLICY "Public read portfolio-media"
   USING (bucket_id = 'portfolio-media');
 
 DROP POLICY IF EXISTS "Authenticated upload portfolio-media" ON storage.objects;
-CREATE POLICY "Authenticated upload portfolio-media"
+DROP POLICY IF EXISTS "Owner upload portfolio-media" ON storage.objects;
+CREATE POLICY "Owner upload portfolio-media"
   ON storage.objects FOR INSERT
   TO authenticated
-  WITH CHECK (bucket_id = 'portfolio-media');
+  WITH CHECK (
+    bucket_id = 'portfolio-media'
+    AND (auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com'
+  );
 
 DROP POLICY IF EXISTS "Authenticated delete portfolio-media" ON storage.objects;
-CREATE POLICY "Authenticated delete portfolio-media"
+DROP POLICY IF EXISTS "Owner delete portfolio-media" ON storage.objects;
+CREATE POLICY "Owner delete portfolio-media"
   ON storage.objects FOR DELETE
   TO authenticated
-  USING (bucket_id = 'portfolio-media');
+  USING (
+    bucket_id = 'portfolio-media'
+    AND (auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com'
+  );

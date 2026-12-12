@@ -12,6 +12,7 @@ import { CertificatesSection } from '@/features/certificates/CertificatesSection
 import { ServicesSection } from '@/features/services/ServicesSection';
 import { ContactSection } from '@/features/contact/ContactSection';
 import { usePortfolioContent } from '@/hooks/usePortfolioContent';
+import { trackPageVisit } from '@/services/visitService';
 
 const AdminPage = lazy(() => import('@/features/admin/AdminPage'));
 
@@ -26,6 +27,12 @@ export function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (!isAdminRoute) {
+      void trackPageVisit();
+    }
+  }, [isAdminRoute]);
 
   const navigateTo = (path: '/' | '/admin') => {
     if (window.location.pathname !== path) {
@@ -66,7 +73,7 @@ export function App() {
         <ContactSection />
       </main>
 
-      <Footer onOpenAdmin={() => navigateTo('/admin')} />
+      <Footer />
     </div>
   );
 }

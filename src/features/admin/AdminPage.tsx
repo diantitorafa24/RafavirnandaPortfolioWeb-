@@ -6,27 +6,31 @@ import {
   FolderKanban,
   Image,
   Inbox,
+  LayoutDashboard,
   LogOut,
   Moon,
+  ShieldCheck,
   Sun,
 } from 'lucide-react';
 import { ThemeBackground } from '@/components/layout/ThemeBackground';
 import { ToastNotification, type ToastState } from '@/components/ui/ToastNotification';
-import { getAdminSession, signOutAdmin } from '@/services/adminService';
+import { getAdminSession, isOwnerSession, signOutAdmin } from '@/services/adminService';
 import { supabase } from '@/services/supabaseClient';
 import { AdminCertificatesTab } from './AdminCertificatesTab';
+import { AdminDashboardTab } from './AdminDashboardTab';
 import { AdminInboxTab } from './AdminInboxTab';
 import { AdminLoginCard } from './AdminLoginCard';
 import { AdminMediaTab } from './AdminMediaTab';
 import { AdminProjectsTab } from './AdminProjectsTab';
 
-type AdminTab = 'media' | 'projects' | 'certificates' | 'inbox';
+type AdminTab = 'dashboard' | 'media' | 'projects' | 'certificates' | 'inbox';
 
 interface AdminPageProps {
   onNavigateHome: () => void;
 }
 
-const TABS: Array<{ id: AdminTab; label: string; icon: typeof Image }> = [
+const TABS: Array<{ id: AdminTab; label: string; icon: typeof LayoutDashboard }> = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'media', label: 'Foto & Galeri', icon: Image },
   { id: 'projects', label: 'Projects', icon: FolderKanban },
   { id: 'certificates', label: 'Certificates', icon: Award },
@@ -36,12 +40,23 @@ const TABS: Array<{ id: AdminTab; label: string; icon: typeof Image }> = [
 export function AdminPage({ onNavigateHome }: AdminPageProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [activeTab, setActiveTab] = useState<AdminTab>('media');
+  const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
   const [toast, setToast] = useState<ToastState | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   const notify = useCallback((type: 'success' | 'error', message: string) => {
     setToast({ type, message });
+  }, []);
+
+  // Prevent search engines from indexing private /admin route
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,6 +67,11 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
 
     if (!supabase) return;
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (nextSession && !isOwnerSession(nextSession)) {
+        void signOutAdmin();
+        setSession(null);
+        return;
+      }
       setSession(nextSession);
     });
     return () => data.subscription.unsubscribe();
@@ -76,7 +96,7 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
       <div className="relative z-10">
         {checkingAuth ? (
           <div className="min-h-screen flex items-center justify-center text-sm text-text-secondary">
-            Memeriksa sesi admin...
+            Memeriksa otorisasi pemilik...
           </div>
         ) : !session ? (
           <AdminLoginCard
@@ -84,73 +104,83 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
             onBackHome={onNavigateHome}
           />
         ) : (
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
-            <header className="glass-panel rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={onNavigateHome}
-                  className="p-2.5 rounded-xl border border-text-secondary/20 hover:border-text-primary text-text-primary transition-colors"
-                  aria-label="Kembali ke Portofolio"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-                <div>
-                  <h1 className="text-lg sm:text-xl font-bold text-text-primary">
-                    Admin Dashboard
-                  </h1>
-                  <p className="text-xs text-text-secondary truncate max-w-[220px] sm:max-w-none">
-                    {session.user.email}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label="Toggle tema"
-                  className="p-2.5 rounded-xl border border-text-secondary/20 hover:border-text-primary text-text-primary"
-                >
-                  {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleLogout()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-text-primary text-background text-xs font-bold hover:opacity-90"
-                >
-                  <LogOut className="w-4 h-4" />
-                  Logout
-                </button>
-              </div>
-            </header>
-
-            <nav className="flex flex-wrap gap-2">
-              {TABS.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Sidebar (Desktop) */}
+              <aside className="lg:col-span-3 lg:sticky lg:top-6 glass-panel rounded-2xl p-5 space-y-6">
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-text-secondary/15">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-9 h-9 rounded-xl bg-text-primary text-background flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-5 h-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-text-primary truncate">Rafa Admin</p>
+                      <p className="text-[11px] font-mono text-text-secondary truncate">
+                        {session.user.email}
+                      </p>
+                    </div>
+                  </div>
                   <button
-                    key={tab.id}
                     type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                      active
-                        ? 'bg-text-primary text-background shadow-md'
-                        : 'glass-shard text-text-secondary hover:text-text-primary'
-                    }`}
+                    onClick={toggleTheme}
+                    aria-label="Toggle tema"
+                    className="p-2 rounded-xl border border-text-secondary/20 hover:border-text-primary text-text-primary shrink-0"
                   >
-                    <Icon className="w-4 h-4" />
-                    {tab.label}
+                    {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
-                );
-              })}
-            </nav>
+                </div>
 
-            {activeTab === 'media' && <AdminMediaTab onNotify={notify} />}
-            {activeTab === 'projects' && <AdminProjectsTab onNotify={notify} />}
-            {activeTab === 'certificates' && <AdminCertificatesTab onNotify={notify} />}
-            {activeTab === 'inbox' && <AdminInboxTab onNotify={notify} />}
+                <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+                  {TABS.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                          active
+                            ? 'bg-text-primary text-background shadow-sm'
+                            : 'text-text-secondary hover:text-text-primary hover:bg-text-secondary/10'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                <div className="pt-4 border-t border-text-secondary/15 flex lg:flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={onNavigateHome}
+                    className="flex-1 inline-flex items-center justify-center lg:justify-start gap-2 px-3.5 py-2.5 rounded-xl border border-text-secondary/20 hover:border-text-primary text-xs font-bold text-text-primary transition-colors"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    Lihat Portofolio
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleLogout()}
+                    className="flex-1 inline-flex items-center justify-center lg:justify-start gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 text-xs font-bold transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Logout
+                  </button>
+                </div>
+              </aside>
+
+              {/* Main Workspace */}
+              <main className="lg:col-span-9 min-w-0">
+                {activeTab === 'dashboard' && <AdminDashboardTab onNotify={notify} />}
+                {activeTab === 'media' && <AdminMediaTab onNotify={notify} />}
+                {activeTab === 'projects' && <AdminProjectsTab onNotify={notify} />}
+                {activeTab === 'certificates' && <AdminCertificatesTab onNotify={notify} />}
+                {activeTab === 'inbox' && <AdminInboxTab onNotify={notify} />}
+              </main>
+            </div>
           </div>
         )}
       </div>

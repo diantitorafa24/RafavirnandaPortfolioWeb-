@@ -6,12 +6,22 @@ import type {
   AdminMediaFile,
   CreateCertificateInput,
   CreateProjectInput,
+  DailyVisitPoint,
+  DashboardSummary,
   SiteSettings,
+  SiteVisitLog,
 } from '@/types/admin.types';
 import { validateAvatarFile } from '@/utils/imageValidation';
 import { isSupabaseConfigured, supabase } from './supabaseClient';
 
 const MEDIA_BUCKET = 'portfolio-media';
+const OWNER_EMAIL =
+  (import.meta.env.VITE_ADMIN_EMAIL as string | undefined)?.trim().toLowerCase() ||
+  'diantitorafa24@gmail.com';
+
+export function isOwnerSession(session: Session | null): boolean {
+  return Boolean(session?.user?.email && session.user.email.toLowerCase() === OWNER_EMAIL);
+}
 
 function requireClient() {
   if (!isSupabaseConfigured || !supabase) {
@@ -23,14 +33,27 @@ function requireClient() {
 export async function getAdminSession(): Promise<Session | null> {
   if (!isSupabaseConfigured || !supabase) return null;
   const { data } = await supabase.auth.getSession();
-  return data.session ?? null;
+  const session = data.session ?? null;
+  if (session && !isOwnerSession(session)) {
+    await supabase.auth.signOut();
+    return null;
+  }
+  return session;
 }
 
 export async function signInAdmin(email: string, password: string): Promise<Session> {
   const client = requireClient();
-  const { data, error } = await client.auth.signInWithPassword({ email, password });
+  const normalized = email.trim().toLowerCase();
+  if (normalized !== OWNER_EMAIL) {
+    throw new Error('Akses ditolak: halaman admin hanya untuk pemilik situs.');
+  }
+  const { data, error } = await client.auth.signInWithPassword({ email: normalized, password });
   if (error || !data.session) {
     throw new Error(error?.message || 'Login gagal. Periksa email dan password admin.');
+  }
+  if (!isOwnerSession(data.session)) {
+    await client.auth.signOut();
+    throw new Error('Akses ditolak: akun ini bukan pemilik situs.');
   }
   return data.session;
 }
@@ -224,4 +247,76 @@ export async function deleteVisitorComment(id: string): Promise<void> {
   const client = requireClient();
   const { error } = await client.from('comments').delete().eq('id', id);
   if (error) throw new Error(error.message || 'Gagal menghapus komentar.');
+}
+
+/**
+ * Fetches visitor analytics and content counts for the Admin Dashboard overview.
+ */
+export async function fetchDashboardSummary(): Promise<DashboardSummary> {
+  const client = requireClient();
+
+  const [visitsRes, messagesRes, commentsRes, projectsRes, certsRes] = await Promise.all([
+    client
+      .from('site_visits')
+      .select('id, page_path, referrer, device_type, browser, screen_size, visited_at', {
+        count: 'exact',
+      })
+      .order('visited_at', { ascending: false })
+      .limit(250),
+    client.from('contact_messages').select('id', { count: 'exact', head: true }),
+    client.from('comments').select('id', { count: 'exact', head: true }),
+    client.from('portfolio_projects').select('id', { count: 'exact', head: true }),
+    client.from('portfolio_certificates').select('id', { count: 'exact', head: true }),
+  ]);
+
+  const visits = (visitsRes.data ?? []) as SiteVisitLog[];
+  const now = new Date();
+  const todayKey = now.toISOString().slice(0, 10);
+
+  // Build 7-day date buckets oldest -> newest
+  const dayMap = new Map<string, number>();
+  const dayLabels: Array<{ key: string; label: string }> = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+    dayMap.set(key, 0);
+    dayLabels.push({ key, label });
+  }
+
+  let todayVisits = 0;
+  let last7DaysVisits = 0;
+  let mobileVisits = 0;
+  let desktopVisits = 0;
+
+  for (const v of visits) {
+    const dayKey = (v.visited_at ?? '').slice(0, 10);
+    if (dayKey === todayKey) todayVisits++;
+    if (dayMap.has(dayKey)) {
+      dayMap.set(dayKey, (dayMap.get(dayKey) ?? 0) + 1);
+      last7DaysVisits++;
+    }
+    if (v.device_type === 'Mobile') mobileVisits++;
+    else desktopVisits++;
+  }
+
+  const dailySeries: DailyVisitPoint[] = dayLabels.map(({ key, label }) => ({
+    dateLabel: label,
+    count: dayMap.get(key) ?? 0,
+  }));
+
+  return {
+    totalVisits: visitsRes.count ?? visits.length,
+    todayVisits,
+    last7DaysVisits,
+    mobileVisits,
+    desktopVisits,
+    messagesCount: messagesRes.count ?? 0,
+    commentsCount: commentsRes.count ?? 0,
+    dynamicProjectsCount: projectsRes.count ?? 0,
+    dynamicCertificatesCount: certsRes.count ?? 0,
+    dailySeries,
+    recentVisits: visits.slice(0, 20),
+  };
 }

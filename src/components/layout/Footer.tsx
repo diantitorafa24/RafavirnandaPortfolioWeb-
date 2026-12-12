@@ -13,14 +13,10 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
-interface FooterProps {
-  onOpenAdmin?: () => void;
-}
-
 /**
  * Minimalist 3-column footer matching ryhar.my.id with theme tokens and Back to Top.
  */
-export function Footer({ onOpenAdmin }: FooterProps) {
+export function Footer() {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -87,25 +83,14 @@ export function Footer({ onOpenAdmin }: FooterProps) {
             &copy; {currentYear} {profileData.fullName}. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-3">
-            {onOpenAdmin && (
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="px-3 py-2 rounded-xl text-xs font-semibold text-text-secondary hover:text-text-primary border border-text-secondary/15 hover:border-text-primary transition-colors"
-              >
-                Admin
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>

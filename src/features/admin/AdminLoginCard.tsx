@@ -98,7 +98,7 @@ export function AdminLoginCard({ onSuccess, onBackHome }: AdminLoginCardProps) {
         </form>
 
         <p className="text-[11px] text-text-secondary leading-relaxed border-t border-text-secondary/15 pt-4">
-          Login menggunakan akun <strong>Supabase Authentication</strong> (Dashboard Supabase &rarr; Authentication &rarr; Users).
+          Halaman privat khusus pemilik situs. Akses dibatasi hanya untuk akun admin terdaftar.
         </p>
       </div>
     </div>

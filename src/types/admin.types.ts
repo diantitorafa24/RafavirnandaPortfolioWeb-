@@ -43,3 +43,32 @@ export interface CreateCertificateInput {
   imageUrl: string;
   description: string;
 }
+
+export interface SiteVisitLog {
+  id: string;
+  page_path: string;
+  referrer: string;
+  device_type: string;
+  browser: string;
+  screen_size: string;
+  visited_at: string;
+}
+
+export interface DailyVisitPoint {
+  dateLabel: string;
+  count: number;
+}
+
+export interface DashboardSummary {
+  totalVisits: number;
+  todayVisits: number;
+  last7DaysVisits: number;
+  mobileVisits: number;
+  desktopVisits: number;
+  messagesCount: number;
+  commentsCount: number;
+  dynamicProjectsCount: number;
+  dynamicCertificatesCount: number;
+  dailySeries: DailyVisitPoint[];
+  recentVisits: SiteVisitLog[];
+}
