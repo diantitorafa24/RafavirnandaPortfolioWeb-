@@ -5,10 +5,14 @@ import type { ProjectItem } from '@/types/portfolio.types';
 import { ProjectCard } from './ProjectCard';
 import { ProjectDetailModal } from './ProjectDetailModal';
 
+interface ProjectsSectionProps {
+  projects?: ProjectItem[];
+}
+
 /**
  * Selected Works / Projects section matching ryhar.my.id.
  */
-export function ProjectsSection() {
+export function ProjectsSection({ projects = projectsData }: ProjectsSectionProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
@@ -19,7 +23,7 @@ export function ProjectsSection() {
       <SectionHeader eyebrow="Portfolio" title="Selected Works" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectsData.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
         ))}
       </div>

@@ -1,0 +1,232 @@
+import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
+import { Copy, ImagePlus, RotateCcw, Trash2, Upload } from 'lucide-react';
+import { profileData } from '@/data/profileData';
+import {
+  deletePortfolioMedia,
+  fetchSiteSettings,
+  listPortfolioMedia,
+  updateSiteSettings,
+  uploadPortfolioMedia,
+} from '@/services/adminService';
+import type { AdminMediaFile } from '@/types/admin.types';
+
+interface AdminMediaTabProps {
+  onNotify: (type: 'success' | 'error', message: string) => void;
+}
+
+export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
+  const [heroUrl, setHeroUrl] = useState(profileData.heroAvatarUrl);
+  const [aboutUrl, setAboutUrl] = useState(profileData.avatarUrl);
+  const [gallery, setGallery] = useState<AdminMediaFile[]>([]);
+  const [loadingGallery, setLoadingGallery] = useState(true);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+
+  const loadData = useCallback(async () => {
+    setLoadingGallery(true);
+    try {
+      const [settings, files] = await Promise.all([
+        fetchSiteSettings(),
+        listPortfolioMedia('gallery'),
+      ]);
+      if (settings?.hero_avatar_url) setHeroUrl(settings.hero_avatar_url);
+      if (settings?.about_avatar_url) setAboutUrl(settings.about_avatar_url);
+      setGallery(files);
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal memuat media.');
+    } finally {
+      setLoadingGallery(false);
+    }
+  }, [onNotify]);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  const handleProfileUpload = async (
+    e: ChangeEvent<HTMLInputElement>,
+    target: 'hero' | 'about'
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setUploadingKey(target);
+    try {
+      const publicUrl = await uploadPortfolioMedia(file, 'profile');
+      if (target === 'hero') {
+        await updateSiteSettings({ hero_avatar_url: publicUrl });
+        setHeroUrl(publicUrl);
+        onNotify('success', 'Foto Hero berhasil diperbarui!');
+      } else {
+        await updateSiteSettings({ about_avatar_url: publicUrl });
+        setAboutUrl(publicUrl);
+        onNotify('success', 'Foto About berhasil diperbarui!');
+      }
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal mengunggah foto.');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
+
+  const handleResetProfile = async (target: 'hero' | 'about') => {
+    setUploadingKey(`reset-${target}`);
+    try {
+      if (target === 'hero') {
+        await updateSiteSettings({ hero_avatar_url: null });
+        setHeroUrl(profileData.heroAvatarUrl);
+        onNotify('success', 'Foto Hero dikembalikan ke default.');
+      } else {
+        await updateSiteSettings({ about_avatar_url: null });
+        setAboutUrl(profileData.avatarUrl);
+        onNotify('success', 'Foto About dikembalikan ke default.');
+      }
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal mereset foto.');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
+
+  const handleGalleryUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setUploadingKey('gallery');
+    try {
+      await uploadPortfolioMedia(file, 'gallery');
+      onNotify('success', 'Foto berhasil ditambahkan ke galeri!');
+      await loadData();
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal upload foto.');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
+
+  const handleDelete = async (path: string) => {
+    try {
+      await deletePortfolioMedia(path);
+      setGallery((prev) => prev.filter((item) => item.path !== path));
+      onNotify('success', 'Foto dihapus dari storage.');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menghapus foto.');
+    }
+  };
+
+  const handleCopy = async (url: string) => {
+    await navigator.clipboard.writeText(url);
+    onNotify('success', 'URL foto disalin ke clipboard.');
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Hero & About Profile Photos */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          { key: 'hero' as const, label: 'Foto Utama (Hero)', url: heroUrl },
+          { key: 'about' as const, label: 'Foto Profil (About Me)', url: aboutUrl },
+        ].map((item) => (
+          <div key={item.key} className="glass-panel rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-text-primary">{item.label}</h3>
+              <button
+                type="button"
+                disabled={uploadingKey === `reset-${item.key}`}
+                onClick={() => void handleResetProfile(item.key)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Default
+              </button>
+            </div>
+
+            <div className="aspect-[4/3] rounded-xl bg-thirdary/60 border border-text-secondary/15 overflow-hidden flex items-center justify-center">
+              <img src={item.url} alt={item.label} className="w-full h-full object-contain" />
+            </div>
+
+            <label className="cursor-pointer w-full py-3 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+              <Upload className="w-4 h-4" />
+              {uploadingKey === item.key ? 'Mengunggah...' : `Ganti ${item.label}`}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                disabled={uploadingKey === item.key}
+                onChange={(e) => void handleProfileUpload(e, item.key)}
+                className="hidden"
+              />
+            </label>
+          </div>
+        ))}
+      </div>
+
+      {/* General Photo Gallery */}
+      <div className="glass-panel rounded-2xl p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-bold text-text-primary">Galeri Foto &amp; Aset</h3>
+            <p className="text-xs text-text-secondary">
+              Upload foto untuk proyek, sertifikat, atau kebutuhan lain (maks. 5MB per file).
+            </p>
+          </div>
+          <label className="cursor-pointer px-4 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center gap-2 hover:opacity-90 shrink-0">
+            <ImagePlus className="w-4 h-4" />
+            {uploadingKey === 'gallery' ? 'Mengunggah...' : 'Tambah Foto'}
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              disabled={uploadingKey === 'gallery'}
+              onChange={(e) => void handleGalleryUpload(e)}
+              className="hidden"
+            />
+          </label>
+        </div>
+
+        {loadingGallery ? (
+          <p className="text-sm text-text-secondary py-6 text-center">Memuat galeri...</p>
+        ) : gallery.length === 0 ? (
+          <p className="text-sm text-text-secondary py-8 text-center border border-dashed border-text-secondary/20 rounded-xl">
+            Belum ada foto di galeri. Klik <strong>Tambah Foto</strong> untuk mulai mengunggah.
+          </p>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {gallery.map((file) => (
+              <div
+                key={file.path}
+                className="rounded-xl border border-text-secondary/15 bg-background/60 overflow-hidden flex flex-col"
+              >
+                <div className="aspect-square bg-thirdary overflow-hidden">
+                  <img
+                    src={file.publicUrl}
+                    alt={file.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-2.5 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy(file.publicUrl)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-secondary hover:text-text-primary"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Salin URL
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDelete(file.path)}
+                    aria-label={`Hapus ${file.name}`}
+                    className="p-1 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -22,11 +22,11 @@ const CORE_SKILLS = [
   },
 ];
 
-/**
- * Hero section with Cracked Glass Futuristik typography and HUD-style
- * portrait composition featuring orbit rings, tilted </> badge, and floating skill/stat cards.
- */
-export function HeroSection() {
+interface HeroSectionProps {
+  heroAvatarUrl?: string;
+}
+
+export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -177,7 +177,7 @@ export function HeroSection() {
               {!imgError ? (
                 <div className="w-full h-full drop-shadow-[0_18px_32px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-700">
                   <img
-                    src={profileData.heroAvatarUrl}
+                    src={heroAvatarUrl}
                     alt={profileData.fullName}
                     onError={() => setImgError(true)}
                     className="w-full h-full object-contain object-bottom"

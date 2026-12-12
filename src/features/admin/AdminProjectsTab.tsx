@@ -1,0 +1,271 @@
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Plus, Trash2, Upload } from 'lucide-react';
+import {
+  createDynamicProject,
+  deleteDynamicProject,
+  fetchDynamicProjects,
+  uploadPortfolioMedia,
+} from '@/services/adminService';
+import type { ProjectItem } from '@/types/portfolio.types';
+
+interface AdminProjectsTabProps {
+  onNotify: (type: 'success' | 'error', message: string) => void;
+}
+
+export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
+  const [items, setItems] = useState<ProjectItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('Web Application');
+  const [status, setStatus] = useState('Production');
+  const [year, setYear] = useState(String(new Date().getFullYear()));
+  const [shortDescription, setShortDescription] = useState('');
+  const [fullDescription, setFullDescription] = useState('');
+  const [techStack, setTechStack] = useState('React, TypeScript, Tailwind CSS');
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [liveUrl, setLiveUrl] = useState('');
+  const [repoUrl, setRepoUrl] = useState('');
+
+  const loadProjects = useCallback(async () => {
+    setLoading(true);
+    try {
+      setItems(await fetchDynamicProjects());
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadProjects();
+  }, [loadProjects]);
+
+  const handleThumbUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadPortfolioMedia(file, 'projects');
+      setThumbnailUrl(url);
+      onNotify('success', 'Thumbnail proyek berhasil diunggah.');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal upload thumbnail.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!thumbnailUrl.trim()) {
+      onNotify('error', 'Upload atau isi URL thumbnail proyek terlebih dahulu.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await createDynamicProject({
+        title: title.trim(),
+        category: category.trim(),
+        status: status.trim(),
+        year: year.trim(),
+        shortDescription: shortDescription.trim(),
+        fullDescription: (fullDescription || shortDescription).trim(),
+        features: [],
+        techStack: techStack
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
+        thumbnailUrl: thumbnailUrl.trim(),
+        liveUrl: liveUrl.trim() || undefined,
+        repoUrl: repoUrl.trim() || undefined,
+      });
+
+      setTitle('');
+      setShortDescription('');
+      setFullDescription('');
+      setThumbnailUrl('');
+      setLiveUrl('');
+      setRepoUrl('');
+      onNotify('success', 'Proyek baru berhasil ditambahkan!');
+      await loadProjects();
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menambah proyek.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteDynamicProject(id);
+      setItems((prev) => prev.filter((item) => item.id !== id));
+      onNotify('success', 'Proyek berhasil dihapus.');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menghapus proyek.');
+    }
+  };
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <form onSubmit={handleSubmit} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
+        <h3 className="text-lg font-bold text-text-primary">Tambah Proyek Baru</h3>
+
+        <input
+          type="text"
+          required
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Judul Proyek"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+        />
+
+        <div className="grid grid-cols-3 gap-2.5">
+          <input
+            type="text"
+            required
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            placeholder="Kategori"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+          <input
+            type="text"
+            required
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            placeholder="Status"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+          <input
+            type="text"
+            required
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            placeholder="Tahun"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+        </div>
+
+        <textarea
+          required
+          rows={2}
+          value={shortDescription}
+          onChange={(e) => setShortDescription(e.target.value)}
+          placeholder="Ringkasan singkat proyek..."
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+        />
+
+        <textarea
+          rows={3}
+          value={fullDescription}
+          onChange={(e) => setFullDescription(e.target.value)}
+          placeholder="Deskripsi lengkap (opsional)..."
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+        />
+
+        <input
+          type="text"
+          value={techStack}
+          onChange={(e) => setTechStack(e.target.value)}
+          placeholder="Tech Stack (pisahkan dengan koma)"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+        />
+
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <input
+              type="url"
+              required
+              value={thumbnailUrl}
+              onChange={(e) => setThumbnailUrl(e.target.value)}
+              placeholder="URL Foto Thumbnail Proyek"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            />
+            <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
+              <Upload className="w-3.5 h-3.5" />
+              {uploading ? '...' : 'Upload'}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => void handleThumbUpload(e)}
+                className="hidden"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <input
+            type="url"
+            value={liveUrl}
+            onChange={(e) => setLiveUrl(e.target.value)}
+            placeholder="Live URL (opsional)"
+            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+          <input
+            type="url"
+            value={repoUrl}
+            onChange={(e) => setRepoUrl(e.target.value)}
+            placeholder="Repo URL (opsional)"
+            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full py-3 rounded-xl bg-text-primary text-background font-bold text-sm inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
+        >
+          <Plus className="w-4 h-4" />
+          {submitting ? 'Menyimpan...' : 'Simpan Proyek'}
+        </button>
+      </form>
+
+      <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
+        <h3 className="text-lg font-bold text-text-primary">Proyek Tambahan (Supabase)</h3>
+        {loading ? (
+          <p className="text-sm text-text-secondary">Memuat proyek...</p>
+        ) : items.length === 0 ? (
+          <p className="text-sm text-text-secondary py-6 text-center border border-dashed border-text-secondary/20 rounded-xl">
+            Belum ada proyek tambahan dari Admin. Proyek bawaan tetap tampil di halaman utama.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-text-secondary/15 bg-background/60"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={item.thumbnailUrl}
+                    alt={item.title}
+                    className="w-16 h-12 rounded-lg object-cover shrink-0 bg-thirdary"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-text-primary truncate">{item.title}</p>
+                    <p className="text-xs text-text-secondary truncate">
+                      {item.category} &bull; {item.year}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(item.id)}
+                  className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg shrink-0"
+                  aria-label={`Hapus ${item.title}`}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

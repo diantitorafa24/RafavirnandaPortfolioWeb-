@@ -3,11 +3,15 @@ import { motion } from 'framer-motion';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData } from '@/data/profileData';
 
+interface AboutSectionProps {
+  aboutAvatarUrl?: string;
+}
+
 /**
  * About Me section matching ryhar.my.id: portrait on left, side-by-side Who Am I & My Approach,
  * clean borderless Personal Details grid, Education list, and subtle bottom watermark marquee.
  */
-export function AboutSection() {
+export function AboutSection({ aboutAvatarUrl = profileData.avatarUrl }: AboutSectionProps) {
   const { personalDetails, education, whoAmI, myApproach } = profileData;
   const [imgError, setImgError] = useState(false);
 
@@ -36,7 +40,7 @@ export function AboutSection() {
             <div className="relative z-10 p-2 bg-background border border-text-secondary/15 rounded-2xl overflow-hidden aspect-[4/5] w-full group hover-card-lift">
               {!imgError ? (
                 <img
-                  src={profileData.avatarUrl}
+                  src={aboutAvatarUrl}
                   alt={profileData.fullName}
                   loading="lazy"
                   onError={() => setImgError(true)}

@@ -5,10 +5,16 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Modal } from '@/components/ui/Modal';
 import { certificatesData, type CertificateItem } from '@/data/certificatesData';
 
+interface CertificatesSectionProps {
+  certificates?: CertificateItem[];
+}
+
 /**
  * Certificates section showcasing verified training & competency credentials with image preview.
  */
-export function CertificatesSection() {
+export function CertificatesSection({
+  certificates = certificatesData,
+}: CertificatesSectionProps) {
   const [selected, setSelected] = useState<CertificateItem | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -22,7 +28,7 @@ export function CertificatesSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {certificatesData.map((cert, idx) => {
+        {certificates.map((cert, idx) => {
           const hasError = Boolean(failedImages[cert.id]);
           return (
             <motion.article
