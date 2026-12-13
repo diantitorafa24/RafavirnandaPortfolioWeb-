@@ -62,7 +62,7 @@ export function AdminLoginCard({ onSuccess, onBackHome }: AdminLoginCardProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@rafavirnanda.my.id"
-              className="w-full px-4 py-3 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary focus:outline-none focus:border-text-primary"
+              className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white focus:outline-none focus:border-text-primary"
             />
           </div>
 
@@ -77,7 +77,7 @@ export function AdminLoginCard({ onSuccess, onBackHome }: AdminLoginCardProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary focus:outline-none focus:border-text-primary"
+              className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white focus:outline-none focus:border-text-primary"
             />
           </div>
 

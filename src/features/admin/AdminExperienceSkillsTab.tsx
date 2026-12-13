@@ -138,7 +138,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
             value={role}
             onChange={(e) => setRole(e.target.value)}
             placeholder="Jabatan / Role (contoh: NOC Engineer)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <div className="grid grid-cols-2 gap-2.5">
             <input
@@ -147,7 +147,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
               value={organization}
               onChange={(e) => setOrganization(e.target.value)}
               placeholder="Perusahaan / Instansi"
-              className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+              className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
             <input
               type="text"
@@ -155,7 +155,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Lokasi"
-              className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+              className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
           </div>
           <input
@@ -164,7 +164,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
             value={period}
             onChange={(e) => setPeriod(e.target.value)}
             placeholder="Periode (contoh: Oktober 2026 — Sekarang)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <textarea
             required
@@ -172,14 +172,14 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Ringkasan tugas & pencapaian..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
             type="text"
             value={expSkills}
             onChange={(e) => setExpSkills(e.target.value)}
             placeholder="Tag Skill (pisahkan dengan koma)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <button
             type="submit"
@@ -237,12 +237,12 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
             value={skillName}
             onChange={(e) => setSkillName(e.target.value)}
             placeholder="Nama Skill / Tool (contoh: Docker, MikroTik)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <select
             value={skillCategory}
             onChange={(e) => setSkillCategory(e.target.value as TechStackItem['category'])}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           >
             {SKILL_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>

@@ -150,7 +150,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Nama Sertifikat"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -160,7 +160,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
             value={issuer}
             onChange={(e) => setIssuer(e.target.value)}
             placeholder="Penerbit"
-            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
             type="text"
@@ -168,7 +168,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
             value={issueDate}
             onChange={(e) => setIssueDate(e.target.value)}
             placeholder="Tanggal Terbit"
-            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
         </div>
 
@@ -177,7 +177,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
           value={certificateNumber}
           onChange={(e) => setCertificateNumber(e.target.value)}
           placeholder="Nomor Sertifikat / Credential ID"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <input
@@ -185,7 +185,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
           value={verifyUrl}
           onChange={(e) => setVerifyUrl(e.target.value)}
           placeholder="URL Verifikasi Sertifikat (opsional)"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <div className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
             placeholder="URL Foto Sertifikat"
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
             <Upload className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Deskripsi singkat sertifikat (opsional)..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <button

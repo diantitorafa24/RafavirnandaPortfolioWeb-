@@ -170,7 +170,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Judul Proyek"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <div className="grid grid-cols-3 gap-2.5">
@@ -180,7 +180,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Kategori"
-            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
             type="text"
@@ -188,7 +188,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             value={status}
             onChange={(e) => setStatus(e.target.value)}
             placeholder="Status"
-            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
             type="text"
@@ -196,7 +196,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             value={year}
             onChange={(e) => setYear(e.target.value)}
             placeholder="Tahun"
-            className="col-span-1 px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="col-span-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
         </div>
 
@@ -206,7 +206,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           value={shortDescription}
           onChange={(e) => setShortDescription(e.target.value)}
           placeholder="Ringkasan singkat proyek..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <textarea
@@ -214,7 +214,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           value={fullDescription}
           onChange={(e) => setFullDescription(e.target.value)}
           placeholder="Deskripsi lengkap (opsional)..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <input
@@ -222,7 +222,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           value={techStack}
           onChange={(e) => setTechStack(e.target.value)}
           placeholder="Tech Stack (pisahkan dengan koma)"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
         <div className="flex items-center gap-2">
@@ -232,7 +232,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             value={thumbnailUrl}
             onChange={(e) => setThumbnailUrl(e.target.value)}
             placeholder="URL Foto Thumbnail Proyek"
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
             <Upload className="w-3.5 h-3.5" />
@@ -252,14 +252,14 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             value={liveUrl}
             onChange={(e) => setLiveUrl(e.target.value)}
             placeholder="Live URL (opsional)"
-            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
             type="url"
             value={repoUrl}
             onChange={(e) => setRepoUrl(e.target.value)}
             placeholder="Repo URL (opsional)"
-            className="px-3 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+            className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
         </div>
 

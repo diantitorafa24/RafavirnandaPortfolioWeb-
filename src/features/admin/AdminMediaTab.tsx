@@ -242,7 +242,7 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
               type="text"
               value={shortName}
               onChange={(e) => setShortName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
           </div>
           <div className="space-y-1.5">
@@ -251,7 +251,7 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
               type="text"
               value={statusText}
               onChange={(e) => setStatusText(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
           </div>
         </div>
@@ -262,7 +262,7 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
             rows={2}
             value={heroBio}
             onChange={(e) => setHeroBio(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
         </div>
 
@@ -273,7 +273,7 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
               rows={3}
               value={whoAmI}
               onChange={(e) => setWhoAmI(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
           </div>
           <div className="space-y-1.5">
@@ -282,7 +282,7 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
               rows={3}
               value={myApproach}
               onChange={(e) => setMyApproach(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
           </div>
         </div>
