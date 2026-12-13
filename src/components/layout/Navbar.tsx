@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { cn } from '@/utils/cn';
@@ -88,31 +89,37 @@ export function Navbar() {
       </div>
 
       {/* Mobile & Tablet drawer */}
-      {mobileOpen && (
-        <nav
-          aria-label="Navigasi mobile"
-          className="lg:hidden max-w-5xl mx-auto mt-2 glass-panel rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  'px-3.5 py-2 rounded-xl text-sm transition-colors text-center',
-                  isActive
-                    ? 'text-text-primary font-bold bg-text-secondary/10'
-                    : 'text-text-secondary hover:text-text-primary font-medium'
-                )}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            aria-label="Navigasi mobile"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="lg:hidden max-w-5xl mx-auto mt-2 glass-panel rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    'px-3.5 py-2 rounded-xl text-sm transition-colors text-center',
+                    isActive
+                      ? 'text-text-primary font-bold bg-text-secondary/10'
+                      : 'text-text-secondary hover:text-text-primary font-medium'
+                  )}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

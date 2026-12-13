@@ -6,12 +6,14 @@ import type { ProjectItem } from '@/types/portfolio.types';
 interface ProjectCardProps {
   project: ProjectItem;
   onSelect: (project: ProjectItem) => void;
+  /** Grid position for staggered scroll reveal. */
+  index?: number;
 }
 
 /**
  * Selected Works card with slight zoom and monochrome silhouette shadow on hover.
  */
-export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -19,7 +21,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       initial={{ opacity: 0, filter: 'blur(10px)', y: 40, scale: 0.95 }}
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.6, delay: index * 0.08 }}
       className="relative group flex flex-col h-full glass-panel hover-card-lift rounded-2xl overflow-hidden"
     >
       <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">

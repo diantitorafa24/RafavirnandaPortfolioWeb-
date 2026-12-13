@@ -67,15 +67,19 @@ export function ContactSection() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group glass-shard hover-card-lift rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between"
+                className="group glass-shard hover-card-lift rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between gap-3"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-text-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shrink-0">
-                    <SocialBrandIcon platform={social.platform} className="w-7 h-7" />
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-text-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <SocialBrandIcon platform={social.platform} className="w-6 h-6 sm:w-7 sm:h-7" />
                   </div>
-                  <div className="hidden sm:block">
-                    <h4 className="text-lg font-bold text-text-primary">{social.label}</h4>
-                    <p className="text-sm font-mono text-text-secondary">{social.handle}</p>
+                  <div className="text-left">
+                    <h4 className="text-sm sm:text-lg font-bold text-text-primary leading-tight">
+                      {social.label}
+                    </h4>
+                    <p className="text-xs sm:text-sm font-mono text-text-secondary truncate max-w-[120px] sm:max-w-none">
+                      {social.handle}
+                    </p>
                   </div>
                 </div>
                 <ArrowUpRight className="hidden sm:block w-5 h-5 text-text-secondary group-hover:text-text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />

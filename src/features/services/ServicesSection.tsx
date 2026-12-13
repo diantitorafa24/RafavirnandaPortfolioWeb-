@@ -56,7 +56,7 @@ export function ServicesSection() {
             transition={{ duration: 0.55, delay: idx * 0.08 }}
             className="glass-panel hover-card-lift rounded-2xl p-6 md:p-8 flex items-start gap-5"
           >
-            <div className="p-3.5 rounded-xl glass-shard text-text-primary shrink-0">
+            <div className="p-3.5 rounded-xl glass-shard shrink-0" style={{ color: 'var(--glow)' }}>
               {service.icon}
             </div>
             <div className="space-y-2">

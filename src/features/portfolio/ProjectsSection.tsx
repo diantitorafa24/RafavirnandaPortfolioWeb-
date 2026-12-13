@@ -18,13 +18,18 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
   return (
     <section
       id="projects"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-20 md:py-28 px-6 md:px-12 border-t border-text-secondary/10"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 px-6 md:px-12 border-t border-text-secondary/10"
     >
       <SectionHeader eyebrow="Portfolio" title="Selected Works" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
+        {projects.map((project, idx) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onSelect={setSelectedProject}
+            index={idx}
+          />
         ))}
       </div>
 
