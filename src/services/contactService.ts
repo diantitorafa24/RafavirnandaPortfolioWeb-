@@ -28,12 +28,19 @@ export async function submitContactMessage(payload: ContactMessagePayload): Prom
     throw new Error(error.message || 'Gagal mengirim pesan.');
   }
 
-  // Trigger optional Edge Function for email notification without blocking success
+  // Trigger optional Telegram & Edge Function notifications without blocking success
   try {
-    await supabase.functions.invoke('notify-contact', {
-      body: { senderName, senderEmail, message },
-    });
+    await Promise.allSettled([
+      fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', senderName, senderEmail, message }),
+      }),
+      supabase.functions.invoke('notify-contact', {
+        body: { senderName, senderEmail, message },
+      }),
+    ]);
   } catch {
-    // Email notification function is optional
+    // Notifications are optional
   }
 }

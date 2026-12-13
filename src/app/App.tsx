@@ -3,6 +3,9 @@ import { Preloader } from '@/components/layout/Preloader';
 import { ThemeBackground } from '@/components/layout/ThemeBackground';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { CommandTerminalModal } from '@/components/ui/CommandTerminalModal';
+import { LanguageProvider } from '@/context/LanguageContext';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { AboutSection } from '@/features/about/AboutSection';
 import { TechStackSection } from '@/features/techstack/TechStackSection';
@@ -20,6 +23,7 @@ export function App() {
   const [isAdminRoute, setIsAdminRoute] = useState(
     () => window.location.pathname === '/admin'
   );
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const {
     heroAvatarUrl,
     aboutAvatarUrl,
@@ -47,6 +51,20 @@ export function App() {
     }
   }, [isAdminRoute]);
 
+  useEffect(() => {
+    if (isAdminRoute) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setTerminalOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setTerminalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isAdminRoute]);
+
   const navigateTo = (path: '/' | '/admin') => {
     if (window.location.pathname !== path) {
       window.history.pushState({}, '', path);
@@ -70,36 +88,44 @@ export function App() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
-      <ThemeBackground />
-      <Preloader />
-      <Navbar />
+    <LanguageProvider>
+      <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
+        <ScrollProgressBar />
+        <ThemeBackground />
+        <Preloader />
+        <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
 
-      <main className="relative z-10 flex-1">
-        <HeroSection
-          heroAvatarUrl={heroAvatarUrl}
-          shortName={shortName}
-          heroBio={heroBio}
-          cvUrl={cvUrl}
-          projectsCount={projects.length}
-          skillsCount={skills.length}
-        />
-        <AboutSection
-          aboutAvatarUrl={aboutAvatarUrl}
-          whoAmI={whoAmI}
-          myApproach={myApproach}
-          statusText={statusText}
-        />
-        <TechStackSection skills={skills} />
-        <ExperienceSection experiences={experiences} />
-        <ProjectsSection projects={projects} />
-        <CertificatesSection certificates={certificates} />
-        <ServicesSection />
-        <ContactSection />
-      </main>
+        <main className="relative z-10 flex-1">
+          <HeroSection
+            heroAvatarUrl={heroAvatarUrl}
+            shortName={shortName}
+            heroBio={heroBio}
+            cvUrl={cvUrl}
+            projectsCount={projects.length}
+            skillsCount={skills.length}
+          />
+          <AboutSection
+            aboutAvatarUrl={aboutAvatarUrl}
+            whoAmI={whoAmI}
+            myApproach={myApproach}
+            statusText={statusText}
+          />
+          <TechStackSection skills={skills} />
+          <ExperienceSection experiences={experiences} />
+          <ProjectsSection projects={projects} />
+          <CertificatesSection certificates={certificates} />
+          <ServicesSection />
+          <ContactSection />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+        <CommandTerminalModal
+          isOpen={terminalOpen}
+          onClose={() => setTerminalOpen(false)}
+          cvUrl={cvUrl ?? undefined}
+        />
+      </div>
+    </LanguageProvider>
   );
 }
 

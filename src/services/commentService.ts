@@ -112,5 +112,15 @@ export async function createComment(payload: CreateCommentPayload): Promise<Visi
     throw new Error(error?.message || 'Gagal mengirim komentar.');
   }
 
+  try {
+    void fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'comment', senderName: authorName, message: content }),
+    });
+  } catch {
+    // Optional notification
+  }
+
   return data as VisitorComment;
 }

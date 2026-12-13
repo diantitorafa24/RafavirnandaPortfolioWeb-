@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Calendar, ExternalLink, Hash } from 'lucide-react';
+import { Award, Calendar, ExternalLink, Hash, Maximize2, X } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Modal } from '@/components/ui/Modal';
 import { certificatesData, type CertificateItem } from '@/data/certificatesData';
@@ -10,12 +11,14 @@ interface CertificatesSectionProps {
 }
 
 /**
- * Certificates section showcasing verified training & competency credentials with image preview.
+ * Certificates section showcasing verified training & competency credentials with image preview and lightbox.
  */
 export function CertificatesSection({
   certificates = certificatesData,
 }: CertificatesSectionProps) {
+  const { t } = useLanguage();
   const [selected, setSelected] = useState<CertificateItem | null>(null);
+  const [zoomed, setZoomed] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
@@ -88,18 +91,30 @@ export function CertificatesSection({
 
       <Modal
         isOpen={selected !== null}
-        onClose={() => setSelected(null)}
+        onClose={() => {
+          setZoomed(false);
+          setSelected(null);
+        }}
         title={selected?.title ?? ''}
         maxWidthClass="max-w-3xl"
       >
         {selected && (
           <div className="space-y-5">
-            <div className="rounded-xl overflow-hidden border border-text-secondary/15 bg-thirdary">
+            <div className="relative group rounded-xl overflow-hidden border border-text-secondary/15 bg-thirdary">
               <img
                 src={selected.imageUrl}
                 alt={`Sertifikat ${selected.title}`}
-                className="w-full h-auto object-contain"
+                onClick={() => setZoomed(true)}
+                className="w-full h-auto object-contain cursor-zoom-in"
               />
+              <button
+                type="button"
+                onClick={() => setZoomed(true)}
+                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/75 text-white text-xs font-semibold hover:bg-black/90 transition-colors"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>{t('Perbesar', 'Zoom')}</span>
+              </button>
             </div>
 
             <p className="text-sm text-text-secondary leading-relaxed">{selected.description}</p>
@@ -129,19 +144,43 @@ export function CertificatesSection({
             </div>
 
             <div className="pt-2">
-              <a
-                href={selected.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] text-sm font-bold hover:opacity-90 transition-opacity"
-              >
-                <span>Verifikasi di learn.idn.id</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {selected.verifyUrl && (
+                <a
+                  href={selected.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] text-sm font-bold hover:opacity-90 transition-opacity"
+                >
+                  <span>{t('Verifikasi Kredensial', 'Verify Credential')}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
         )}
       </Modal>
+
+      {zoomed && selected && (
+        <div
+          onClick={() => setZoomed(false)}
+          className="fixed inset-0 z-[95] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <button
+            type="button"
+            onClick={() => setZoomed(false)}
+            aria-label={t('Tutup perbesaran', 'Close zoom')}
+            className="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src={selected.imageUrl}
+            alt={`Sertifikat ${selected.title}`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
+          />
+        </div>
+      )}
     </section>
   );
 }

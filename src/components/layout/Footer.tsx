@@ -1,4 +1,5 @@
 import { ArrowUp } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
@@ -18,6 +19,7 @@ const NAV_LINKS = [
  * Minimalist 3-column footer matching ryhar.my.id with theme tokens and Back to Top.
  */
 export function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -37,8 +39,10 @@ export function Footer() {
               </p>
             </div>
             <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
-              NOC Engineer &amp; Web Developer. Fokus pada stabilitas jaringan ISP, pengembangan web
-              modern, dan automasi workflow.
+              {t(
+                'NOC Engineer & Web Developer. Fokus pada stabilitas jaringan ISP, pengembangan web modern, dan automasi workflow.',
+                'NOC Engineer & Web Developer. Focused on ISP network reliability, modern web development, and workflow automation.'
+              )}
             </p>
           </div>
 

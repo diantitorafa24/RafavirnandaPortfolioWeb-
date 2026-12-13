@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Briefcase, Cpu, Plus, Trash2 } from 'lucide-react';
+import { Briefcase, Cpu, Pencil, Plus, Trash2, X } from 'lucide-react';
 import {
   createDynamicExperience,
   createDynamicSkill,
@@ -7,6 +7,8 @@ import {
   deleteDynamicSkill,
   fetchDynamicExperiences,
   fetchDynamicSkills,
+  updateDynamicExperience,
+  updateDynamicSkill,
 } from '@/services/adminContentService';
 import type { DynamicExperienceItem } from '@/types/admin.types';
 import type { TechStackItem } from '@/types/portfolio.types';
@@ -37,6 +39,8 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
   const [skillCategory, setSkillCategory] = useState<TechStackItem['category']>('Web Development');
   const [savingExp, setSavingExp] = useState(false);
   const [savingSkill, setSavingSkill] = useState(false);
+  const [editingExpId, setEditingExpId] = useState<string | null>(null);
+  const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -56,11 +60,31 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
     void loadData();
   }, [loadData]);
 
+  const resetExpForm = () => {
+    setEditingExpId(null);
+    setRole('');
+    setOrganization('');
+    setLocation('Bekasi');
+    setPeriod('2026 — Sekarang');
+    setSummary('');
+    setExpSkills('MikroTik, NOC, Troubleshooting');
+  };
+
+  const handleEditExp = (exp: DynamicExperienceItem) => {
+    setEditingExpId(exp.id);
+    setRole(exp.role);
+    setOrganization(exp.organization);
+    setLocation(exp.location);
+    setPeriod(exp.period);
+    setSummary(exp.summary);
+    setExpSkills(exp.skills.join(', '));
+  };
+
   const handleAddExperience = async (e: FormEvent) => {
     e.preventDefault();
     setSavingExp(true);
     try {
-      await createDynamicExperience({
+      const payload = {
         role: role.trim(),
         organization: organization.trim(),
         location: location.trim(),
@@ -70,33 +94,55 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
-      });
-      setRole('');
-      setOrganization('');
-      setSummary('');
-      onNotify('success', 'Pengalaman kerja berhasil ditambahkan!');
+      };
+      if (editingExpId) {
+        await updateDynamicExperience(editingExpId, payload);
+        onNotify('success', 'Pengalaman kerja berhasil diperbarui!');
+      } else {
+        await createDynamicExperience(payload);
+        onNotify('success', 'Pengalaman kerja berhasil ditambahkan!');
+      }
+      resetExpForm();
       await loadData();
     } catch (err) {
-      onNotify('error', err instanceof Error ? err.message : 'Gagal menambah pengalaman.');
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan pengalaman.');
     } finally {
       setSavingExp(false);
     }
+  };
+
+  const resetSkillForm = () => {
+    setEditingSkillId(null);
+    setSkillName('');
+    setSkillCategory('Web Development');
+  };
+
+  const handleEditSkill = (sk: TechStackItem) => {
+    setEditingSkillId(sk.id);
+    setSkillName(sk.name);
+    setSkillCategory(sk.category);
   };
 
   const handleAddSkill = async (e: FormEvent) => {
     e.preventDefault();
     setSavingSkill(true);
     try {
-      await createDynamicSkill({
+      const payload = {
         name: skillName.trim(),
         category: skillCategory,
         iconName: 'Code2',
-      });
-      setSkillName('');
-      onNotify('success', 'Skill baru berhasil ditambahkan!');
+      };
+      if (editingSkillId) {
+        await updateDynamicSkill(editingSkillId, payload);
+        onNotify('success', 'Skill berhasil diperbarui!');
+      } else {
+        await createDynamicSkill(payload);
+        onNotify('success', 'Skill baru berhasil ditambahkan!');
+      }
+      resetSkillForm();
       await loadData();
     } catch (err) {
-      onNotify('error', err instanceof Error ? err.message : 'Gagal menambah skill.');
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan skill.');
     } finally {
       setSavingSkill(false);
     }
@@ -181,14 +227,30 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
             placeholder="Tag Skill (pisahkan dengan koma)"
             className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
-          <button
-            type="submit"
-            disabled={savingExp}
-            className="w-full py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
-          >
-            <Plus className="w-4 h-4" />
-            {savingExp ? 'Menyimpan...' : 'Tambah Experience'}
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={savingExp}
+              className="flex-1 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
+            >
+              <Plus className="w-4 h-4" />
+              {savingExp
+                ? 'Menyimpan...'
+                : editingExpId
+                  ? 'Simpan Perubahan'
+                  : 'Tambah Experience'}
+            </button>
+            {editingExpId && (
+              <button
+                type="button"
+                onClick={resetExpForm}
+                className="px-3 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1"
+              >
+                <X className="w-3.5 h-3.5" />
+                Batal
+              </button>
+            )}
+          </div>
         </form>
 
         <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
@@ -210,13 +272,24 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
                     {exp.organization} &bull; {exp.period}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleDeleteExp(exp.id)}
-                  className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg shrink-0"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleEditExp(exp)}
+                    aria-label="Edit pengalaman"
+                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteExp(exp.id)}
+                    aria-label="Hapus pengalaman"
+                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))
           )}
@@ -250,14 +323,30 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
               </option>
             ))}
           </select>
-          <button
-            type="submit"
-            disabled={savingSkill}
-            className="w-full py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
-          >
-            <Plus className="w-4 h-4" />
-            {savingSkill ? 'Menyimpan...' : 'Tambah Skill'}
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={savingSkill}
+              className="flex-1 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
+            >
+              <Plus className="w-4 h-4" />
+              {savingSkill
+                ? 'Menyimpan...'
+                : editingSkillId
+                  ? 'Simpan Perubahan Skill'
+                  : 'Tambah Skill'}
+            </button>
+            {editingSkillId && (
+              <button
+                type="button"
+                onClick={resetSkillForm}
+                className="px-3 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1"
+              >
+                <X className="w-3.5 h-3.5" />
+                Batal
+              </button>
+            )}
+          </div>
         </form>
 
         <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
@@ -277,13 +366,24 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
                   <p className="text-sm font-bold text-text-primary truncate">{sk.name}</p>
                   <p className="text-xs text-text-secondary truncate">{sk.category}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleDeleteSkill(sk.id)}
-                  className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg shrink-0"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleEditSkill(sk)}
+                    aria-label="Edit skill"
+                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteSkill(sk.id)}
+                    aria-label="Hapus skill"
+                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))
           )}

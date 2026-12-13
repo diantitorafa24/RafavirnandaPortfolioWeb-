@@ -43,6 +43,25 @@ export async function createDynamicExperience(input: CreateExperienceInput): Pro
   if (error) throw new Error(error.message || 'Gagal menambah pengalaman kerja.');
 }
 
+export async function updateDynamicExperience(
+  id: string,
+  input: CreateExperienceInput
+): Promise<void> {
+  const client = requireAdminClient();
+  const { error } = await client
+    .from('portfolio_experiences')
+    .update({
+      role: input.role,
+      organization: input.organization,
+      location: input.location,
+      period: input.period,
+      summary: input.summary,
+      skills: input.skills,
+    })
+    .eq('id', id);
+  if (error) throw new Error(error.message || 'Gagal memperbarui pengalaman kerja.');
+}
+
 export async function deleteDynamicExperience(id: string): Promise<void> {
   const client = requireAdminClient();
   const { error } = await client.from('portfolio_experiences').delete().eq('id', id);
@@ -73,6 +92,19 @@ export async function createDynamicSkill(input: CreateSkillInput): Promise<void>
     icon_name: input.iconName,
   });
   if (error) throw new Error(error.message || 'Gagal menambah skill.');
+}
+
+export async function updateDynamicSkill(id: string, input: CreateSkillInput): Promise<void> {
+  const client = requireAdminClient();
+  const { error } = await client
+    .from('portfolio_skills')
+    .update({
+      name: input.name,
+      category: input.category,
+      icon_name: input.iconName,
+    })
+    .eq('id', id);
+  if (error) throw new Error(error.message || 'Gagal memperbarui skill.');
 }
 
 export async function deleteDynamicSkill(id: string): Promise<void> {

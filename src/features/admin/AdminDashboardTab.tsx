@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Award,
+  Download,
   Eye,
   FolderKanban,
   Globe,
@@ -27,6 +28,43 @@ export function AdminDashboardTab({ onNotify, onUnreadCountChange }: AdminDashbo
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [clearing, setClearing] = useState(false);
+  const [visitRange, setVisitRange] = useState<'all' | '7d' | 'today'>('all');
+
+  const filteredVisits = useMemo(() => {
+    const list = summary?.recentVisits ?? [];
+    if (visitRange === 'all') return list;
+    const now = new Date();
+    const todayKey = now.toISOString().slice(0, 10);
+    if (visitRange === 'today') {
+      return list.filter((v) => (v.visited_at ?? '').slice(0, 10) === todayKey);
+    }
+    const sevenDaysAgo = new Date(now);
+    sevenDaysAgo.setDate(now.getDate() - 7);
+    return list.filter((v) => new Date(v.visited_at) >= sevenDaysAgo);
+  }, [summary, visitRange]);
+
+  const handleExportCsv = () => {
+    if (filteredVisits.length === 0) {
+      onNotify('error', 'Tidak ada data kunjungan untuk diexport.');
+      return;
+    }
+    const headers = ['Waktu', 'Perangkat', 'Browser', 'Asal (Referrer)', 'Layar', 'Halaman'];
+    const escape = (val: string) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const rows = filteredVisits.map((v) =>
+      [v.visited_at, v.device_type, v.browser, v.referrer, v.screen_size, v.page_path]
+        .map(escape)
+        .join(',')
+    );
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `rafavirnanda-visits-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    onNotify('success', `Berhasil export ${filteredVisits.length} log kunjungan ke CSV.`);
+  };
 
   const loadSummary = useCallback(async () => {
     setLoading(true);
@@ -259,11 +297,45 @@ export function AdminDashboardTab({ onNotify, onUnreadCountChange }: AdminDashbo
 
       {/* Recent Visitors Table */}
       <div className="glass-panel rounded-2xl p-6 space-y-4">
-        <h3 className="text-base font-bold text-text-primary">Log Pengunjung Terbaru</h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-base font-bold text-text-primary">
+            Log Pengunjung Terbaru ({filteredVisits.length})
+          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: 'all', label: 'Semua' },
+                { id: '7d', label: '7 Hari' },
+                { id: 'today', label: 'Hari Ini' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setVisitRange(opt.id)}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                  visitRange === opt.id
+                    ? 'bg-text-primary text-background border-text-primary'
+                    : 'border-text-secondary/20 text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-text-secondary/20 hover:border-text-primary text-xs font-bold text-text-primary transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export CSV
+            </button>
+          </div>
+        </div>
 
-        {(summary?.recentVisits.length ?? 0) === 0 ? (
+        {filteredVisits.length === 0 ? (
           <p className="text-sm text-text-secondary py-6 text-center border border-dashed border-text-secondary/20 rounded-xl">
-            Belum ada log kunjungan tercatat.
+            Belum ada log kunjungan tercatat pada rentang ini.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -278,7 +350,7 @@ export function AdminDashboardTab({ onNotify, onUnreadCountChange }: AdminDashbo
                 </tr>
               </thead>
               <tbody className="divide-y divide-text-secondary/10 text-xs">
-                {summary?.recentVisits.map((visit) => (
+                {filteredVisits.map((visit) => (
                   <tr key={visit.id} className="hover:bg-text-secondary/5">
                     <td className="py-2.5 pr-4 text-text-primary font-medium whitespace-nowrap">
                       {formatRelativeTime(visit.visited_at)}

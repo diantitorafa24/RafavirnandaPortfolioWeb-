@@ -19,6 +19,12 @@ function detectDevice(width: number, ua: string): string {
 }
 
 function formatReferrer(raw: string): string {
+  const params = new URLSearchParams(window.location.search);
+  const campaign = params.get('utm_source') || params.get('ref');
+  if (campaign && campaign.trim()) {
+    return `Ref: ${campaign.trim().slice(0, 40)}`;
+  }
+
   if (!raw) return 'Direct';
   try {
     const parsed = new URL(raw);
