@@ -1,12 +1,18 @@
 import { motion } from 'framer-motion';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { profileData } from '@/data/profileData';
+import { profileData, type ExperienceItem } from '@/data/profileData';
+
+interface ExperienceSectionProps {
+  experiences?: ExperienceItem[];
+}
 
 /**
  * Work Experience section matching ryhar.my.id's exact typography,
  * summary paragraph + skill pills, and group/list blur-dimming hover effect.
  */
-export function ExperienceSection() {
+export function ExperienceSection({
+  experiences = profileData.experience,
+}: ExperienceSectionProps) {
   return (
     <section
       id="experience"
@@ -17,7 +23,7 @@ export function ExperienceSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col gap-5">
-        {profileData.experience.map((item, idx) => (
+        {experiences.map((item, idx) => (
           <motion.article
             key={item.id}
             initial={{ opacity: 0, filter: 'blur(5px)', y: 40 }}

@@ -20,7 +20,20 @@ export function App() {
   const [isAdminRoute, setIsAdminRoute] = useState(
     () => window.location.pathname === '/admin'
   );
-  const { heroAvatarUrl, aboutAvatarUrl, projects, certificates } = usePortfolioContent();
+  const {
+    heroAvatarUrl,
+    aboutAvatarUrl,
+    shortName,
+    heroBio,
+    whoAmI,
+    myApproach,
+    statusText,
+    cvUrl,
+    projects,
+    certificates,
+    experiences,
+    skills,
+  } = usePortfolioContent();
 
   useEffect(() => {
     const onPopState = () => setIsAdminRoute(window.location.pathname === '/admin');
@@ -63,10 +76,22 @@ export function App() {
       <Navbar />
 
       <main className="relative z-10 flex-1">
-        <HeroSection heroAvatarUrl={heroAvatarUrl} />
-        <AboutSection aboutAvatarUrl={aboutAvatarUrl} />
-        <TechStackSection />
-        <ExperienceSection />
+        <HeroSection
+          heroAvatarUrl={heroAvatarUrl}
+          shortName={shortName}
+          heroBio={heroBio}
+          cvUrl={cvUrl}
+          projectsCount={projects.length}
+          skillsCount={skills.length}
+        />
+        <AboutSection
+          aboutAvatarUrl={aboutAvatarUrl}
+          whoAmI={whoAmI}
+          myApproach={myApproach}
+          statusText={statusText}
+        />
+        <TechStackSection skills={skills} />
+        <ExperienceSection experiences={experiences} />
         <ProjectsSection projects={projects} />
         <CertificatesSection certificates={certificates} />
         <ServicesSection />

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Plus, Trash2, Upload } from 'lucide-react';
+import { Pencil, Plus, Star, Trash2, Upload, X } from 'lucide-react';
 import {
   createDynamicProject,
   deleteDynamicProject,
   fetchDynamicProjects,
+  updateDynamicProject,
   uploadPortfolioMedia,
 } from '@/services/adminService';
 import type { ProjectItem } from '@/types/portfolio.types';
@@ -17,6 +18,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Web Application');
@@ -28,6 +30,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   const [thumbnailUrl, setThumbnailUrl] = useState('');
   const [liveUrl, setLiveUrl] = useState('');
   const [repoUrl, setRepoUrl] = useState('');
+  const [isFeatured, setIsFeatured] = useState(false);
 
   const loadProjects = useCallback(async () => {
     setLoading(true);
@@ -41,6 +44,36 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   useEffect(() => {
     void loadProjects();
   }, [loadProjects]);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setCategory('Web Application');
+    setStatus('Production');
+    setYear(String(new Date().getFullYear()));
+    setShortDescription('');
+    setFullDescription('');
+    setTechStack('React, TypeScript, Tailwind CSS');
+    setThumbnailUrl('');
+    setLiveUrl('');
+    setRepoUrl('');
+    setIsFeatured(false);
+  };
+
+  const handleEdit = (item: ProjectItem) => {
+    setEditingId(item.id);
+    setTitle(item.title);
+    setCategory(item.category);
+    setStatus(item.status);
+    setYear(item.year);
+    setShortDescription(item.shortDescription);
+    setFullDescription(item.fullDescription);
+    setTechStack(item.techStack.join(', '));
+    setThumbnailUrl(item.thumbnailUrl);
+    setLiveUrl(item.liveUrl ?? '');
+    setRepoUrl(item.repoUrl ?? '');
+    setIsFeatured(Boolean(item.isFeatured));
+  };
 
   const handleThumbUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -65,35 +98,37 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
       return;
     }
 
+    const payload = {
+      title: title.trim(),
+      category: category.trim(),
+      status: status.trim(),
+      year: year.trim(),
+      shortDescription: shortDescription.trim(),
+      fullDescription: (fullDescription || shortDescription).trim(),
+      features: [],
+      techStack: techStack
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+      thumbnailUrl: thumbnailUrl.trim(),
+      liveUrl: liveUrl.trim() || undefined,
+      repoUrl: repoUrl.trim() || undefined,
+      isFeatured,
+    };
+
     setSubmitting(true);
     try {
-      await createDynamicProject({
-        title: title.trim(),
-        category: category.trim(),
-        status: status.trim(),
-        year: year.trim(),
-        shortDescription: shortDescription.trim(),
-        fullDescription: (fullDescription || shortDescription).trim(),
-        features: [],
-        techStack: techStack
-          .split(',')
-          .map((t) => t.trim())
-          .filter(Boolean),
-        thumbnailUrl: thumbnailUrl.trim(),
-        liveUrl: liveUrl.trim() || undefined,
-        repoUrl: repoUrl.trim() || undefined,
-      });
-
-      setTitle('');
-      setShortDescription('');
-      setFullDescription('');
-      setThumbnailUrl('');
-      setLiveUrl('');
-      setRepoUrl('');
-      onNotify('success', 'Proyek baru berhasil ditambahkan!');
+      if (editingId) {
+        await updateDynamicProject(editingId, payload);
+        onNotify('success', 'Proyek berhasil diperbarui!');
+      } else {
+        await createDynamicProject(payload);
+        onNotify('success', 'Proyek baru berhasil ditambahkan!');
+      }
+      resetForm();
       await loadProjects();
     } catch (err) {
-      onNotify('error', err instanceof Error ? err.message : 'Gagal menambah proyek.');
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan proyek.');
     } finally {
       setSubmitting(false);
     }
@@ -102,6 +137,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   const handleDelete = async (id: string) => {
     try {
       await deleteDynamicProject(id);
+      if (editingId === id) resetForm();
       setItems((prev) => prev.filter((item) => item.id !== id));
       onNotify('success', 'Proyek berhasil dihapus.');
     } catch (err) {
@@ -112,7 +148,21 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <form onSubmit={handleSubmit} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Tambah Proyek Baru</h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-bold text-text-primary">
+            {editingId ? 'Edit Proyek' : 'Tambah Proyek Baru'}
+          </h3>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-text-secondary hover:text-text-primary"
+            >
+              <X className="w-3.5 h-3.5" />
+              Batal
+            </button>
+          )}
+        </div>
 
         <input
           type="text"
@@ -175,27 +225,25 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
         />
 
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          <input
+            type="url"
+            required
+            value={thumbnailUrl}
+            onChange={(e) => setThumbnailUrl(e.target.value)}
+            placeholder="URL Foto Thumbnail Proyek"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+          />
+          <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
+            <Upload className="w-3.5 h-3.5" />
+            {uploading ? '...' : 'Upload'}
             <input
-              type="url"
-              required
-              value={thumbnailUrl}
-              onChange={(e) => setThumbnailUrl(e.target.value)}
-              placeholder="URL Foto Thumbnail Proyek"
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-xs text-text-primary"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={(e) => void handleThumbUpload(e)}
+              className="hidden"
             />
-            <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
-              <Upload className="w-3.5 h-3.5" />
-              {uploading ? '...' : 'Upload'}
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={(e) => void handleThumbUpload(e)}
-                className="hidden"
-              />
-            </label>
-          </div>
+          </label>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -215,13 +263,23 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           />
         </div>
 
+        <label className="flex items-center gap-2.5 text-xs font-semibold text-text-primary cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={isFeatured}
+            onChange={(e) => setIsFeatured(e.target.checked)}
+            className="w-4 h-4 rounded accent-text-primary"
+          />
+          Pin sebagai Proyek Unggulan (tampil paling atas)
+        </label>
+
         <button
           type="submit"
           disabled={submitting}
           className="w-full py-3 rounded-xl bg-text-primary text-background font-bold text-sm inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
         >
           <Plus className="w-4 h-4" />
-          {submitting ? 'Menyimpan...' : 'Simpan Proyek'}
+          {submitting ? 'Menyimpan...' : editingId ? 'Update Proyek' : 'Simpan Proyek'}
         </button>
       </form>
 
@@ -247,20 +305,35 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
                     className="w-16 h-12 rounded-lg object-cover shrink-0 bg-thirdary"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-text-primary truncate">{item.title}</p>
+                    <div className="flex items-center gap-1.5">
+                      {item.isFeatured && (
+                        <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+                      )}
+                      <p className="text-sm font-bold text-text-primary truncate">{item.title}</p>
+                    </div>
                     <p className="text-xs text-text-secondary truncate">
                       {item.category} &bull; {item.year}
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete(item.id)}
-                  className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg shrink-0"
-                  aria-label={`Hapus ${item.title}`}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(item)}
+                    className="p-2 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                    aria-label={`Edit ${item.title}`}
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDelete(item.id)}
+                    className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg"
+                    aria-label={`Hapus ${item.title}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

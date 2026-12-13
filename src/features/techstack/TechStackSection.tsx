@@ -92,11 +92,15 @@ const GROUPS: Array<{
   },
 ];
 
+interface TechStackSectionProps {
+  skills?: TechStackItem[];
+}
+
 /**
  * My Tech Stack section matching ryhar.my.id's 2-column grouped layout
  * with futuristic frosted-glass skill cards.
  */
-export function TechStackSection() {
+export function TechStackSection({ skills = techStackData }: TechStackSectionProps) {
   return (
     <section
       id="skills"
@@ -108,7 +112,7 @@ export function TechStackSection() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16">
         {GROUPS.map((group, groupIndex) => {
-          const items = techStackData.filter((item) => item.category === group.category);
+          const items = skills.filter((item) => item.category === group.category);
           return (
             <div
               key={group.category}

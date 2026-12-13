@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import {
   ArrowLeft,
   Award,
+  Briefcase,
   FolderKanban,
   Image,
   Inbox,
@@ -18,12 +19,13 @@ import { getAdminSession, isOwnerSession, signOutAdmin } from '@/services/adminS
 import { supabase } from '@/services/supabaseClient';
 import { AdminCertificatesTab } from './AdminCertificatesTab';
 import { AdminDashboardTab } from './AdminDashboardTab';
+import { AdminExperienceSkillsTab } from './AdminExperienceSkillsTab';
 import { AdminInboxTab } from './AdminInboxTab';
 import { AdminLoginCard } from './AdminLoginCard';
 import { AdminMediaTab } from './AdminMediaTab';
 import { AdminProjectsTab } from './AdminProjectsTab';
 
-type AdminTab = 'dashboard' | 'media' | 'projects' | 'certificates' | 'inbox';
+type AdminTab = 'dashboard' | 'media' | 'projects' | 'certificates' | 'experience' | 'inbox';
 
 interface AdminPageProps {
   onNavigateHome: () => void;
@@ -31,9 +33,10 @@ interface AdminPageProps {
 
 const TABS: Array<{ id: AdminTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'media', label: 'Foto & Galeri', icon: Image },
+  { id: 'media', label: 'Foto & Profil', icon: Image },
   { id: 'projects', label: 'Projects', icon: FolderKanban },
   { id: 'certificates', label: 'Certificates', icon: Award },
+  { id: 'experience', label: 'Experience & Skills', icon: Briefcase },
   { id: 'inbox', label: 'Inbox & Komentar', icon: Inbox },
 ];
 
@@ -41,6 +44,7 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
+  const [unreadCount, setUnreadCount] = useState(0);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
@@ -48,7 +52,6 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
     setToast({ type, message });
   }, []);
 
-  // Prevent search engines from indexing private /admin route
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';
@@ -106,7 +109,6 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
         ) : (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left Sidebar (Desktop) */}
               <aside className="lg:col-span-3 lg:sticky lg:top-6 glass-panel rounded-2xl p-5 space-y-6">
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-text-secondary/15">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -139,14 +141,27 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                        className={`inline-flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                           active
                             ? 'bg-text-primary text-background shadow-sm'
                             : 'text-text-secondary hover:text-text-primary hover:bg-text-secondary/10'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0" />
-                        {tab.label}
+                        <span className="inline-flex items-center gap-2.5">
+                          <Icon className="w-4 h-4 shrink-0" />
+                          {tab.label}
+                        </span>
+                        {tab.id === 'inbox' && unreadCount > 0 && (
+                          <span
+                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+                              active
+                                ? 'bg-background text-text-primary'
+                                : 'bg-text-primary text-background'
+                            }`}
+                          >
+                            {unreadCount}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -172,13 +187,17 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
                 </div>
               </aside>
 
-              {/* Main Workspace */}
               <main className="lg:col-span-9 min-w-0">
-                {activeTab === 'dashboard' && <AdminDashboardTab onNotify={notify} />}
+                {activeTab === 'dashboard' && (
+                  <AdminDashboardTab onNotify={notify} onUnreadCountChange={setUnreadCount} />
+                )}
                 {activeTab === 'media' && <AdminMediaTab onNotify={notify} />}
                 {activeTab === 'projects' && <AdminProjectsTab onNotify={notify} />}
                 {activeTab === 'certificates' && <AdminCertificatesTab onNotify={notify} />}
-                {activeTab === 'inbox' && <AdminInboxTab onNotify={notify} />}
+                {activeTab === 'experience' && <AdminExperienceSkillsTab onNotify={notify} />}
+                {activeTab === 'inbox' && (
+                  <AdminInboxTab onNotify={notify} onUnreadCountChange={setUnreadCount} />
+                )}
               </main>
             </div>
           </div>

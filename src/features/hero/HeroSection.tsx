@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Code2, FileText, Mail, ShieldCheck } from 'lucide-react';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
 import { projectsData } from '@/data/projectsData';
@@ -24,9 +24,21 @@ const CORE_SKILLS = [
 
 interface HeroSectionProps {
   heroAvatarUrl?: string;
+  shortName?: string;
+  heroBio?: string;
+  cvUrl?: string | null;
+  projectsCount?: number;
+  skillsCount?: number;
 }
 
-export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroSectionProps) {
+export function HeroSection({
+  heroAvatarUrl = profileData.heroAvatarUrl,
+  shortName = profileData.shortName,
+  heroBio = profileData.heroBio,
+  cvUrl = null,
+  projectsCount = projectsData.length,
+  skillsCount = techStackData.length,
+}: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -45,7 +57,7 @@ export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroS
             <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-semibold tracking-tight leading-tight">
               Hi, I&apos;m{' '}
               <span className="font-medium bg-gradient-to-r from-[#17171a] to-[#5c5c66] dark:from-[#ededec] dark:to-[#9a9aa0] bg-clip-text text-transparent">
-                {profileData.shortName}
+                {shortName}
               </span>
             </h1>
           </div>
@@ -54,7 +66,7 @@ export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroS
 
           <div className="max-w-xl mt-4">
             <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">
-              {profileData.heroBio}
+              {heroBio}
             </p>
           </div>
 
@@ -74,6 +86,18 @@ export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroS
               <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
               <span>Contact Me</span>
             </a>
+
+            {cvUrl && (
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-6 py-4 rounded-xl flex flex-row items-center justify-center gap-2.5 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
+              >
+                <FileText className="w-4 h-4" />
+                <span>CV</span>
+              </a>
+            )}
           </div>
 
           <div className="mt-12 pt-8 border-t border-text-secondary/10">
@@ -200,7 +224,7 @@ export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroS
                 className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
-                {projectsData.length}+
+                {projectsCount}+
               </p>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 Project Selesai
@@ -216,7 +240,7 @@ export function HeroSection({ heroAvatarUrl = profileData.heroAvatarUrl }: HeroS
                 className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
-                {techStackData.length}+
+                {skillsCount}+
               </p>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 Tools &amp; Skills

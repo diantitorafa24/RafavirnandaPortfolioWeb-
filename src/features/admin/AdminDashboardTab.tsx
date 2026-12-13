@@ -4,40 +4,60 @@ import {
   Award,
   Eye,
   FolderKanban,
+  Globe,
   Laptop,
   Mail,
   RefreshCw,
   Smartphone,
+  Trash2,
   Users,
 } from 'lucide-react';
 import { certificatesData } from '@/data/certificatesData';
 import { projectsData } from '@/data/projectsData';
-import { fetchDashboardSummary } from '@/services/adminService';
+import { clearAllSiteVisits, fetchDashboardSummary } from '@/services/adminContentService';
 import type { DashboardSummary } from '@/types/admin.types';
 import { formatRelativeTime } from '@/utils/formatRelativeTime';
 
 interface AdminDashboardTabProps {
   onNotify: (type: 'success' | 'error', message: string) => void;
+  onUnreadCountChange?: (count: number) => void;
 }
 
-export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
+export function AdminDashboardTab({ onNotify, onUnreadCountChange }: AdminDashboardTabProps) {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [clearing, setClearing] = useState(false);
 
   const loadSummary = useCallback(async () => {
     setLoading(true);
     try {
-      setSummary(await fetchDashboardSummary());
+      const data = await fetchDashboardSummary();
+      setSummary(data);
+      onUnreadCountChange?.(data.unreadMessagesCount);
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal memuat analitik.');
     } finally {
       setLoading(false);
     }
-  }, [onNotify]);
+  }, [onNotify, onUnreadCountChange]);
 
   useEffect(() => {
     void loadSummary();
   }, [loadSummary]);
+
+  const handleClearVisits = async () => {
+    if (!window.confirm('Hapus semua log kunjungan? Tindakan ini tidak bisa dibatalkan.')) return;
+    setClearing(true);
+    try {
+      await clearAllSiteVisits();
+      onNotify('success', 'Semua log kunjungan berhasil dibersihkan.');
+      await loadSummary();
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal membersihkan log.');
+    } finally {
+      setClearing(false);
+    }
+  };
 
   if (loading && !summary) {
     return (
@@ -68,7 +88,7 @@ export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
     {
       label: 'Pesan & Komentar',
       value: (summary?.messagesCount ?? 0) + (summary?.commentsCount ?? 0),
-      sub: `${summary?.messagesCount ?? 0} pesan • ${summary?.commentsCount ?? 0} komentar`,
+      sub: `${summary?.unreadMessagesCount ?? 0} belum dibaca • ${summary?.commentsCount ?? 0} komentar`,
       icon: Mail,
     },
     {
@@ -87,22 +107,35 @@ export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-text-primary">Ringkasan &amp; Statistik</h2>
           <p className="text-xs text-text-secondary">
-            Pantau trafik pengunjung dan aktivitas situs secara real-time.
+            Pantau trafik pengunjung, sumber asal, dan aktivitas situs secara real-time.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadSummary()}
-          disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-text-secondary/20 hover:border-text-primary text-xs font-bold text-text-primary transition-colors"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          {(summary?.totalVisits ?? 0) > 0 && (
+            <button
+              type="button"
+              onClick={() => void handleClearVisits()}
+              disabled={clearing}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-500/25 text-red-500 hover:bg-red-500/10 text-xs font-bold transition-colors"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              {clearing ? 'Membersihkan...' : 'Reset Log'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void loadSummary()}
+            disabled={loading}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-text-secondary/20 hover:border-text-primary text-xs font-bold text-text-primary transition-colors"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        </div>
       </div>
 
       {/* KPI Stat Cards */}
@@ -126,9 +159,9 @@ export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
         })}
       </div>
 
-      {/* 7-Day Chart & Device Split */}
+      {/* 7-Day Chart + Device & Top Referrers */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 glass-panel rounded-2xl p-6 space-y-5">
+        <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-text-primary" />
@@ -163,53 +196,64 @@ export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-4 glass-panel rounded-2xl p-6 space-y-5">
-          <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-text-primary" />
-            <h3 className="text-base font-bold text-text-primary">Perangkat Pengunjung</h3>
-          </div>
-
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-text-primary">
-                  <Laptop className="w-4 h-4" />
-                  Desktop / Laptop
-                </span>
-                <span className="font-mono text-text-secondary">
-                  {summary?.desktopVisits ?? 0} ({desktopPct}%)
-                </span>
-              </div>
-              <div className="h-2.5 rounded-full bg-text-secondary/15 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-text-primary transition-all duration-500"
-                  style={{ width: `${desktopPct}%` }}
-                />
-              </div>
+        <div className="lg:col-span-5 space-y-6">
+          <div className="glass-panel rounded-2xl p-6 space-y-4">
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-text-primary" />
+              <h3 className="text-base font-bold text-text-primary">Perangkat Pengunjung</h3>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-text-primary">
-                  <Smartphone className="w-4 h-4" />
-                  Mobile / HP
-                </span>
-                <span className="font-mono text-text-secondary">
-                  {summary?.mobileVisits ?? 0} ({mobilePct}%)
-                </span>
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 text-text-primary">
+                    <Laptop className="w-4 h-4" />
+                    Desktop / Laptop
+                  </span>
+                  <span className="font-mono text-text-secondary">
+                    {summary?.desktopVisits ?? 0} ({desktopPct}%)
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-text-secondary/15 overflow-hidden">
+                  <div className="h-full rounded-full bg-text-primary" style={{ width: `${desktopPct}%` }} />
+                </div>
               </div>
-              <div className="h-2.5 rounded-full bg-text-secondary/15 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-text-primary/70 transition-all duration-500"
-                  style={{ width: `${mobilePct}%` }}
-                />
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 text-text-primary">
+                    <Smartphone className="w-4 h-4" />
+                    Mobile / HP
+                  </span>
+                  <span className="font-mono text-text-secondary">
+                    {summary?.mobileVisits ?? 0} ({mobilePct}%)
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-text-secondary/15 overflow-hidden">
+                  <div className="h-full rounded-full bg-text-primary/70" style={{ width: `${mobilePct}%` }} />
+                </div>
               </div>
             </div>
           </div>
 
-          <p className="text-[11px] text-text-secondary leading-relaxed pt-2 border-t border-text-secondary/10">
-            Data dihitung per sesi unik browser pengunjung tanpa menyimpan data pribadi sensitif.
-          </p>
+          <div className="glass-panel rounded-2xl p-6 space-y-3">
+            <div className="flex items-center gap-2">
+              <Globe className="w-4 h-4 text-text-primary" />
+              <h3 className="text-base font-bold text-text-primary">Sumber Pengunjung Terbanyak</h3>
+            </div>
+            {(summary?.topReferrers.length ?? 0) === 0 ? (
+              <p className="text-xs text-text-secondary">Belum ada data sumber kunjungan.</p>
+            ) : (
+              <div className="space-y-2">
+                {summary?.topReferrers.map((ref) => (
+                  <div key={ref.source} className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-text-primary truncate">{ref.source}</span>
+                    <span className="font-mono font-bold text-text-secondary">{ref.count}x</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -219,8 +263,7 @@ export function AdminDashboardTab({ onNotify }: AdminDashboardTabProps) {
 
         {(summary?.recentVisits.length ?? 0) === 0 ? (
           <p className="text-sm text-text-secondary py-6 text-center border border-dashed border-text-secondary/20 rounded-xl">
-            Belum ada log kunjungan tercatat. Pastikan SQL terbaru di{' '}
-            <code className="font-mono text-xs">supabase/admin_schema.sql</code> sudah dijalankan.
+            Belum ada log kunjungan tercatat.
           </p>
         ) : (
           <div className="overflow-x-auto">

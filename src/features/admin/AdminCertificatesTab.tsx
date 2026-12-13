@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Plus, Trash2, Upload } from 'lucide-react';
+import { Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
 import type { CertificateItem } from '@/data/certificatesData';
 import {
   createDynamicCertificate,
   deleteDynamicCertificate,
   fetchDynamicCertificates,
+  updateDynamicCertificate,
   uploadPortfolioMedia,
 } from '@/services/adminService';
 
@@ -17,6 +18,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const [title, setTitle] = useState('');
   const [issuer, setIssuer] = useState('ID-Networkers (IDN.ID)');
@@ -38,6 +40,28 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
   useEffect(() => {
     void loadCertificates();
   }, [loadCertificates]);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setIssuer('ID-Networkers (IDN.ID)');
+    setIssueDate('Desember 2026');
+    setCertificateNumber('');
+    setVerifyUrl('');
+    setImageUrl('');
+    setDescription('');
+  };
+
+  const handleEdit = (cert: CertificateItem) => {
+    setEditingId(cert.id);
+    setTitle(cert.title);
+    setIssuer(cert.issuer);
+    setIssueDate(cert.issueDate);
+    setCertificateNumber(cert.certificateNumber);
+    setVerifyUrl(cert.verifyUrl === '#' ? '' : cert.verifyUrl);
+    setImageUrl(cert.imageUrl);
+    setDescription(cert.description);
+  };
 
   const handleImageUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -62,27 +86,29 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
       return;
     }
 
+    const payload = {
+      title: title.trim(),
+      issuer: issuer.trim(),
+      issueDate: issueDate.trim(),
+      certificateNumber: certificateNumber.trim() || '-',
+      verifyUrl: verifyUrl.trim() || '#',
+      imageUrl: imageUrl.trim(),
+      description: description.trim() || `Sertifikat ${title.trim()} oleh ${issuer.trim()}.`,
+    };
+
     setSubmitting(true);
     try {
-      await createDynamicCertificate({
-        title: title.trim(),
-        issuer: issuer.trim(),
-        issueDate: issueDate.trim(),
-        certificateNumber: certificateNumber.trim() || '-',
-        verifyUrl: verifyUrl.trim() || '#',
-        imageUrl: imageUrl.trim(),
-        description: description.trim() || `Sertifikat ${title.trim()} oleh ${issuer.trim()}.`,
-      });
-
-      setTitle('');
-      setCertificateNumber('');
-      setVerifyUrl('');
-      setImageUrl('');
-      setDescription('');
-      onNotify('success', 'Sertifikat berhasil ditambahkan!');
+      if (editingId) {
+        await updateDynamicCertificate(editingId, payload);
+        onNotify('success', 'Sertifikat berhasil diperbarui!');
+      } else {
+        await createDynamicCertificate(payload);
+        onNotify('success', 'Sertifikat berhasil ditambahkan!');
+      }
+      resetForm();
       await loadCertificates();
     } catch (err) {
-      onNotify('error', err instanceof Error ? err.message : 'Gagal menambah sertifikat.');
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan sertifikat.');
     } finally {
       setSubmitting(false);
     }
@@ -91,6 +117,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
   const handleDelete = async (id: string) => {
     try {
       await deleteDynamicCertificate(id);
+      if (editingId === id) resetForm();
       setItems((prev) => prev.filter((item) => item.id !== id));
       onNotify('success', 'Sertifikat dihapus.');
     } catch (err) {
@@ -101,7 +128,21 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <form onSubmit={handleSubmit} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Tambah Sertifikat</h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-bold text-text-primary">
+            {editingId ? 'Edit Sertifikat' : 'Tambah Sertifikat'}
+          </h3>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-text-secondary hover:text-text-primary"
+            >
+              <X className="w-3.5 h-3.5" />
+              Batal
+            </button>
+          )}
+        </div>
 
         <input
           type="text"
@@ -182,7 +223,7 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
           className="w-full py-3 rounded-xl bg-text-primary text-background font-bold text-sm inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
         >
           <Plus className="w-4 h-4" />
-          {submitting ? 'Menyimpan...' : 'Simpan Sertifikat'}
+          {submitting ? 'Menyimpan...' : editingId ? 'Update Sertifikat' : 'Simpan Sertifikat'}
         </button>
       </form>
 
@@ -214,14 +255,24 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete(cert.id)}
-                  className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg shrink-0"
-                  aria-label={`Hapus ${cert.title}`}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(cert)}
+                    className="p-2 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                    aria-label={`Edit ${cert.title}`}
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDelete(cert.id)}
+                    className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg"
+                    aria-label={`Hapus ${cert.title}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

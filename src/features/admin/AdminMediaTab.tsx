@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
-import { Copy, ImagePlus, RotateCcw, Trash2, Upload } from 'lucide-react';
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Copy, FileText, ImagePlus, RotateCcw, Save, Trash2, Upload } from 'lucide-react';
 import { profileData } from '@/data/profileData';
 import {
   deletePortfolioMedia,
   fetchSiteSettings,
   listPortfolioMedia,
   updateSiteSettings,
+  uploadPortfolioDocument,
   uploadPortfolioMedia,
 } from '@/services/adminService';
 import type { AdminMediaFile } from '@/types/admin.types';
@@ -17,9 +18,17 @@ interface AdminMediaTabProps {
 export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
   const [heroUrl, setHeroUrl] = useState(profileData.heroAvatarUrl);
   const [aboutUrl, setAboutUrl] = useState(profileData.avatarUrl);
+  const [shortName, setShortName] = useState(profileData.shortName);
+  const [heroBio, setHeroBio] = useState(profileData.heroBio);
+  const [whoAmI, setWhoAmI] = useState(profileData.whoAmI);
+  const [myApproach, setMyApproach] = useState(profileData.myApproach);
+  const [statusText, setStatusText] = useState(profileData.personalDetails.status);
+  const [cvUrl, setCvUrl] = useState('');
+
   const [gallery, setGallery] = useState<AdminMediaFile[]>([]);
   const [loadingGallery, setLoadingGallery] = useState(true);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const [savingProfile, setSavingProfile] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoadingGallery(true);
@@ -30,6 +39,12 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
       ]);
       if (settings?.hero_avatar_url) setHeroUrl(settings.hero_avatar_url);
       if (settings?.about_avatar_url) setAboutUrl(settings.about_avatar_url);
+      if (settings?.short_name) setShortName(settings.short_name);
+      if (settings?.hero_bio) setHeroBio(settings.hero_bio);
+      if (settings?.who_am_i) setWhoAmI(settings.who_am_i);
+      if (settings?.my_approach) setMyApproach(settings.my_approach);
+      if (settings?.status_text) setStatusText(settings.status_text);
+      if (settings?.cv_url) setCvUrl(settings.cv_url);
       setGallery(files);
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal memuat media.');
@@ -69,6 +84,23 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
     }
   };
 
+  const handleCvUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploadingKey('cv');
+    try {
+      const url = await uploadPortfolioDocument(file, 'cv');
+      await updateSiteSettings({ cv_url: url });
+      setCvUrl(url);
+      onNotify('success', 'File CV PDF berhasil diunggah & disimpan!');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal mengunggah CV.');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
+
   const handleResetProfile = async (target: 'hero' | 'about') => {
     setUploadingKey(`reset-${target}`);
     try {
@@ -85,6 +117,26 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal mereset foto.');
     } finally {
       setUploadingKey(null);
+    }
+  };
+
+  const handleSaveProfileText = async (e: FormEvent) => {
+    e.preventDefault();
+    setSavingProfile(true);
+    try {
+      await updateSiteSettings({
+        short_name: shortName.trim() || null,
+        hero_bio: heroBio.trim() || null,
+        who_am_i: whoAmI.trim() || null,
+        my_approach: myApproach.trim() || null,
+        status_text: statusText.trim() || null,
+        cv_url: cvUrl.trim() || null,
+      });
+      onNotify('success', 'Profil, bio & status situs berhasil disimpan!');
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan profil.');
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -160,6 +212,104 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
           </div>
         ))}
       </div>
+
+      {/* Profile, Bio, Status & CV Editor */}
+      <form onSubmit={handleSaveProfileText} className="glass-panel rounded-2xl p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-bold text-text-primary">Edit Profil, Bio &amp; CV</h3>
+            <p className="text-xs text-text-secondary">
+              Ubah teks Hero, About Me, status ketersediaan, dan file CV PDF langsung tanpa edit kode.
+            </p>
+          </div>
+          <label className="cursor-pointer px-4 py-2.5 rounded-xl border border-text-secondary/25 hover:border-text-primary text-xs font-bold text-text-primary inline-flex items-center gap-2">
+            <FileText className="w-4 h-4" />
+            {uploadingKey === 'cv' ? 'Mengunggah CV...' : 'Upload CV (PDF)'}
+            <input
+              type="file"
+              accept="application/pdf"
+              disabled={uploadingKey === 'cv'}
+              onChange={(e) => void handleCvUpload(e)}
+              className="hidden"
+            />
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-text-secondary">Nama Panggilan (Hero)</label>
+            <input
+              type="text"
+              value={shortName}
+              onChange={(e) => setShortName(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-text-secondary">Status Ketersediaan</label>
+            <input
+              type="text"
+              value={statusText}
+              onChange={(e) => setStatusText(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-text-secondary">Bio Singkat (Hero)</label>
+          <textarea
+            rows={2}
+            value={heroBio}
+            onChange={(e) => setHeroBio(e.target.value)}
+            className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-text-secondary">Who Am I (About)</label>
+            <textarea
+              rows={3}
+              value={whoAmI}
+              onChange={(e) => setWhoAmI(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-text-secondary">My Approach (About)</label>
+            <textarea
+              rows={3}
+              value={myApproach}
+              onChange={(e) => setMyApproach(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-background/80 border border-text-secondary/20 text-sm text-text-primary"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          {cvUrl ? (
+            <a
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-mono underline text-text-secondary hover:text-text-primary"
+            >
+              CV aktif terpasang (lihat PDF)
+            </a>
+          ) : (
+            <span className="text-xs text-text-secondary">Belum ada file CV PDF diunggah.</span>
+          )}
+          <button
+            type="submit"
+            disabled={savingProfile}
+            className="px-5 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center gap-2 hover:opacity-90 disabled:opacity-60"
+          >
+            <Save className="w-4 h-4" />
+            {savingProfile ? 'Menyimpan...' : 'Simpan Profil'}
+          </button>
+        </div>
+      </form>
 
       {/* General Photo Gallery */}
       <div className="glass-panel rounded-2xl p-6 space-y-5">

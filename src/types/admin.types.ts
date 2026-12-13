@@ -1,7 +1,15 @@
+import type { TechStackItem } from './portfolio.types';
+
 export interface SiteSettings {
   id: string;
   hero_avatar_url: string | null;
   about_avatar_url: string | null;
+  short_name: string | null;
+  hero_bio: string | null;
+  who_am_i: string | null;
+  my_approach: string | null;
+  status_text: string | null;
+  cv_url: string | null;
   updated_at?: string;
 }
 
@@ -10,6 +18,7 @@ export interface AdminContactMessage {
   sender_name: string;
   sender_email: string;
   message: string;
+  is_read: boolean;
   created_at: string;
 }
 
@@ -32,6 +41,7 @@ export interface CreateProjectInput {
   liveUrl?: string;
   repoUrl?: string;
   year: string;
+  isFeatured?: boolean;
 }
 
 export interface CreateCertificateInput {
@@ -43,6 +53,20 @@ export interface CreateCertificateInput {
   imageUrl: string;
   description: string;
 }
+
+export interface DynamicExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  location: string;
+  period: string;
+  summary: string;
+  skills: string[];
+}
+
+export type CreateExperienceInput = Omit<DynamicExperienceItem, 'id'>;
+
+export type CreateSkillInput = Omit<TechStackItem, 'id'>;
 
 export interface SiteVisitLog {
   id: string;
@@ -59,6 +83,11 @@ export interface DailyVisitPoint {
   count: number;
 }
 
+export interface ReferrerStat {
+  source: string;
+  count: number;
+}
+
 export interface DashboardSummary {
   totalVisits: number;
   todayVisits: number;
@@ -66,9 +95,11 @@ export interface DashboardSummary {
   mobileVisits: number;
   desktopVisits: number;
   messagesCount: number;
+  unreadMessagesCount: number;
   commentsCount: number;
   dynamicProjectsCount: number;
   dynamicCertificatesCount: number;
   dailySeries: DailyVisitPoint[];
+  topReferrers: ReferrerStat[];
   recentVisits: SiteVisitLog[];
 }

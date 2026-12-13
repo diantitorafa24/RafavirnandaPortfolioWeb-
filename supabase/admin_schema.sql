@@ -1,14 +1,27 @@
 -- Admin Dashboard Schema, Visitor Analytics & Owner-Only RLS Policies
 -- Jalankan SQL ini di Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
--- Hanya akun pemilik (diantitorafa24@gmail.com) yang diizinkan mengakses/mengubah data admin.
+-- Aman dijalankan ulang (idempotent). Hanya akun pemilik (diantitorafa24@gmail.com) yang bisa mengelola data admin.
 
--- 1. Site Settings (Hero & About Photo URLs)
+-- 1. Site Settings (Foto Profil, Bio, Status & CV)
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id TEXT PRIMARY KEY DEFAULT 'default',
   hero_avatar_url TEXT,
   about_avatar_url TEXT,
+  short_name TEXT,
+  hero_bio TEXT,
+  who_am_i TEXT,
+  my_approach TEXT,
+  status_text TEXT,
+  cv_url TEXT,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS short_name TEXT;
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS hero_bio TEXT;
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS who_am_i TEXT;
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS my_approach TEXT;
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS status_text TEXT;
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS cv_url TEXT;
 
 INSERT INTO public.site_settings (id)
 VALUES ('default')
@@ -30,7 +43,7 @@ CREATE POLICY "Owner manage site_settings"
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
   WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
--- 2. Dynamic Projects
+-- 2. Dynamic Projects (with Featured flag)
 CREATE TABLE IF NOT EXISTS public.portfolio_projects (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
@@ -44,8 +57,11 @@ CREATE TABLE IF NOT EXISTS public.portfolio_projects (
   live_url TEXT,
   repo_url TEXT,
   year TEXT NOT NULL DEFAULT '2026',
+  is_featured BOOLEAN NOT NULL DEFAULT false,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.portfolio_projects ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT false;
 
 ALTER TABLE public.portfolio_projects ENABLE ROW LEVEL SECURITY;
 
@@ -92,7 +108,58 @@ CREATE POLICY "Owner manage portfolio_certificates"
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
   WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
--- 4. Visitor Analytics (site_visits)
+-- 4. Dynamic Work Experience
+CREATE TABLE IF NOT EXISTS public.portfolio_experiences (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  role TEXT NOT NULL,
+  organization TEXT NOT NULL,
+  location TEXT NOT NULL,
+  period TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  skills TEXT[] NOT NULL DEFAULT '{}',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.portfolio_experiences ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public read portfolio_experiences" ON public.portfolio_experiences;
+CREATE POLICY "Public read portfolio_experiences"
+  ON public.portfolio_experiences FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "Owner manage portfolio_experiences" ON public.portfolio_experiences;
+CREATE POLICY "Owner manage portfolio_experiences"
+  ON public.portfolio_experiences FOR ALL
+  TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+-- 5. Dynamic Tech Stack / Skills
+CREATE TABLE IF NOT EXISTS public.portfolio_skills (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'Web Development',
+  icon_name TEXT NOT NULL DEFAULT 'Code2',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.portfolio_skills ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public read portfolio_skills" ON public.portfolio_skills;
+CREATE POLICY "Public read portfolio_skills"
+  ON public.portfolio_skills FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "Owner manage portfolio_skills" ON public.portfolio_skills;
+CREATE POLICY "Owner manage portfolio_skills"
+  ON public.portfolio_skills FOR ALL
+  TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+-- 6. Visitor Analytics (site_visits)
 CREATE TABLE IF NOT EXISTS public.site_visits (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   page_path TEXT NOT NULL DEFAULT '/',
@@ -125,22 +192,22 @@ CREATE POLICY "Owner delete site_visits"
   TO authenticated
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
--- Explicit table grants so anon/authenticated roles never hit "permission denied for table"
-GRANT USAGE ON SCHEMA public TO anon, authenticated;
-GRANT SELECT ON public.site_settings, public.portfolio_projects, public.portfolio_certificates TO anon, authenticated;
-GRANT ALL ON public.site_settings, public.portfolio_projects, public.portfolio_certificates TO authenticated;
-GRANT INSERT ON public.site_visits TO anon, authenticated;
-GRANT SELECT, DELETE ON public.site_visits TO authenticated;
-GRANT SELECT, DELETE ON public.contact_messages TO authenticated;
-GRANT DELETE ON public.comments TO authenticated;
+-- 7. Owner-Only Moderation & Read Status for contact_messages & comments
+ALTER TABLE public.contact_messages ADD COLUMN IF NOT EXISTS is_read BOOLEAN NOT NULL DEFAULT false;
 
--- 5. Owner-Only Moderation Policies for contact_messages & comments
 DROP POLICY IF EXISTS "Authenticated read contact_messages" ON public.contact_messages;
 DROP POLICY IF EXISTS "Owner read contact_messages" ON public.contact_messages;
 CREATE POLICY "Owner read contact_messages"
   ON public.contact_messages FOR SELECT
   TO authenticated
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
+
+DROP POLICY IF EXISTS "Owner update contact_messages" ON public.contact_messages;
+CREATE POLICY "Owner update contact_messages"
+  ON public.contact_messages FOR UPDATE
+  TO authenticated
+  USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com')
+  WITH CHECK ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
 DROP POLICY IF EXISTS "Authenticated delete contact_messages" ON public.contact_messages;
 DROP POLICY IF EXISTS "Owner delete contact_messages" ON public.contact_messages;
@@ -156,7 +223,16 @@ CREATE POLICY "Owner delete comments"
   TO authenticated
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
--- 6. Storage Bucket for Admin Media Uploads (Owner-only write/delete)
+-- 8. Explicit Table Grants
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.site_settings, public.portfolio_projects, public.portfolio_certificates, public.portfolio_experiences, public.portfolio_skills TO anon, authenticated;
+GRANT ALL ON public.site_settings, public.portfolio_projects, public.portfolio_certificates, public.portfolio_experiences, public.portfolio_skills TO authenticated;
+GRANT INSERT ON public.site_visits TO anon, authenticated;
+GRANT SELECT, DELETE ON public.site_visits TO authenticated;
+GRANT SELECT, UPDATE, DELETE ON public.contact_messages TO authenticated;
+GRANT DELETE ON public.comments TO authenticated;
+
+-- 9. Storage Bucket for Admin Media Uploads (Owner-only write/delete)
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('portfolio-media', 'portfolio-media', true)
 ON CONFLICT (id) DO NOTHING;

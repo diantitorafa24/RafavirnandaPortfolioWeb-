@@ -5,14 +5,22 @@ import { profileData } from '@/data/profileData';
 
 interface AboutSectionProps {
   aboutAvatarUrl?: string;
+  whoAmI?: string;
+  myApproach?: string;
+  statusText?: string;
 }
 
 /**
  * About Me section matching ryhar.my.id: portrait on left, side-by-side Who Am I & My Approach,
  * clean borderless Personal Details grid, Education list, and subtle bottom watermark marquee.
  */
-export function AboutSection({ aboutAvatarUrl = profileData.avatarUrl }: AboutSectionProps) {
-  const { personalDetails, education, whoAmI, myApproach } = profileData;
+export function AboutSection({
+  aboutAvatarUrl = profileData.avatarUrl,
+  whoAmI = profileData.whoAmI,
+  myApproach = profileData.myApproach,
+  statusText = profileData.personalDetails.status,
+}: AboutSectionProps) {
+  const { personalDetails, education } = profileData;
   const [imgError, setImgError] = useState(false);
 
   const topWatermark = `Hello I'm ${profileData.brandName} `;
@@ -144,7 +152,7 @@ export function AboutSection({ aboutAvatarUrl = profileData.avatarUrl }: AboutSe
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
                   Status
                 </dt>
-                <dd className="text-sm font-bold text-text-primary">{personalDetails.status}</dd>
+                <dd className="text-sm font-bold text-text-primary">{statusText}</dd>
               </div>
             </dl>
           </div>

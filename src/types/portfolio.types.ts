@@ -11,6 +11,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   year: string;
+  isFeatured?: boolean;
 }
 
 export interface TechStackItem {
