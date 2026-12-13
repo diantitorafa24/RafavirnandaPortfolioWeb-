@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { localizeProject } from '@/data/enTranslations';
 import { projectsData } from '@/data/projectsData';
 import type { ProjectItem } from '@/types/portfolio.types';
 import { cn } from '@/utils/cn';
@@ -16,19 +17,26 @@ interface ProjectsSectionProps {
  * Selected Works / Projects section with category filter and search.
  */
 export function ProjectsSection({ projects = projectsData }: ProjectsSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
 
+  const localizedProjects = useMemo(
+    () => projects.map((p) => localizeProject(p, lang)),
+    [projects, lang]
+  );
+
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(projects.map((p) => p.category.trim()).filter(Boolean)));
+    const unique = Array.from(
+      new Set(localizedProjects.map((p) => p.category.trim()).filter(Boolean))
+    );
     return ['All', ...unique];
-  }, [projects]);
+  }, [localizedProjects]);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return projects.filter((p) => {
+    return localizedProjects.filter((p) => {
       const matchCat = activeCategory === 'All' || p.category.trim() === activeCategory;
       if (!matchCat) return false;
       if (!q) return true;
@@ -38,7 +46,7 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
         p.techStack.some((tech) => tech.toLowerCase().includes(q))
       );
     });
-  }, [projects, activeCategory, query]);
+  }, [localizedProjects, activeCategory, query]);
 
   return (
     <section

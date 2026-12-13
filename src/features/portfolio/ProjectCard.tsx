@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import type { ProjectItem } from '@/types/portfolio.types';
 
 interface ProjectCardProps {
@@ -14,6 +15,7 @@ interface ProjectCardProps {
  * Selected Works card with slight zoom and monochrome silhouette shadow on hover.
  */
 export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) {
+  const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -76,7 +78,7 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
             onClick={() => onSelect(project)}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-text-primary hover:opacity-80 transition-all"
           >
-            <span>View Details</span>
+            <span>{t('Lihat Detail', 'View Details')}</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </button>
         </div>

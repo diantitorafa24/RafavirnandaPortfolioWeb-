@@ -125,7 +125,9 @@ export function AboutSection({
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
                   {t('Domisili', 'Domicile')}
                 </dt>
-                <dd className="text-sm font-bold text-text-primary">{personalDetails.domicile}</dd>
+                <dd className="text-sm font-bold text-text-primary">
+                  {t(personalDetails.domicile, 'Bekasi, West Java')}
+                </dd>
               </div>
 
               <div>
@@ -149,7 +151,10 @@ export function AboutSection({
                   {t('Pendidikan', 'Education')}
                 </dt>
                 <dd className="text-sm font-bold text-text-primary">
-                  {personalDetails.educationLevel}
+                  {t(
+                    personalDetails.educationLevel,
+                    'SMKN 6 Kota Bekasi (Software Engineering, 2024–2027)'
+                  )}
                 </dd>
               </div>
 
@@ -189,7 +194,11 @@ export function AboutSection({
                 >
                   <div>
                     <p className="font-bold text-sm text-text-primary">{edu.institution}</p>
-                    <p className="text-xs text-text-secondary">{edu.major}</p>
+                    <p className="text-xs text-text-secondary">
+                      {edu.id === 'edu-smk'
+                        ? t(edu.major, 'Software Engineering (RPL)')
+                        : edu.major}
+                    </p>
                   </div>
                   <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-background border border-text-secondary/15 text-text-primary shrink-0 self-start sm:self-center">
                     {edu.period}

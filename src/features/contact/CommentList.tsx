@@ -1,4 +1,5 @@
 import { AlertCircle, Loader2, MessageSquareOff, RotateCcw } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { Button } from '@/components/ui/Button';
 import type { VisitorComment } from '@/types/comment.types';
 import { CommentItem } from './CommentItem';
@@ -27,14 +28,19 @@ export function CommentList({
   onLoadMore,
   onRetry,
 }: CommentListProps) {
+  const { t } = useLanguage();
+
   if (!isConfigured) {
     return (
       <div className="rounded-xl border border-dashed border-text-secondary/25 bg-background p-6 text-center space-y-1.5">
-        <p className="text-sm font-semibold text-text-primary">Supabase Belum Terhubung</p>
+        <p className="text-sm font-semibold text-text-primary">
+          {t('Supabase Belum Terhubung', 'Supabase Not Connected')}
+        </p>
         <p className="text-xs text-text-secondary">
-          Isi <code className="font-mono">VITE_SUPABASE_URL</code> dan{' '}
-          <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> di file{' '}
-          <code className="font-mono">.env</code> untuk mengaktifkan komentar real-time.
+          {t(
+            'Konfigurasi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY belum diatur.',
+            'VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are not configured.'
+          )}
         </p>
       </div>
     );
@@ -44,7 +50,7 @@ export function CommentList({
     return (
       <div className="flex items-center justify-center gap-2 py-10 text-sm text-text-secondary">
         <Loader2 className="w-4 h-4 animate-spin" />
-        <span>Memuat komentar...</span>
+        <span>{t('Memuat komentar...', 'Loading comments...')}</span>
       </div>
     );
   }
@@ -58,7 +64,7 @@ export function CommentList({
         </div>
         <Button type="button" variant="outline" size="sm" onClick={() => void onRetry()}>
           <RotateCcw className="w-3.5 h-3.5" />
-          <span>Coba Lagi</span>
+          <span>{t('Coba Lagi', 'Try Again')}</span>
         </Button>
       </div>
     );
@@ -69,7 +75,10 @@ export function CommentList({
       <div className="rounded-xl border border-text-secondary/10 bg-background p-8 text-center space-y-2">
         <MessageSquareOff className="w-6 h-6 text-text-secondary mx-auto" />
         <p className="text-sm text-text-secondary">
-          Belum ada komentar. Jadilah yang pertama menulis!
+          {t(
+            'Belum ada komentar. Jadilah yang pertama menulis!',
+            'No comments yet. Be the first to write one!'
+          )}
         </p>
       </div>
     );
@@ -94,10 +103,10 @@ export function CommentList({
           {isLoadingMore ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Memuat...</span>
+              <span>{t('Memuat...', 'Loading...')}</span>
             </>
           ) : (
-            <span>Lihat komentar lainnya</span>
+            <span>{t('Lihat komentar lainnya', 'Load more comments')}</span>
           )}
         </Button>
       )}

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { localizeExperience } from '@/data/enTranslations';
 import { profileData, type ExperienceItem } from '@/data/profileData';
 
 interface ExperienceSectionProps {
@@ -14,7 +15,8 @@ interface ExperienceSectionProps {
 export function ExperienceSection({
   experiences = profileData.experience,
 }: ExperienceSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const localizedExperiences = experiences.map((item) => localizeExperience(item, lang));
 
   return (
     <section
@@ -29,7 +31,7 @@ export function ExperienceSection({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col gap-5">
-        {experiences.map((item, idx) => (
+        {localizedExperiences.map((item, idx) => (
           <motion.article
             key={item.id}
             initial={{ opacity: 0, filter: 'blur(5px)', y: 40 }}

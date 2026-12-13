@@ -66,7 +66,7 @@ export function HeroSection({
         <div className="flex flex-col gap-2">
           <div>
             <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-semibold tracking-tight leading-tight">
-              Hi, I&apos;m{' '}
+              {t('Halo, saya', "Hi, I'm")}{' '}
               <span className="font-medium bg-gradient-to-r from-[#17171a] to-[#5c5c66] dark:from-[#ededec] dark:to-[#9a9aa0] bg-clip-text text-transparent">
                 {shortName}
               </span>
@@ -113,7 +113,7 @@ export function HeroSection({
 
           <div className="mt-12 pt-8 border-t border-text-secondary/10">
             <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-4 block">
-              Connect
+              {t('Terhubung', 'Connect')}
             </span>
             <div className="flex flex-row flex-wrap gap-4">
               {profileData.socialLinks.map((social) => (

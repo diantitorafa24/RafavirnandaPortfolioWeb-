@@ -4,6 +4,7 @@ import { Award, Calendar, ExternalLink, Hash, Maximize2, X } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Modal } from '@/components/ui/Modal';
+import { localizeCertificate } from '@/data/enTranslations';
 import { certificatesData, type CertificateItem } from '@/data/certificatesData';
 
 interface CertificatesSectionProps {
@@ -16,10 +17,11 @@ interface CertificatesSectionProps {
 export function CertificatesSection({
   certificates = certificatesData,
 }: CertificatesSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [selected, setSelected] = useState<CertificateItem | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const localizedCertificates = certificates.map((cert) => localizeCertificate(cert, lang));
 
   return (
     <section
@@ -34,7 +36,7 @@ export function CertificatesSection({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {certificates.map((cert, idx) => {
+        {localizedCertificates.map((cert, idx) => {
           const hasError = Boolean(failedImages[cert.id]);
           return (
             <motion.article

@@ -1,4 +1,5 @@
 import { CheckCircle2, ExternalLink, Github } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { Modal } from '@/components/ui/Modal';
 import type { ProjectItem } from '@/types/portfolio.types';
 
@@ -11,6 +12,8 @@ interface ProjectDetailModalProps {
  * Accessible modal displaying full project details, features, tech stack, and links.
  */
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
+  const { t } = useLanguage();
+
   return (
     <Modal isOpen={project !== null} onClose={onClose} title={project?.title ?? ''}>
       {project && (
@@ -31,7 +34,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           {project.features.length > 0 && (
             <div className="space-y-2.5">
               <h4 className="font-mono text-xs uppercase tracking-widest text-text-secondary font-bold">
-                Key Highlights
+                {t('Fitur Utama', 'Key Highlights')}
               </h4>
               <ul className="space-y-2">
                 {project.features.map((feature) => (
@@ -66,7 +69,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-text-primary text-background text-sm font-bold hover:opacity-90 transition-opacity"
               >
-                <span>Live Demo</span>
+                <span>{t('Demo Langsung', 'Live Demo')}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -78,7 +81,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-thirdary border border-text-secondary/20 text-text-primary text-sm font-bold hover:border-text-primary transition-colors"
               >
                 <Github className="w-4 h-4" />
-                <span>Repository</span>
+                <span>{t('Repositori', 'Repository')}</span>
               </a>
             )}
           </div>
