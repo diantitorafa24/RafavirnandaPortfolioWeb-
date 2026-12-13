@@ -269,6 +269,13 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
     client.from('portfolio_certificates').select('id', { count: 'exact', head: true }),
   ]);
 
+  if (visitsRes.error) {
+    throw new Error(
+      visitsRes.error.message ||
+        'Gagal memuat data pengunjung. Pastikan supabase/admin_schema.sql sudah dijalankan.'
+    );
+  }
+
   const visits = (visitsRes.data ?? []) as SiteVisitLog[];
   const now = new Date();
   const todayKey = now.toISOString().slice(0, 10);

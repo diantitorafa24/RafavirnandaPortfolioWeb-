@@ -39,16 +39,19 @@ export async function trackPageVisit(): Promise<void> {
 
   try {
     if (sessionStorage.getItem(VISIT_SESSION_KEY)) return;
-    sessionStorage.setItem(VISIT_SESSION_KEY, '1');
 
     const ua = navigator.userAgent;
-    await supabase.from('site_visits').insert({
+    const { error } = await supabase.from('site_visits').insert({
       page_path: window.location.pathname || '/',
       referrer: formatReferrer(document.referrer),
       device_type: detectDevice(window.innerWidth, ua),
       browser: detectBrowser(ua),
       screen_size: `${window.innerWidth}x${window.innerHeight}`,
     });
+
+    if (!error) {
+      sessionStorage.setItem(VISIT_SESSION_KEY, '1');
+    }
   } catch {
     // Non-blocking: never interrupt visitor experience
   }

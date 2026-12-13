@@ -125,6 +125,15 @@ CREATE POLICY "Owner delete site_visits"
   TO authenticated
   USING ((auth.jwt() ->> 'email') = 'diantitorafa24@gmail.com');
 
+-- Explicit table grants so anon/authenticated roles never hit "permission denied for table"
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.site_settings, public.portfolio_projects, public.portfolio_certificates TO anon, authenticated;
+GRANT ALL ON public.site_settings, public.portfolio_projects, public.portfolio_certificates TO authenticated;
+GRANT INSERT ON public.site_visits TO anon, authenticated;
+GRANT SELECT, DELETE ON public.site_visits TO authenticated;
+GRANT SELECT, DELETE ON public.contact_messages TO authenticated;
+GRANT DELETE ON public.comments TO authenticated;
+
 -- 5. Owner-Only Moderation Policies for contact_messages & comments
 DROP POLICY IF EXISTS "Authenticated read contact_messages" ON public.contact_messages;
 DROP POLICY IF EXISTS "Owner read contact_messages" ON public.contact_messages;
