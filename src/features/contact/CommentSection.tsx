@@ -1,4 +1,5 @@
 import { MessageSquare } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import type { ToastState } from '@/components/ui/ToastNotification';
 import { useComments } from '@/hooks/useComments';
 import { CommentForm } from './CommentForm';
@@ -12,6 +13,7 @@ interface CommentSectionProps {
  * Visitor comments card with dynamic counter, submission form, and paginated list.
  */
 export function CommentSection({ onNotify }: CommentSectionProps) {
+  const { t } = useLanguage();
   const {
     comments,
     totalCount,
@@ -33,7 +35,8 @@ export function CommentSection({ onNotify }: CommentSectionProps) {
           <MessageSquare className="w-5 h-5" />
         </div>
         <h3 className="text-xl font-bold text-text-primary">
-          Komentar <span className="font-mono text-sm text-text-secondary">({totalCount})</span>
+          {t('Komentar', 'Comments')}{' '}
+          <span className="font-mono text-sm text-text-secondary">({totalCount})</span>
         </h3>
       </div>
 

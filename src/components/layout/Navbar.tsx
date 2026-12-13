@@ -7,14 +7,14 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 import { cn } from '@/utils/cn';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'service', label: 'Service' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', labelId: 'Beranda', labelEn: 'Home' },
+  { id: 'about', labelId: 'Tentang', labelEn: 'About' },
+  { id: 'skills', labelId: 'Keahlian', labelEn: 'Skills' },
+  { id: 'experience', labelId: 'Pengalaman', labelEn: 'Experience' },
+  { id: 'projects', labelId: 'Proyek', labelEn: 'Projects' },
+  { id: 'certificates', labelId: 'Sertifikat', labelEn: 'Certificates' },
+  { id: 'service', labelId: 'Layanan', labelEn: 'Service' },
+  { id: 'contact', labelId: 'Kontak', labelEn: 'Contact' },
 ] as const;
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
@@ -70,7 +70,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                     : 'text-text-secondary hover:text-text-primary font-medium'
                 )}
               >
-                {item.label}
+                {t(item.labelId, item.labelEn)}
               </a>
             );
           })}
@@ -145,7 +145,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                       : 'text-text-secondary hover:text-text-primary font-medium'
                   )}
                 >
-                  {item.label}
+                  {t(item.labelId, item.labelEn)}
                 </a>
               );
             })}

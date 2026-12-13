@@ -1,4 +1,5 @@
 import { Loader2, Send } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { Button } from '@/components/ui/Button';
 import type { ToastState } from '@/components/ui/ToastNotification';
 import { useContactForm } from '@/hooks/useContactForm';
@@ -11,6 +12,7 @@ interface ContactFormProps {
  * Contact form with validation, hidden honeypot anti-spam, and submit feedback.
  */
 export function ContactForm({ onNotify }: ContactFormProps) {
+  const { t } = useLanguage();
   const {
     senderName,
     setSenderName,
@@ -44,14 +46,14 @@ export function ContactForm({ onNotify }: ContactFormProps) {
 
       <div className="space-y-1.5">
         <label htmlFor="contact-name" className="block text-xs font-semibold text-text-primary">
-          Nama
+          {t('Nama', 'Name')}
         </label>
         <input
           id="contact-name"
           type="text"
           required
           maxLength={80}
-          placeholder="Nama lengkap atau panggilan Anda"
+          placeholder={t('Nama lengkap atau panggilan Anda', 'Your full name or nickname')}
           value={senderName}
           onChange={(e) => setSenderName(e.target.value)}
           className={inputClass}
@@ -68,7 +70,7 @@ export function ContactForm({ onNotify }: ContactFormProps) {
           type="email"
           required
           maxLength={120}
-          placeholder="nama@contoh.com"
+          placeholder={t('nama@contoh.com', 'name@example.com')}
           value={senderEmail}
           onChange={(e) => setSenderEmail(e.target.value)}
           className={inputClass}
@@ -78,14 +80,17 @@ export function ContactForm({ onNotify }: ContactFormProps) {
 
       <div className="space-y-1.5">
         <label htmlFor="contact-message" className="block text-xs font-semibold text-text-primary">
-          Pesan
+          {t('Pesan', 'Message')}
         </label>
         <textarea
           id="contact-message"
           rows={4}
           required
           maxLength={1000}
-          placeholder="Tulis pesan atau detail kolaborasi Anda..."
+          placeholder={t(
+            'Tulis pesan atau detail kolaborasi Anda...',
+            'Write your message or collaboration details...'
+          )}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className={`${inputClass} resize-none`}
@@ -97,12 +102,12 @@ export function ContactForm({ onNotify }: ContactFormProps) {
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Mengirim...</span>
+            <span>{t('Mengirim...', 'Sending...')}</span>
           </>
         ) : (
           <>
             <Send className="w-4 h-4" />
-            <span>Kirim Pesan</span>
+            <span>{t('Kirim Pesan', 'Send Message')}</span>
           </>
         )}
       </Button>

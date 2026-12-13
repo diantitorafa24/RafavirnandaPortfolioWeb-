@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { ToastNotification, type ToastState } from '@/components/ui/ToastNotification';
@@ -13,6 +14,7 @@ import { CommentSection } from './CommentSection';
  * paired with Supabase-backed Contact Form and Real-Time Visitor Comments.
  */
 export function ContactSection() {
+  const { t } = useLanguage();
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const handleNotify = useCallback((nextToast: ToastState) => {
@@ -29,7 +31,7 @@ export function ContactSection() {
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative overflow-hidden border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow="Get In Touch" title="Contact Me" />
+        <SectionHeader eyebrow={t('Terhubung', 'Get In Touch')} title={t('Hubungi Saya', 'Contact Me')} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full space-y-12">
@@ -92,10 +94,12 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 glass-panel hover-card-lift rounded-2xl p-6 md:p-8 space-y-6">
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-text-primary">Send a Message</h3>
+              <h3 className="text-xl font-bold text-text-primary">{t('Kirim Pesan', 'Send a Message')}</h3>
               <p className="text-sm text-text-secondary">
-                Punya pertanyaan, kebutuhan jaringan, atau tawaran proyek? Silakan kirim pesan di
-                bawah.
+                {t(
+                  'Punya pertanyaan, kebutuhan jaringan, atau tawaran proyek? Silakan kirim pesan di bawah.',
+                  'Have a question, network inquiry, or project offer? Feel free to send a message below.'
+                )}
               </p>
             </div>
             <ContactForm onNotify={handleNotify} />

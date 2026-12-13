@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData, type ExperienceItem } from '@/data/profileData';
 
@@ -13,13 +14,18 @@ interface ExperienceSectionProps {
 export function ExperienceSection({
   experiences = profileData.experience,
 }: ExperienceSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="experience"
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow="Career Path" title="Work Experience" />
+        <SectionHeader
+          eyebrow={t('Jejak Karier', 'Career Path')}
+          title={t('Pengalaman Kerja', 'Work Experience')}
+        />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative group/list flex flex-col gap-5">

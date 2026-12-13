@@ -19,6 +19,7 @@ import {
   Workflow,
   Wrench,
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { techStackData } from '@/data/techStackData';
 import type { TechStackItem } from '@/types/portfolio.types';
@@ -69,26 +70,37 @@ function renderSkillIcon(iconName: string) {
 
 const GROUPS: Array<{
   category: TechStackItem['category'];
-  title: string;
-  description: string;
+  titleId: string;
+  titleEn: string;
+  descId: string;
+  descEn: string;
 }> = [
   {
     category: 'Networking & Infrastructure',
-    title: 'Networking & ISP',
-    description:
+    titleId: 'Jaringan & ISP',
+    titleEn: 'Networking & ISP',
+    descId:
       'Monitoring jaringan pelanggan via MikroTik Winbox, manajemen ODP/ONT, hingga instalasi kabel LAN & fiber optic.',
+    descEn:
+      'Customer network monitoring via MikroTik Winbox, ODP/ONT management, and LAN & fiber optic cabling.',
   },
   {
     category: 'Web Development',
-    title: 'Web Development',
-    description:
+    titleId: 'Pengembangan Web',
+    titleEn: 'Web Development',
+    descId:
       'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, JavaScript, dan MySQL.',
+    descEn:
+      'Building responsive interfaces and structured backends using PHP, Laravel, JavaScript, and MySQL.',
   },
   {
     category: 'Automation & Tools',
-    title: 'Automation & Tools',
-    description:
+    titleId: 'Automasi & Tools',
+    titleEn: 'Automation & Tools',
+    descId:
       'Otomasi alur kerja dengan n8n & Telegram Bot API serta pengelolaan kode menggunakan Git dan GitHub.',
+    descEn:
+      'Workflow automation with n8n & Telegram Bot API, alongside version control using Git and GitHub.',
   },
 ];
 
@@ -101,13 +113,18 @@ interface TechStackSectionProps {
  * with futuristic frosted-glass skill cards.
  */
 export function TechStackSection({ skills = techStackData }: TechStackSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="skills"
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative border-t border-text-secondary/10 overflow-hidden"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow="Skills & Tools" title="My Tech Stack" />
+        <SectionHeader
+          eyebrow={t('Keahlian & Tools', 'Skills & Tools')}
+          title={t('Tech Stack Saya', 'My Tech Stack')}
+        />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16">
@@ -126,10 +143,10 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
                 className="md:w-1/3"
               >
                 <h4 className="text-2xl font-black text-text-primary tracking-tight mb-2">
-                  {group.title}
+                  {t(group.titleId, group.titleEn)}
                 </h4>
                 <p className="text-text-secondary font-medium text-sm leading-relaxed">
-                  {group.description}
+                  {t(group.descId, group.descEn)}
                 </p>
               </motion.div>
 

@@ -45,7 +45,10 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
       id="projects"
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 px-6 md:px-12 border-t border-text-secondary/10"
     >
-      <SectionHeader eyebrow="Portfolio" title={t('Selected Works', 'Selected Works')} />
+      <SectionHeader
+        eyebrow={t('Portofolio', 'Portfolio')}
+        title={t('Karya Pilihan', 'Selected Works')}
+      />
 
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">

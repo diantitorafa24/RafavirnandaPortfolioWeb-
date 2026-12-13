@@ -27,7 +27,10 @@ export function CertificatesSection({
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow="Credentials" title="Certificates" />
+        <SectionHeader
+          eyebrow={t('Kredensial', 'Credentials')}
+          title={t('Sertifikat', 'Certificates')}
+        />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -79,7 +82,7 @@ export function CertificatesSection({
                     <span>{cert.certificateNumber}</span>
                   </span>
                   <span className="font-bold text-text-primary inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>Lihat Sertifikat</span>
+                    <span>{t('Lihat Sertifikat', 'View Certificate')}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -124,7 +127,7 @@ export function CertificatesSection({
                 <Hash className="w-4 h-4 text-text-secondary shrink-0" />
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-text-secondary">
-                    Nomor Sertifikat
+                    {t('Nomor Sertifikat', 'Certificate Number')}
                   </p>
                   <p className="font-mono font-semibold text-text-primary">
                     {selected.certificateNumber}
@@ -136,7 +139,7 @@ export function CertificatesSection({
                 <Calendar className="w-4 h-4 text-text-secondary shrink-0" />
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-text-secondary">
-                    Tanggal Terbit
+                    {t('Tanggal Terbit', 'Issue Date')}
                   </p>
                   <p className="font-semibold text-text-primary">{selected.issueDate}</p>
                 </div>

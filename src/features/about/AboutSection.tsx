@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData } from '@/data/profileData';
+
+const WHO_AM_I_EN =
+  'I am a 12th-grade Software Engineering student at SMKN 6 Kota Bekasi who started my industry career through an internship program at PT Digital Inovasi Solusi Asia (DISA), and was subsequently hired directly as a Network Operations Center (NOC) staff member with official school approval.';
+
+const MY_APPROACH_EN =
+  'I combine operational precision in ISP networks—from MikroTik Winbox monitoring to field device installation—with web development (PHP, Laravel, MySQL) and workflow automation powered by n8n and the Telegram Bot API.';
 
 interface AboutSectionProps {
   aboutAvatarUrl?: string;
@@ -20,8 +27,13 @@ export function AboutSection({
   myApproach = profileData.myApproach,
   statusText = profileData.personalDetails.status,
 }: AboutSectionProps) {
+  const { lang, t } = useLanguage();
   const { personalDetails, education } = profileData;
   const [imgError, setImgError] = useState(false);
+
+  const displayedWhoAmI = lang === 'en' && whoAmI === profileData.whoAmI ? WHO_AM_I_EN : whoAmI;
+  const displayedApproach =
+    lang === 'en' && myApproach === profileData.myApproach ? MY_APPROACH_EN : myApproach;
 
   const topWatermark = `Hello I'm ${profileData.brandName} `;
   const bottomWatermark = 'NOC Engineer & Web Developer ';
@@ -32,7 +44,7 @@ export function AboutSection({
       className="scroll-mt-24 relative w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default overflow-hidden border-t border-text-secondary/10"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow="Discover" title="About Me" />
+        <SectionHeader eyebrow={t('Tentang', 'Discover')} title={t('Tentang Saya', 'About Me')} />
       </div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 px-6 md:px-12 items-start">
@@ -75,17 +87,19 @@ export function AboutSection({
           <div className="glass-panel hover-card-lift rounded-2xl p-6 md:p-7 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
               <h3 className="text-base font-bold text-text-primary pb-2.5 mb-4 border-b border-text-secondary/20">
-                Who Am I
+                {t('Siapa Saya', 'Who Am I')}
               </h3>
-              <p className="text-text-secondary text-sm leading-relaxed font-medium">{whoAmI}</p>
+              <p className="text-text-secondary text-sm leading-relaxed font-medium">
+                {displayedWhoAmI}
+              </p>
             </div>
 
             <div>
               <h3 className="text-base font-bold text-text-primary pb-2.5 mb-4 border-b border-text-secondary/20">
-                My Approach
+                {t('Pendekatan Saya', 'My Approach')}
               </h3>
               <p className="text-text-secondary text-sm leading-relaxed font-medium">
-                {myApproach}
+                {displayedApproach}
               </p>
             </div>
           </div>
@@ -94,27 +108,29 @@ export function AboutSection({
           <div className="glass-panel hover-card-lift rounded-2xl p-6 md:p-7">
             <div className="flex items-center gap-3 pb-3 mb-6 border-b border-text-secondary/20">
               <span aria-hidden="true" className="w-1 h-5 bg-text-primary rounded-full" />
-              <h3 className="text-base font-bold text-text-primary">Personal Details</h3>
+              <h3 className="text-base font-bold text-text-primary">
+                {t('Detail Pribadi', 'Personal Details')}
+              </h3>
             </div>
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
-                  Name
+                  {t('Nama', 'Name')}
                 </dt>
                 <dd className="text-sm font-bold text-text-primary">{personalDetails.fullName}</dd>
               </div>
 
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
-                  Domicile
+                  {t('Domisili', 'Domicile')}
                 </dt>
                 <dd className="text-sm font-bold text-text-primary">{personalDetails.domicile}</dd>
               </div>
 
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
-                  Phone
+                  {t('Telepon', 'Phone')}
                 </dt>
                 <dd className="text-sm font-bold text-text-primary">
                   <a
@@ -130,7 +146,7 @@ export function AboutSection({
 
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-1">
-                  Education
+                  {t('Pendidikan', 'Education')}
                 </dt>
                 <dd className="text-sm font-bold text-text-primary">
                   {personalDetails.educationLevel}
@@ -161,7 +177,9 @@ export function AboutSection({
           <div>
             <div className="flex items-center gap-3 pb-3 mb-5 border-b border-text-secondary/20">
               <span aria-hidden="true" className="w-1 h-5 bg-text-primary rounded-full" />
-              <h3 className="text-base font-bold text-text-primary">Education History</h3>
+              <h3 className="text-base font-bold text-text-primary">
+                {t('Riwayat Pendidikan', 'Education History')}
+              </h3>
             </div>
             <div className="space-y-3">
               {education.map((edu) => (

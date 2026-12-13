@@ -1,26 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code2, FileText, Mail, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
 import { projectsData } from '@/data/projectsData';
 import { techStackData } from '@/data/techStackData';
 import { RoleTypewriter } from './RoleTypewriter';
 
-const CORE_SKILLS = [
-  {
-    title: 'Jaringan & NOC',
-    detail: 'Monitoring & troubleshooting jaringan MikroTik',
-  },
-  {
-    title: 'Pengembangan Web',
-    detail: 'Pengembangan web & manajemen database',
-  },
-  {
-    title: 'Automasi Workflow',
-    detail: 'Integrasi n8n & Telegram Bot API',
-  },
-];
+const HERO_BIO_EN =
+  '12th-grade Software Engineering student (SMKN 6 Kota Bekasi) with real industry experience in the Network Operations Center (NOC) division at PT Digital Inovasi Solusi Asia (DISA). Focused on ISP network monitoring, web development, and workflow automation.';
 
 interface HeroSectionProps {
   heroAvatarUrl?: string;
@@ -39,7 +28,29 @@ export function HeroSection({
   projectsCount = projectsData.length,
   skillsCount = techStackData.length,
 }: HeroSectionProps) {
+  const { lang, t } = useLanguage();
   const [imgError, setImgError] = useState(false);
+
+  const displayedBio =
+    lang === 'en' && heroBio === profileData.heroBio ? HERO_BIO_EN : heroBio;
+
+  const coreSkills = [
+    {
+      title: t('Jaringan & NOC', 'Networking & NOC'),
+      detail: t(
+        'Monitoring & troubleshooting jaringan MikroTik',
+        'MikroTik network monitoring & troubleshooting'
+      ),
+    },
+    {
+      title: t('Pengembangan Web', 'Web Development'),
+      detail: t('Pengembangan web & manajemen database', 'Web development & database management'),
+    },
+    {
+      title: t('Automasi Workflow', 'Workflow Automation'),
+      detail: t('Integrasi n8n & Telegram Bot API', 'n8n & Telegram Bot API integration'),
+    },
+  ];
 
   return (
     <section
@@ -66,7 +77,7 @@ export function HeroSection({
 
           <div className="max-w-xl mt-4">
             <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">
-              {heroBio}
+              {displayedBio}
             </p>
           </div>
 
@@ -75,7 +86,7 @@ export function HeroSection({
               href="#projects"
               className="group cursor-pointer text-sm md:text-base font-bold bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_25px_rgba(255,255,255,0.12)] transition-all duration-300 ease-out"
             >
-              <span>Explore Work</span>
+              <span>{t('Jelajahi Karya', 'Explore Work')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
             </a>
 
@@ -84,7 +95,7 @@ export function HeroSection({
               className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
             >
               <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
-              <span>Contact Me</span>
+              <span>{t('Hubungi Saya', 'Contact Me')}</span>
             </a>
 
             {cvUrl && (
@@ -227,7 +238,7 @@ export function HeroSection({
                 {projectsCount}+
               </p>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
-                Project Selesai
+                {t('Project Selesai', 'Completed Projects')}
               </p>
             </div>
 
@@ -256,11 +267,11 @@ export function HeroSection({
             <div className="flex items-center gap-2 pb-2 border-b border-slate-900/10 dark:border-white/10">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
               <p className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">
-                Keahlian Utama
+                {t('Keahlian Utama', 'Core Expertise')}
               </p>
             </div>
             <ul className="space-y-2.5">
-              {CORE_SKILLS.map((skill) => (
+              {coreSkills.map((skill) => (
                 <li key={skill.title} className="flex items-start gap-2">
                   <span
                     aria-hidden="true"
@@ -286,10 +297,10 @@ export function HeroSection({
           <div className="glass-panel rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
-              <p className="text-xs font-bold text-text-primary">Keahlian Utama</p>
+              <p className="text-xs font-bold text-text-primary">{t('Keahlian Utama', 'Core Expertise')}</p>
             </div>
             <div className="grid grid-cols-1 gap-2">
-              {CORE_SKILLS.map((skill) => (
+              {coreSkills.map((skill) => (
                 <div key={skill.title} className="flex items-start gap-2">
                   <span
                     aria-hidden="true"
@@ -311,7 +322,7 @@ export function HeroSection({
                 {projectsData.length}+
               </p>
               <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
-                Project Selesai
+                {t('Project Selesai', 'Completed Projects')}
               </p>
             </div>
             <div className="glass-panel rounded-2xl px-4 py-3 text-center">

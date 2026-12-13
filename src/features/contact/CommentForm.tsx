@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, Loader2, Send, X } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 import { Button } from '@/components/ui/Button';
 import type { ToastState } from '@/components/ui/ToastNotification';
 import type { CreateCommentPayload } from '@/types/comment.types';
@@ -15,6 +16,7 @@ interface CommentFormProps {
  * Visitor comment submission form with optional 5 MB profile image upload and preview.
  */
 export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormProps) {
+  const { t } = useLanguage();
   const [authorName, setAuthorName] = useState('');
   const [content, setContent] = useState('');
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -91,14 +93,14 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5">
         <label htmlFor="comment-author" className="block text-xs font-semibold text-text-primary">
-          Nama
+          {t('Nama', 'Name')}
         </label>
         <input
           id="comment-author"
           type="text"
           required
           maxLength={50}
-          placeholder="Nama Anda"
+          placeholder={t('Nama Anda', 'Your name')}
           value={authorName}
           onChange={(e) => setAuthorName(e.target.value)}
           className={inputClass}
@@ -108,7 +110,7 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <label htmlFor="comment-content" className="block text-xs font-semibold text-text-primary">
-            Komentar
+            {t('Komentar', 'Comment')}
           </label>
           <span className="font-mono text-[11px] text-text-secondary">{content.length}/500</span>
         </div>
@@ -117,7 +119,10 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
           rows={3}
           required
           maxLength={500}
-          placeholder="Tulis komentar atau sapaan di sini..."
+          placeholder={t(
+            'Tulis komentar atau sapaan di sini...',
+            'Write a comment or greeting here...'
+          )}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           className={`${inputClass} resize-none`}
@@ -126,7 +131,7 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
 
       <div className="space-y-1.5">
         <span className="block text-xs font-semibold text-text-primary">
-          Foto Profil (Opsional)
+          {t('Foto Profil (Opsional)', 'Profile Photo (Optional)')}
         </span>
         {!avatarFile || !previewUrl ? (
           <label
@@ -138,9 +143,11 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
             </div>
             <div className="min-w-0">
               <p className="text-xs sm:text-sm font-semibold text-text-primary">
-                Pilih Foto Profil (Opsional)
+                {t('Pilih Foto Profil (Opsional)', 'Choose Profile Photo (Optional)')}
               </p>
-              <p className="text-[11px] text-text-secondary">JPG, PNG, WEBP &bull; Maks. 5 MB</p>
+              <p className="text-[11px] text-text-secondary">
+                JPG, PNG, WEBP &bull; {t('Maks. 5 MB', 'Max. 5 MB')}
+              </p>
             </div>
             <input
               ref={fileInputRef}
@@ -185,12 +192,12 @@ export function CommentForm({ isSubmitting, onSubmit, onNotify }: CommentFormPro
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Mengirim Komentar...</span>
+            <span>{t('Mengirim Komentar...', 'Posting Comment...')}</span>
           </>
         ) : (
           <>
             <Send className="w-4 h-4" />
-            <span>Kirim Komentar</span>
+            <span>{t('Kirim Komentar', 'Post Comment')}</span>
           </>
         )}
       </Button>

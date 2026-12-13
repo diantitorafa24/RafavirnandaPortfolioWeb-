@@ -48,7 +48,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">
-              Navigation
+              {t('Navigasi', 'Navigation')}
             </p>
             <ul className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (
@@ -66,7 +66,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">
-              Connect
+              {t('Terhubung', 'Connect')}
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
               {profileData.socialLinks.map((social) => (
@@ -96,7 +96,7 @@ export function Footer() {
             onClick={scrollToTop}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
           >
-            <span>Back to Top</span>
+            <span>{t('Kembali ke Atas', 'Back to Top')}</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
