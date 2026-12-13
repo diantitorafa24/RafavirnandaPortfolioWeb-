@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { cn } from '@/utils/cn';
 
 const NAV_ITEMS = [
@@ -39,9 +40,12 @@ export function Navbar() {
       <div className="max-w-5xl mx-auto glass-panel rounded-full px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
         <a
           href="#home"
-          className="text-sm md:text-base font-bold tracking-tight uppercase text-text-primary shrink-0"
+          className="inline-flex items-center gap-2.5 text-sm md:text-base font-bold tracking-tight uppercase text-text-primary shrink-0"
         >
-          PORTFOLIO<span className="text-text-secondary">.</span>
+          <BrandLogo className="w-7 h-7 shrink-0 shadow-sm" />
+          <span>
+            PORTFOLIO<span className="text-text-secondary">.</span>
+          </span>
         </a>
 
         {/* Desktop navigation */}

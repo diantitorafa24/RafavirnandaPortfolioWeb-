@@ -1,17 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#030712" />
-  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2" />
-  <text
-    x="50%"
-    y="54%"
-    dominant-baseline="middle"
-    text-anchor="middle"
-    fill="#F8FAFC"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-weight="700"
-    font-size="24"
-    letter-spacing="1"
-  >
-    RV
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <rect width="180" height="180" rx="40" fill="#111A3A" />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M24 48H68C83.5 48 93 58 93 73C93 84.5 87 93 77 96.5L96 131H77L57 98H45V131H24V48ZM45 65V83H65C70.5 83 73.5 79.5 73.5 74C73.5 68.5 70.5 65 65 65H45Z"
+    fill="#FFFFFF"
+  />
+  <path d="M130 48H152L111 131H89L130 48Z" fill="#6BE0F2" />
 </svg>

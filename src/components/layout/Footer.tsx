@@ -1,4 +1,5 @@
 import { ArrowUp } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
 
@@ -28,10 +29,13 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div className="space-y-3">
-            <p className="text-xl font-black tracking-tighter text-text-primary">
-              {profileData.brandName}
-              <span className="text-text-secondary">.</span>
-            </p>
+            <div className="flex items-center gap-2.5">
+              <BrandLogo className="w-8 h-8 shrink-0 shadow-sm" />
+              <p className="text-xl font-black tracking-tighter text-text-primary">
+                {profileData.brandName}
+                <span className="text-text-secondary">.</span>
+              </p>
+            </div>
             <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
               NOC Engineer &amp; Web Developer. Fokus pada stabilitas jaringan ISP, pengembangan web
               modern, dan automasi workflow.

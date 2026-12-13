@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { profileData } from '@/data/profileData';
 
 /**
@@ -24,6 +25,15 @@ export function Preloader() {
           className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden"
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-text-primary/10 rounded-full blur-[100px]" />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="relative mb-4"
+          >
+            <BrandLogo className="w-14 h-14 shadow-lg" />
+          </motion.div>
 
           <div className="relative overflow-hidden h-16 flex items-center justify-center">
             <motion.div
