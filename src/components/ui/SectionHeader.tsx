@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
+import { ScrambleText } from './ScrambleText';
 
 interface SectionHeaderProps {
   eyebrow: string;
@@ -23,7 +24,7 @@ export function SectionHeader({ eyebrow, title, className }: SectionHeaderProps)
         {eyebrow}
       </h2>
       <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-text-primary tracking-tight">
-        {title}
+        <ScrambleText key={title} text={title} />
       </h3>
     </motion.div>
   );

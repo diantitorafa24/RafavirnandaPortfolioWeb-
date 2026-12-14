@@ -22,6 +22,7 @@ export const projectsData: ProjectItem[] = [
     thumbnailUrl: '/images/projects/cika-bot.jpg',
     repoUrl: 'https://github.com/diantitorafa24',
     year: '2026',
+    isFeatured: true,
   },
   {
     id: 'personal-portfolio-web',

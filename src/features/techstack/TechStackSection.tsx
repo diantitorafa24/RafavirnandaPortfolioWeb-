@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { useCardTilt } from '@/hooks/useCardTilt';
 import { techStackData } from '@/data/techStackData';
 import type { TechStackItem } from '@/types/portfolio.types';
 
@@ -152,21 +153,7 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
 
               <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full">
                 {items.map((tech, itemIndex) => (
-                  <motion.div
-                    key={tech.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.35, delay: itemIndex * 0.04 }}
-                    className="group flex flex-col items-center justify-center p-5 glass-shard hover-card-lift rounded-2xl h-full"
-                  >
-                    <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-300">
-                      {renderSkillIcon(tech.iconName)}
-                    </div>
-                    <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
-                      {tech.name}
-                    </span>
-                  </motion.div>
+                  <TechCard key={tech.id} tech={tech} itemIndex={itemIndex} />
                 ))}
               </div>
             </div>
@@ -174,5 +161,39 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
         })}
       </div>
     </section>
+  );
+}
+
+/**
+ * Tilt + spotlight tech card (Batch 2 effect).
+ */
+function TechCard({ tech, itemIndex }: { tech: TechStackItem; itemIndex: number }) {
+  const tilt = useCardTilt(6);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35, delay: itemIndex * 0.04 }}
+      className="h-full"
+    >
+      <div
+        ref={tilt.ref}
+        onPointerMove={tilt.onPointerMove}
+        onPointerLeave={tilt.onPointerLeave}
+        className="tilt-card group relative flex flex-col items-center justify-center p-5 glass-shard rounded-2xl h-full overflow-hidden"
+      >
+        <div className="spotlight-glow" aria-hidden="true" />
+        <div className="relative z-[2] flex flex-col items-center">
+          <div className="w-11 h-11 mb-3 flex items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-300">
+            {renderSkillIcon(tech.iconName)}
+          </div>
+          <span className="text-xs sm:text-sm font-bold text-text-primary text-center leading-snug">
+            {tech.name}
+          </span>
+        </div>
+      </div>
+    </motion.div>
   );
 }

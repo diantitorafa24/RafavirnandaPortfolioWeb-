@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Preloader } from '@/components/layout/Preloader';
 import { ThemeBackground } from '@/components/layout/ThemeBackground';
+import { GrainOverlay } from '@/components/layout/GrainOverlay';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
@@ -92,6 +93,7 @@ export function App() {
       <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
         <ScrollProgressBar />
         <ThemeBackground />
+        <GrainOverlay />
         <Preloader />
         <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
 

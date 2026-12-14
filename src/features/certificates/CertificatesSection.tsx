@@ -4,11 +4,95 @@ import { Award, Calendar, ExternalLink, Hash, Maximize2, X } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Modal } from '@/components/ui/Modal';
+import { useCardTilt } from '@/hooks/useCardTilt';
 import { localizeCertificate } from '@/data/enTranslations';
 import { certificatesData, type CertificateItem } from '@/data/certificatesData';
 
 interface CertificatesSectionProps {
   certificates?: CertificateItem[];
+}
+
+/**
+ * Tilt + spotlight certificate card (Batch 2 effect).
+ */
+function CertificateCard({
+  cert,
+  idx,
+  hasError,
+  onSelect,
+  onImageError,
+}: {
+  cert: CertificateItem;
+  idx: number;
+  hasError: boolean;
+  onSelect: (cert: CertificateItem) => void;
+  onImageError: (id: string) => void;
+}) {
+  const { t } = useLanguage();
+  const tilt = useCardTilt(5);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay: idx * 0.08 }}
+      className="h-full"
+    >
+      <div
+        ref={tilt.ref}
+        onPointerMove={tilt.onPointerMove}
+        onPointerLeave={tilt.onPointerLeave}
+        onClick={() => onSelect(cert)}
+        className="tilt-card cursor-pointer group relative glass-panel rounded-2xl overflow-hidden flex flex-col justify-between h-full"
+      >
+        <div className="spotlight-glow" aria-hidden="true" />
+        <div className="relative z-[2] flex flex-col justify-between flex-1">
+          <div className="relative aspect-[16/11] bg-thirdary border-b border-text-secondary/10 overflow-hidden">
+            {!hasError ? (
+              <img
+                src={cert.imageUrl}
+                alt={`Sertifikat ${cert.title}`}
+                loading="lazy"
+                onError={() => onImageError(cert.id)}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">
+                <Award className="w-8 h-8" />
+                <span className="font-mono text-xs">{cert.certificateNumber}</span>
+              </div>
+            )}
+
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-background/90 backdrop-blur-sm border border-text-secondary/15 font-mono text-[11px] font-semibold text-text-primary">
+              {cert.issueDate}
+            </span>
+          </div>
+
+          <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <h3 className="text-xl font-semibold text-text-primary leading-snug">
+                {cert.title}
+              </h3>
+              <p className="text-sm font-medium text-text-secondary">{cert.issuer}</p>
+              <p className="text-sm text-text-secondary leading-relaxed">{cert.description}</p>
+            </div>
+
+            <div className="pt-4 border-t border-text-secondary/10 flex items-center justify-between gap-2 text-xs">
+              <span className="font-mono text-text-secondary flex items-center gap-1.5">
+                <Hash className="w-3.5 h-3.5" />
+                <span>{cert.certificateNumber}</span>
+              </span>
+              <span className="font-bold text-text-primary inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span>{t('Lihat Sertifikat', 'View Certificate')}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
 }
 
 /**
@@ -36,62 +120,16 @@ export function CertificatesSection({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {localizedCertificates.map((cert, idx) => {
-          const hasError = Boolean(failedImages[cert.id]);
-          return (
-            <motion.article
-              key={cert.id}
-              initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
-              whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: idx * 0.08 }}
-              onClick={() => setSelected(cert)}
-              className="cursor-pointer group glass-panel hover-card-lift rounded-2xl overflow-hidden flex flex-col justify-between"
-            >
-              <div className="relative aspect-[16/11] bg-thirdary border-b border-text-secondary/10 overflow-hidden">
-                {!hasError ? (
-                  <img
-                    src={cert.imageUrl}
-                    alt={`Sertifikat ${cert.title}`}
-                    loading="lazy"
-                    onError={() => setFailedImages((prev) => ({ ...prev, [cert.id]: true }))}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">
-                    <Award className="w-8 h-8" />
-                    <span className="font-mono text-xs">{cert.certificateNumber}</span>
-                  </div>
-                )}
-
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-background/90 backdrop-blur-sm border border-text-secondary/15 font-mono text-[11px] font-semibold text-text-primary">
-                  {cert.issueDate}
-                </span>
-              </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <h3 className="text-xl font-semibold text-text-primary leading-snug">
-                    {cert.title}
-                  </h3>
-                  <p className="text-sm font-medium text-text-secondary">{cert.issuer}</p>
-                  <p className="text-sm text-text-secondary leading-relaxed">{cert.description}</p>
-                </div>
-
-                <div className="pt-4 border-t border-text-secondary/10 flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono text-text-secondary flex items-center gap-1.5">
-                    <Hash className="w-3.5 h-3.5" />
-                    <span>{cert.certificateNumber}</span>
-                  </span>
-                  <span className="font-bold text-text-primary inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>{t('Lihat Sertifikat', 'View Certificate')}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          );
-        })}
+        {localizedCertificates.map((cert, idx) => (
+          <CertificateCard
+            key={cert.id}
+            cert={cert}
+            idx={idx}
+            hasError={Boolean(failedImages[cert.id])}
+            onSelect={setSelected}
+            onImageError={(id) => setFailedImages((prev) => ({ ...prev, [id]: true }))}
+          />
+        ))}
       </div>
 
       <Modal

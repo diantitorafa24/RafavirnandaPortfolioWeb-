@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, FolderGit2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useCardTilt } from '@/hooks/useCardTilt';
 import type { ProjectItem } from '@/types/portfolio.types';
 
 interface ProjectCardProps {
@@ -17,6 +18,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) {
   const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
+  const tilt = useCardTilt(6);
 
   return (
     <motion.article
@@ -24,8 +26,15 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, delay: index * 0.08 }}
-      className="relative group flex flex-col h-full glass-panel hover-card-lift rounded-2xl overflow-hidden"
+      ref={tilt.ref}
+      onPointerMove={tilt.onPointerMove}
+      onPointerLeave={tilt.onPointerLeave}
+      className={`tilt-card relative group flex flex-col h-full glass-panel hover-card-lift rounded-2xl overflow-hidden ${
+        project.isFeatured ? 'gradient-border-featured' : ''
+      }`}
     >
+      <div className="spotlight-glow" aria-hidden="true" />
+      <div className="relative z-[2] flex flex-col h-full">
       <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
         {!imgError ? (
           <img
@@ -82,6 +91,7 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </button>
         </div>
+      </div>
       </div>
     </motion.article>
   );

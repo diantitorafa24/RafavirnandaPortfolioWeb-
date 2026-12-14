@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code2, FileText, Mail, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
+import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { profileData } from '@/data/profileData';
 import { projectsData } from '@/data/projectsData';
 import { techStackData } from '@/data/techStackData';
 import { RoleTypewriter } from './RoleTypewriter';
+import { NetworkCanvas } from './NetworkCanvas';
 
 const HERO_BIO_EN =
   '12th-grade Software Engineering student (SMKN 6 Kota Bekasi) with real industry experience in the Network Operations Center (NOC) division at PT Digital Inovasi Solusi Asia (DISA). Focused on ISP network monitoring, web development, and workflow automation.';
@@ -30,6 +32,18 @@ export function HeroSection({
 }: HeroSectionProps) {
   const { lang, t } = useLanguage();
   const [imgError, setImgError] = useState(false);
+
+  /* Batch 3: subtle scroll parallax — portrait & floating cards drift up slower
+     than the page while the text column fades slightly. Disabled on reduced-motion. */
+  const { scrollY } = useScroll();
+  const prefersReducedMotion = useReducedMotion();
+  const portraitY = useTransform(scrollY, [0, 600], [0, -60]);
+  const portraitOpacity = useTransform(scrollY, [0, 550], [1, 0.25]);
+  const textY = useTransform(scrollY, [0, 600], [0, 40]);
+  const parallaxStyle = prefersReducedMotion
+    ? undefined
+    : { y: portraitY, opacity: portraitOpacity };
+  const textParallaxStyle = prefersReducedMotion ? undefined : { y: textY };
 
   const displayedBio =
     lang === 'en' && heroBio === profileData.heroBio ? HERO_BIO_EN : heroBio;
@@ -55,13 +69,16 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center px-6 md:px-12 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
+      className="relative w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center px-6 md:px-12 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
     >
+      {/* Interactive network-topology backdrop (decorative) */}
+      <NetworkCanvas className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-70 dark:opacity-90" />
       {/* Left column */}
       <motion.div
         initial={{ opacity: 0, filter: 'blur(10px)', x: -40, scale: 0.95 }}
         animate={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
+        style={textParallaxStyle}
       >
         <div className="flex flex-col gap-2">
           <div>
@@ -139,6 +156,7 @@ export function HeroSection({
         initial={{ opacity: 0, filter: 'blur(10px)', x: 40, scale: 0.95 }}
         animate={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
+        style={parallaxStyle}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
         <div className="relative w-full max-w-[620px] flex items-center justify-center sm:justify-start sm:pl-4 py-8">
@@ -147,7 +165,7 @@ export function HeroSection({
             {/* Torn-paper dark strip + giant kinetic moving text behind the cutout portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -right-2 sm:-left-12 sm:-right-32 top-1/2 -translate-y-1/2 -rotate-2 z-0"
+              className="pointer-events-none absolute -left-2 -right-2 sm:-left-12 sm:-right-12 lg:-right-32 top-1/2 -translate-y-1/2 -rotate-2 z-0"
             >
               {/* Top torn paper edge */}
               <svg
@@ -199,7 +217,7 @@ export function HeroSection({
             {/* Tilted </> solid high-contrast badge on upper-left */}
             <div
               aria-hidden="true"
-              className="floating hidden sm:flex items-center justify-center w-14 h-14 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_12px_32px_rgba(15,23,42,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.85)] rounded-2xl -rotate-12 absolute top-10 -left-5 z-20"
+              className="floating hidden lg:flex items-center justify-center w-14 h-14 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_12px_32px_rgba(15,23,42,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.85)] rounded-2xl -rotate-12 absolute top-10 -left-5 z-20"
             >
               <Code2 className="w-6 h-6" style={{ color: 'var(--glow)' }} />
             </div>
@@ -230,12 +248,12 @@ export function HeroSection({
             </div>
 
             {/* Floating Card 2: Bottom-left stat (solid high-contrast) */}
-            <div className="hidden sm:block floating absolute bottom-10 -left-6 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3">
+            <div className="hidden lg:block floating absolute bottom-10 -left-6 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3">
               <p
                 className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
-                {projectsCount}+
+                <AnimatedCounter value={projectsCount} suffix="+" />
               </p>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 {t('Project Selesai', 'Completed Projects')}
@@ -244,14 +262,14 @@ export function HeroSection({
 
             {/* Floating Card 3: Bottom-right stat (solid high-contrast) */}
             <div
-              className="hidden sm:block floating absolute bottom-2 -right-4 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3"
+              className="hidden lg:block floating absolute bottom-2 -right-4 z-20 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_16px_40px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.9)] hover-card-lift rounded-2xl px-4 py-3"
               style={{ animationDelay: '300ms' }}
             >
               <p
                 className="font-display text-xl font-bold leading-none"
                 style={{ color: 'var(--glow)' }}
               >
-                {skillsCount}+
+                <AnimatedCounter value={skillsCount} suffix="+" />
               </p>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
                 Tools &amp; Skills
@@ -261,7 +279,7 @@ export function HeroSection({
 
           {/* Floating Card 1: Keahlian Utama (solid high-contrast, never overlaps face) */}
           <div
-            className="hidden sm:block floating absolute top-12 right-0 z-20 w-56 lg:w-64 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_20px_48px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.92)] hover-card-lift rounded-2xl p-4 space-y-3"
+            className="hidden lg:block floating absolute top-12 right-0 z-20 w-56 lg:w-64 bg-white dark:bg-[#0e0e11] border border-slate-900/15 dark:border-white/20 shadow-[0_20px_48px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.92)] hover-card-lift rounded-2xl p-4 space-y-3"
             style={{ animationDelay: '600ms' }}
           >
             <div className="flex items-center gap-2 pb-2 border-b border-slate-900/10 dark:border-white/10">
@@ -293,7 +311,7 @@ export function HeroSection({
         </div>
 
         {/* Mobile-only clean stacked summary cards */}
-        <div className="sm:hidden w-full max-w-sm space-y-3 mt-2">
+        <div className="lg:hidden w-full max-w-md lg:max-w-sm space-y-3 mt-2">
           <div className="glass-panel rounded-2xl p-4 space-y-2.5">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--glow)' }} />
@@ -319,7 +337,7 @@ export function HeroSection({
           <div className="grid grid-cols-2 gap-3">
             <div className="glass-panel rounded-2xl px-4 py-3 text-center">
               <p className="font-display text-lg font-bold" style={{ color: 'var(--glow)' }}>
-                {projectsData.length}+
+                <AnimatedCounter value={projectsData.length} suffix="+" />
               </p>
               <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                 {t('Project Selesai', 'Completed Projects')}
@@ -327,7 +345,7 @@ export function HeroSection({
             </div>
             <div className="glass-panel rounded-2xl px-4 py-3 text-center">
               <p className="font-display text-lg font-bold" style={{ color: 'var(--glow)' }}>
-                {techStackData.length}+
+                <AnimatedCounter value={techStackData.length} suffix="+" />
               </p>
               <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                 Tools &amp; Skills
