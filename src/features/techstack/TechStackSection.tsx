@@ -23,6 +23,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { useCardTilt } from '@/hooks/useCardTilt';
 import { techStackData } from '@/data/techStackData';
+import { TechMarquee } from './TechMarquee';
 import type { TechStackItem } from '@/types/portfolio.types';
 
 function renderSkillIcon(iconName: string) {
@@ -159,6 +160,11 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
             </div>
           );
         })}
+      </div>
+
+      {/* Batch 4: infinite tool marquee */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <TechMarquee />
       </div>
     </section>
   );

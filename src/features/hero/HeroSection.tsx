@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Code2, FileText, Mail, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
+import { useMagnetic } from '@/hooks/useMagnetic';
 import { profileData } from '@/data/profileData';
 import { projectsData } from '@/data/projectsData';
 import { techStackData } from '@/data/techStackData';
@@ -45,6 +46,37 @@ export function HeroSection({
     : { y: portraitY, opacity: portraitOpacity };
   const textParallaxStyle = prefersReducedMotion ? undefined : { y: textY };
 
+  /* Batch 4: magnetic primary CTA + staggered word-reveal headline. */
+  const magnet = useMagnetic(0.2);
+  const headlineWords = useMemo(
+    () => t('Halo, saya', "Hi, I'm").split(' '),
+    [t]
+  );
+  const wordReveal = useRef<HTMLSpanElement | null>(null);
+  const [revealKey, setRevealKey] = useState(0);
+  const revealedRef = useRef(false);
+
+  useEffect(() => {
+    const el = wordReveal.current;
+    if (!el || revealedRef.current) return;
+    if (prefersReducedMotion) {
+      revealedRef.current = true;
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealKey((k) => k + 1);
+          revealedRef.current = true;
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
+
   const displayedBio =
     lang === 'en' && heroBio === profileData.heroBio ? HERO_BIO_EN : heroBio;
 
@@ -83,7 +115,24 @@ export function HeroSection({
         <div className="flex flex-col gap-2">
           <div>
             <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-semibold tracking-tight leading-tight">
-              {t('Halo, saya', "Hi, I'm")}{' '}
+              <span ref={wordReveal} className="inline">
+                {headlineWords.map((word, i) => (
+                  <motion.span
+                    key={`${revealKey}-${i}`}
+                    initial={{ opacity: 0, y: '0.6em', filter: 'blur(6px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.15 + i * 0.12,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block will-change-transform"
+                  >
+                    {word}
+                    {i < headlineWords.length - 1 ? '\u00A0' : ''}
+                  </motion.span>
+                ))}
+              </span>{' '}
               <span className="font-medium bg-gradient-to-r from-[#17171a] to-[#5c5c66] dark:from-[#ededec] dark:to-[#9a9aa0] bg-clip-text text-transparent">
                 {shortName}
               </span>
@@ -100,8 +149,11 @@ export function HeroSection({
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <a
+              ref={magnet.ref}
+              onPointerMove={magnet.onPointerMove}
+              onPointerLeave={magnet.onPointerLeave}
               href="#projects"
-              className="group cursor-pointer text-sm md:text-base font-bold bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_25px_rgba(255,255,255,0.12)] transition-all duration-300 ease-out"
+              className="magnetic group cursor-pointer text-sm md:text-base font-bold bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_25px_rgba(255,255,255,0.12)] transition-all duration-300 ease-out"
             >
               <span>{t('Jelajahi Karya', 'Explore Work')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />

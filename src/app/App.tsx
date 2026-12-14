@@ -6,6 +6,8 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { CommandTerminalModal } from '@/components/ui/CommandTerminalModal';
+import { KonamiToast } from '@/components/ui/KonamiToast';
+import { useKonamiMode } from '@/hooks/useKonamiMode';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { AboutSection } from '@/features/about/AboutSection';
@@ -25,6 +27,7 @@ export function App() {
     () => window.location.pathname === '/admin'
   );
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const konamiActive = useKonamiMode();
   const {
     heroAvatarUrl,
     aboutAvatarUrl,
@@ -126,6 +129,7 @@ export function App() {
           onClose={() => setTerminalOpen(false)}
           cvUrl={cvUrl ?? undefined}
         />
+        <KonamiToast active={konamiActive} />
       </div>
     </LanguageProvider>
   );

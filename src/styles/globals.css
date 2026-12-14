@@ -95,6 +95,41 @@
   animation: 4s ease-in-out infinite float;
 }
 
+/* ── Batch 4: magnetic button ───────────────────────────────────────── */
+.magnetic {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.18s ease-out;
+  will-change: translate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic {
+    translate: 0 0;
+  }
+}
+
+/* ── Batch 4: Konami easter egg party mode ──────────────────────────── */
+@keyframes hue-party {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.konami-mode .glass-panel,
+.konami-mode .glass-shard,
+.konami-mode .tilt-card {
+  animation: hue-party 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .konami-mode .glass-panel,
+  .konami-mode .glass-shard,
+  .konami-mode .tilt-card {
+    animation: none;
+  }
+}
+
+
 @keyframes infinite-scroll {
   0% {
     transform: translateX(0);
