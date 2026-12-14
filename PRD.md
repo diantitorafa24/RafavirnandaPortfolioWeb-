@@ -1,124 +1,148 @@
 # Product Requirements Document (PRD) — Personal Portfolio Website
 
-**Owner / Author:** Diantito (`https://github.com/diantitorafa24`)  
-**Reference Inspiration:** `https://www.alfari.my.id/`  
-**Document Version:** 1.0.0  
-**Last Updated:** 2026-12-06  
+**Owner / Author:** Diantito (`https://github.com/diantitorafa24`)
+**Live Site:** `https://rafavirnanda.my.id`
+**Document Version:** 2.0.0
+**Last Updated:** 2026-12-15
+**Changelog v2.0.0:** Sinkronisasi penuh dengan implementasi aktual. Tema *Dark Cosmic* diganti menjadi *Crumpled Paper / Editorial Craft*. FR-02 (ambient audio), FR-04 (3D Lanyard), dan FR-08 (Spotify embed) dihapus dari scope karena tidak pernah diimplementasi. FR-09 direvisi (section portfolio terpisah + filter kategori & search). Ditambahkan FR-19 s/d FR-25 (Admin CMS, Visitor Tracker, i18n, Command Terminal, Notification Bell, Easter Eggs, Telegram Notify).
 
 ---
 
 ## 1. Ringkasan Produk (Product Overview)
 
-Website personal portfolio interaktif bertema **Dark Cosmic / Editorial Tech** yang menampilkan profil pribadi, karya/proyek, sertifikat, pencapaian, tech stack, serta halaman/bagian kontak yang terintegrasi dengan sistem **komentar pengunjung secara real-time** dan **3D Interactive Lanyard ID Card** pada bagian Hero.
+Website personal portfolio interaktif bertema **Crumpled Paper / Editorial Craft** (latar foto kertas lecek asli dengan overlay grid halus, panel *glass* solid-blur kontras tinggi, mode terang & gelap) yang menampilkan profil pribadi, pengalaman, karya/proyek, sertifikat, tech stack, jasa layanan, serta bagian kontak yang terintegrasi dengan sistem **komentar pengunjung real-time** dan **hero cutout bergerigi dengan pita torn-paper marquee**.
+
+Website juga dilengkapi **Private Admin Dashboard** (`/admin`) berbasis Supabase Auth untuk mengelola seluruh konten (CMS) dan memantau analitik kunjungan, serta **internasionalisasi dwibahasa Indonesia/Inggris**.
 
 ### Tujuan Utama
 1. Membangun identitas digital profesional yang berkesan dan berbeda dari template statis biasa.
 2. Memamerkan proyek, keahlian teknis, riwayat pendidikan, dan pengalaman secara terstruktur.
 3. Menyediakan kanal komunikasi langsung (Contact Form + Social Media Links) dan ruang interaksi publik (Visitor Comments dengan upload foto profil).
-4. Menjamin kode sumber yang bersih, modular, mudah dipahami, bebas dari *AI slop*, serta terdokumentasi dengan baik di GitHub (`https://github.com/diantitorafa24`).
+4. Memberi pemilik kendali penuh atas konten tanpa deploy ulang, melalui Admin Dashboard yang tersambung ke Supabase.
+5. Menjamin kode sumber yang bersih, modular, mudah dipahami, bebas dari *AI slop*, serta terdokumentasi dengan baik di GitHub (`https://github.com/diantitorafa24`).
 
 ---
 
 ## 2. Target Pengguna (Target Audience)
-- **Recruiter & HR:** Mencari informasi ringkas mengenai profil, tech stack, pengalaman, dan proyek nyata.
-- **Klien / Kolaborator:** Ingin melihat kualitas UI/UX dan menghubungi pemilik web melalui form kontak atau media sosial.
-- **Sesama Developer / Pengunjung Umum:** Mengeksplorasi elemen interaktif (3D Lanyard, musik, efek hover) dan meninggalkan komentar di buku tamu (*guestbook*).
+- **Recruiter & HR:** Mencari informasi ringkas mengenai profil, tech stack, pengalaman, dan proyek nyata; dapat mengunduh CV langsung dari Hero.
+- **Klien / Kolaborator:** Ingin melihat kualitas UI/UX, melihat daftar jasa layanan, dan menghubungi pemilik web melalui form kontak atau media sosial.
+- **Sesama Developer / Pengunjung Umum:** Mengeksplorasi elemen interaktif (kartu tilt, magnetic CTA, terminal command, konami code) dan meninggalkan komentar di buku tamu (*guestbook*).
 
 ---
 
 ## 3. Kebutuhan Fungsional (Functional Requirements)
 
-### 3.1. Global Navigation & Audio Control
+### 3.1. Global Navigation
 - **FR-01 Floating Pill Navbar:**
   - Posisi *fixed* di bagian atas tengah layar dengan efek *translucent glass* (backdrop blur + subtle border).
-  - Item navigasi: `Home`, `About`, `Portfolio`, `Contact`.
-  - Mendukung *active section indicator* saat user melakukan scroll.
-  - Anchor link wajib memiliki `scroll-margin-top` yang cukup agar judul section tidak tertutup oleh navbar saat diklik.
-- **FR-02 Ambient Audio Toggle:**
-  - Tombol bulat di sisi kanan navbar untuk *play/mute* musik latar (*ambient audio*).
-  - Default dalam keadaan *muted* atau menunggu interaksi pertama user (mematuhi kebijakan autoplay browser).
+  - Item navigasi: `Home`, `About`, `Tech Stack`, `Experience`, `Projects`, `Certificates`, `Services`, `Contact` (lebih lengkap dari rancangan awal karena setiap section berdiri sendiri).
+  - Mendukung *active section indicator* (`useActiveSection` via IntersectionObserver) saat user melakukan scroll.
+  - Anchor link memiliki `scroll-margin-top` agar judul section tidak tertutup navbar.
+  - Tombol terminal di navbar membuka **Command Terminal Modal** (lihat FR-23); tombol bendera mengganti bahasa ID/EN (lihat FR-21).
+  - **Notification bell** dengan badge unread untuk inbox admin (lihat FR-24).
 
-### 3.2. Hero Section & 3D Interactive Lanyard ID Card (`#Home`)
+### 3.2. Hero Section (`#Home`)
 - **FR-03 Hero Copy & CTA:**
-  - Sisi kiri (Desktop): Judul utama dengan gradasi biru-ke-putih, *rotating/typing role subtitle* (misal: `Web Developer`, `3D Creative Developer`, `Frontend Engineer`), bio singkat yang natural (bukan kalimat klise AI), dua tombol CTA utama (**Lihat Projek →** dan **Hubungi Saya**), serta ikon sosial media (**FIND ME**: GitHub, Instagram, TikTok).
-- **FR-04 Interactive 3D Lanyard ID Card (Prioritas Tinggi):**
-  - Sisi kanan (Desktop) / Atas atau bawah yang proporsional (Mobile — **tidak boleh terpotong di sisi kanan seperti pada referensi**).
-  - Tali lanyard (*strap*) menggantung dari atas viewport dengan branding nama & logo pemilik, terhubung ke klip/pengait metal 3D (*carabiner/hook*), dan kartu ID fisik 3D.
-  - **Interaksi Fisika:** User dapat menarik (*drag*), melempar ringan, atau menggerakkan kursor di sekitar kartu sehingga kartu berayun (*swing*) dan berotasi secara realistis menggunakan simulasi fisika 3D.
-  - **Desain Permukaan Kartu ID (Mengacu pada Referensi Visual):**
-    - Label role di kiri atas (misal: `JUNIOR` / `DEVELOPER`).
-    - Logo institusi/organisasi di kanan atas.
-    - Teks besar *bold* (`DEVELOPER`) di belakang foto profil (*cutout portrait* sehingga subjek foto menumpuk di depan teks).
-    - Tekstur/foto aksen di belakang subjek + teks vertikal di sisi kanan (misal bidang keahlian/jurusan).
-    - Label nama di bagian bawah foto.
-    - Footer kartu berwarna gelap dengan tulisan `PORTFOLIO` dan motto singkat.
+  - Foto cutout bergerigi merah (`avatar-hero-sticker.png`) dengan animasi melayang lembut (`.floating`) + parallax mengikuti scroll (Batch 3).
+  - Headline dengan efek **word-reveal** (kata demi kata, blur-fade, Batch 4) dan nama dengan gradasi teks.
+  - *Typing role subtitle* (`RoleTypewriter`): misal `Web Developer`, `NOC Engineer`.
+  - Bio singkat natural + dua CTA utama: **Jelajahi Karya →** (magnetic button, Batch 4) dan **Hubungi Saya**; tombol **Download CV** tampil hanya jika `cvUrl` tersedia dari CMS.
+  - Ikon sosial media full-color resmi (**FIND ME**: GitHub, Instagram, TikTok, WhatsApp) via `SocialBrandIcon.tsx`.
+  - Floating stats cards (jumlah proyek & keahlian) yang mengapit hero.
+  - Pita *torn-paper* dengan teks berjalan `RAFAVIRNANDA ◆ WEB DEVELOPER ◆ NOC ENGINEER`.
 
 ### 3.3. About Me Section (`#About`)
-- **FR-05 Profil & Interactive Portrait:**
-  - Layout 3 kolom pada desktop: sapaan + CTA di kiri, foto potret di tengah, dan 2 paragraf bio + CTA di kanan.
-  - **Interactive Hover Reveal:** Foto potret memiliki efek transisi halus saat di-hover (atau di-tap pada mobile) untuk menampilkan foto alternatif (misal gaya kasual vs formal/tematik).
+- **FR-05 Profil & Portrait:**
+  - Foto potret dalam frame glass dengan efek *grayscale → berwarna + zoom* saat hover (pengganti swap dua foto dari rancangan awal).
+  - Dua kartu bio: **Who Am I** dan **My Approach**, plus kartu status ketersediaan.
+  - Konten dapat diperbarui dari Admin CMS (profile/CV editor).
 
-### 3.4. Education, Experience & Statistics
-- **FR-06 Timeline Cards:**
-  - Dua kolom kartu: **Education** (institusi, jurusan, rentang tahun) dan **Experience** (peran, tempat, deskripsi singkat).
-- **FR-07 Stats Row:**
-  - Tiga kartu statistik ringkas yang dihitung otomatis dari data (jumlah Projects, Certificates, Awards) agar tidak perlu update manual.
+### 3.4. Experience Section (`#Experience`)
+- **FR-06 Sticky Stacking Cards (Batch 3):**
+  - Kartu pengalaman menumpuk dan "menempel" saat di-scroll (*sticky stacking*), efek kedalaman via scale & opacity berurutan.
+  - Data dikelola lewat Admin CMS (experience manager).
 
-### 3.5. Music / Daily Rotation Section
-- **FR-08 Spotify Playlist Embed:**
-  - Kartu split dengan teks ajakan di kiri (*"A little music. A lot of ideas."*) dan link menuju Spotify, serta *embedded Spotify player* di sisi kanan (lazy-loaded agar tidak memperlambat *initial page load*).
+### 3.5. Tech Stack Section (`#TechStack`)
+- **FR-12 Tech Stack Grid:** grid ikon teknologi dengan label nama dan kategori jelas, efek **tilt 3D + spotlight** mengikuti kursor (`useCardTilt`, Batch 2).
+- **FR-12b Infinite Tech Marquee (Batch 4):** dua baris chip tools berjalan berlawanan arah dengan *edge fade mask*, berhenti saat hover, statis di bawah `prefers-reduced-motion`.
 
-### 3.6. Portfolio Section (`#Portfolio`)
-- **FR-09 Tab Navigation:**
-  - 4 tab filter: `Projects`, `Certificates`, `Achievements`, `Tech Stack`.
+### 3.6. Projects Section (`#Projects`)
 - **FR-10 Projects Grid & Detail Modal:**
-  - Grid 3 kolom (desktop), 2 kolom (tablet), 1 kolom (mobile).
-  - Setiap kartu menampilkan thumbnail, judul, deskripsi singkat, tag teknologi, dan tombol **Details →**.
-  - Mengklik **Details →** membuka modal/drawer detail proyek (deskripsi lengkap, fitur utama, tech stack, link Live Demo & GitHub Repo).
-- **FR-11 Certificates & Achievements:**
-  - Menampilkan gambar sertifikat/penghargaan dengan lightbox/preview saat diklik.
-  - **Aturan Ketat:** Wajib memiliki *fallback* error state dan ukuran gambar teroptimasi sehingga tidak ada *skeleton loading* yang macet berkepanjangan.
-- **FR-12 Tech Stack Grid:**
-  - Grid ikon teknologi yang dikuasai dengan label nama dan kategori yang jelas.
+  - Filter kategori dinamis (dari data) + **search box** (pengganti pola 4-tab dari rancangan awal).
+  - Grid responsif: 3 kolom (desktop), 2 (tablet), 1 (mobile).
+  - Kartu menampilkan thumbnail, judul, deskripsi singkat, tag teknologi, dan tombol **Details →**.
+  - Kartu *featured* memiliki **gradient border animasi** (Batch 2).
+  - Modal detail proyek: deskripsi lengkap, fitur utama, tech stack, link Live Demo & GitHub Repo.
+  - Sumber data: Supabase `portfolio_projects` dengan fallback statis `projectsData.ts`.
 
-### 3.7. Contact & Visitor Comments Section (`#Contact`) — **Prioritas Tinggi**
-Bagian ini dibagi menjadi 2 kolom utama pada desktop (1 kolom bertumpuk pada mobile):
+### 3.7. Certificates Section (`#Certificates`)
+- **FR-11 Certificates & Lightbox:**
+  - Gambar sertifikat dengan preview **lightbox/Modal** saat diklik.
+  - *Fallback* error state dan gambar teroptimasi sehingga tidak ada *skeleton* macet.
+  - Sumber data: Supabase `portfolio_certificates` dengan fallback statis `certificatesData.ts`.
+
+### 3.8. Services Section (`#Services`)
+- **FR-16b Services Cards:** daftar kartu jasa layanan (glass panel + hover lift) — section baru di luar rancangan v1.
+
+### 3.9. Contact & Visitor Comments Section (`#Contact`) — **Prioritas Tinggi**
+Dua kolom utama pada desktop (bertumpuk pada mobile):
 
 #### Kolom Kiri: Hubungi Saya & Find Me
 - **FR-13 Contact Form (`Hubungi`):**
-  - Input fields:
-    1. `Nama` (wajib, min 2 karakter, max 80 karakter).
-    2. `Email` (wajib, validasi format email).
-    3. `Pesan` (wajib, min 10 karakter, max 1000 karakter).
-  - Tombol **Kirim Pesan** dengan *loading state*, *disabled state* saat mengirim, dan notifikasi toast sukses/gagal yang jelas.
-  - **Backend Delivery:** Pesan disimpan ke database (`contact_messages`) sekaligus memicu notifikasi (email via Resend/Edge Function atau webhook) ke pemilik web.
-  - **Anti-Spam:** Honeypot field tersembunyi + *rate limiting* sederhana per sesi/IP.
-- **FR-14 Find Me Social Cards:**
-  - Daftar kartu sosial media yang dapat diklik (buka di tab baru `rel="noopener noreferrer"`), menampilkan ikon platform, nama platform, dan username/handle (contoh: GitHub `@diantitorafa24`, Instagram, TikTok/LinkedIn).
+  1. `Nama` (wajib, min 2, max 80 karakter).
+  2. `Email` (wajib, validasi format).
+  3. `Pesan` (wajib, min 10, max 1000 karakter).
+  - Tombol **Kirim Pesan** dengan *loading/disabled state* dan toast sukses/gagal.
+  - **Backend Delivery:** pesan disimpan ke `contact_messages` + **notifikasi Telegram** ke pemilik (pengganti email Resend dari rancangan v1; tetap masuk kategori webhook).
+  - **Anti-Spam:** honeypot field tersembunyi + *rate limiting* sederhana per sesi.
+- **FR-14 Find Me Social Cards:** kartu sosial media (buka tab baru `rel="noopener noreferrer"`) dengan ikon full-color resmi, nama platform, dan handle.
 
 #### Kolom Kanan: Komentar Pengunjung (`Komentar (N)`)
-- **FR-15 Comment Counter:**
-  - Menampilkan total jumlah komentar secara dinamis di judul kartu, misal: `Komentar (261)`.
+- **FR-15 Comment Counter:** total komentar dinamis di judul kartu.
 - **FR-16 Comment Submission Form:**
-  - Input fields:
-    1. `Nama` (wajib, max 50 karakter).
-    2. `Komentar` (wajib, max 500 karakter, dengan penghitung karakter opsional).
-    3. `Foto Profil (Opsional)`: Area upload/dropzone gambar dengan ketentuan:
-       - Format yang diterima: `.jpg`, `.jpeg`, `.png`, `.webp`.
-       - Ukuran maksimal: **5 MB** (validasi di client sebelum upload + kompresi ringan ke WebP/JPEG jika diperlukan).
-       - Menampilkan preview foto yang dipilih dan tombol hapus sebelum submit.
-       - Jika tidak mengunggah foto, sistem otomatis menampilkan avatar inisial huruf pertama nama dengan warna konsisten.
-  - Tombol **Kirim Komentar** dengan status loading dan pembaruan daftar komentar secara instan (*optimistic UI* atau *re-fetch* langsung) tanpa reload halaman.
+  1. `Nama` (wajib, max 50 karakter).
+  2. `Komentar` (wajib, max 500 karakter, penghitung karakter).
+  3. `Foto Profil (Opsional)`: upload gambar `.jpg/.jpeg/.png/.webp`, maks **5 MB** (validasi client via `imageValidation.ts` + preview + tombol hapus).
+  - Tanpa foto → avatar inisial huruf pertama nama dengan warna konsisten.
+  - Submit dengan *optimistic UI / re-fetch* instan tanpa reload.
 - **FR-17 Comment List & Pagination:**
-  - Daftar komentar dalam area *scrollable* yang rapi, diurutkan dari yang terbaru (*newest first*).
-  - Setiap item komentar menampilkan: Avatar (foto atau inisial), Nama pengirim, Timestamp relatif (misal `"2 jam lalu"` atau tanggal format rapi), dan Isi komentar (aman dari XSS — *plain text rendering*).
-  - Tombol **Lihat komentar lainnya** di bagian bawah untuk memuat batch komentar berikutnya (*cursor/offset pagination*, misal 10 komentar per batch).
+  - Daftar scrollable, urut terbaru (*newest first*), item: avatar/inisial, nama, timestamp relatif (`formatRelativeTime`), isi (plain text, aman XSS).
+  - Tombol **Lihat komentar lainnya** (*offset pagination*).
+  - Admin dapat memoderasi (hapus) komentar dari Admin Dashboard.
 
-### 3.8. Footer
-- **FR-18 Footer & Back to Top:**
-  - 3 kolom: Brand summary, Navigasi anchor links, Ikon sosial media.
-  - Copyright dinamis tahun berjalan + nama pemilik.
-  - Tombol **Kembali ke Atas ↑** (*smooth scroll* ke `#Home`).
+### 3.10. Footer
+- **FR-18 Footer & Back to Top:** 3 kolom (brand summary, anchor links, ikon sosial), copyright dinamis tahun berjalan + nama pemilik, tombol **Kembali ke Atas ↑** (*smooth scroll* ke `#Home`). **Tanpa link ke `/admin`** (dashboard privat).
+
+---
+
+## 3.A. Fitur Sistem & Privat (Baru di v2)
+
+### 3.11. Private Admin Dashboard (`/admin`)
+- **FR-19 Admin CMS (prioritas tinggi):**
+  - Tersembunyi dari publik: tidak ada link di Footer, diblokir di `public/robots.txt`, meta `noindex, nofollow`, lazy-loaded.
+  - Login **Supabase Auth** dikunci khusus email pemilik (`diantitorafa24@gmail.com`) di frontend (`adminService.ts`) **dan** RLS (`supabase/admin_schema.sql`).
+  - Tab **Dashboard:** analitik pengunjung (visitor tracker, top referrers, UTM breakdown, ekspor CSV).
+  - Tab **Media:** kelola Foto Hero/About & galeri (`portfolio-media` storage bucket).
+  - Tab **Projects & Certificates:** tambah/edit/hapus (dengan CMS profile & CV, experience & skills manager).
+  - Tab **Inbox:** pesan kontak masuk + badge unread.
+  - Tab **Moderasi:** kelola/hapus komentar.
+  - **Edit Mode:** admin dapat mengedit konten langsung melihat pratinjau situs publik.
+
+### 3.12. Visitor Tracker
+- **FR-20 Site Visits:** setiap kunjungan publik tercatat ke tabel `site_visits` (`visitService.ts`) — path, referrer, UTM, user agent — untuk analitik dashboard admin.
+
+### 3.13. Internasionalisasi (i18n)
+- **FR-21 Dual Language ID/EN:** seluruh copy publik dwibahasa via `LanguageContext` + `enTranslations.ts`; toggle bendera di navbar; preferensi tersimpan (`localStorage`).
+
+### 3.14. Command Terminal
+- **FR-22 NOC Terminal Modal:** modal interaktif bergaya terminal (dibuka dari navbar) dengan perintah bantu (navigasi section, info, download CV, dsb).
+
+### 3.15. Notification Bell
+- **FR-24 Unread Badge:** indikator jumlah inbox belum dibaca di navbar (hanya bermakna bagi admin; status dibaca tersimpan di Supabase).
+
+### 3.16. Easter Eggs & Micro-interactions
+- **FR-23 Konami Code:** tekan `↑↑↓↓←→←→BA` di halaman publik → *party mode* hue-rotate pada panel kaca + toast notifikasi (toggle).
+- **FR-25 Micro-interactions (Batch 1–4):** scroll progress bar, network canvas background, scramble text, animated counter, tilt/spotlight cards, grain overlay, hero parallax, magnetic CTA, word-reveal headline, tech marquee. Semua menghormati `prefers-reduced-motion`.
 
 ---
 
@@ -126,19 +150,19 @@ Bagian ini dibagi menjadi 2 kolom utama pada desktop (1 kolom bertumpuk pada mob
 
 | Kategori | Target & Spesifikasi |
 |---|---|
-| **Performa** | Lighthouse Performance ≥ 90; *First Contentful Paint* < 1.5s; 3D Lanyard & Spotify embed di-load secara efisien agar tidak memblokir render awal. |
+| **Performa** | Lighthouse Performance ≥ 90; *First Contentful Paint* < 1.5s; background images & modal di-load efisien agar tidak memblokir render awal; AdminPage *lazy-loaded*. |
 | **Responsivitas** | Mendukung penuh Mobile (`360px+`), Tablet (`768px+`), dan Desktop (`1280px+`) tanpa *horizontal overflow* atau elemen terpotong. |
-| **Keamanan** | Sanitasi input komentar (anti-XSS), validasi MIME type & ukuran file upload (maks 5 MB), Row Level Security (RLS) aktif di Supabase, tidak ada API key rahasia di client bundle. |
+| **Keamanan** | Sanitasi input komentar (anti-XSS), validasi MIME type & ukuran file upload (maks 5 MB), Row Level Security (RLS) aktif di Supabase, admin terkunci owner-only (frontend + RLS), tidak ada API key rahasia di client bundle. |
 | **Aksesibilitas** | Kontras teks memenuhi WCAG AA, semua tombol & form memiliki `aria-label` / `<label>` yang jelas, mendukung navigasi keyboard, dan menghormati `prefers-reduced-motion`. |
-| **SEO** | Meta tags lengkap (Title, Description, Open Graph, Twitter Card), semantic HTML (`header`, `main`, `section`, `footer`), `sitemap.xml` dan `robots.txt`. |
+| **SEO** | Meta tags lengkap (Title, Description, Open Graph, Twitter Card), semantic HTML (`header`, `main`, `section`, `footer`), `robots.txt` (dengan `/admin` diblokir), SPA rewrite via `vercel.json`. |
 
 ---
 
-## 5. Data Pribadi yang Perlu Diisi Sebelum Implementasi
-Sebelum tahap coding dimulai, pemilik project (`diantitorafa24`) perlu menyiapkan aset & data berikut:
-1. **Nama Lengkap & Panggilan** (untuk Hero, Navbar, Lanyard, Footer).
-2. **Foto Profil Utama (Background Transparan / PNG)** untuk Lanyard ID Card 3D & foto untuk efek hover About Me.
-3. **Riwayat Pendidikan & Pengalaman** (institusi, jurusan, peran, tahun).
-4. **Daftar Proyek, Sertifikat, dan Penghargaan** beserta gambar thumbnail-nya.
-5. **Handle Sosial Media** (GitHub: `diantitorafa24`, Instagram, TikTok, LinkedIn, Email tujuan).
-6. **Link Playlist Spotify** & file audio ambient (opsional).
+## 5. Data & Aset yang Digunakan Implementasi
+1. **Nama Lengkap & Panggilan** (Hero, Navbar, Footer — dapat diedit via CMS).
+2. **Aset latar:** `public/images/bg-paper-mobile-{light,dark}.jpg` & `bg-paper-desktop-{light,dark}.jpg` (kertas lecek, diredupkan) + overlay grid `36px × 36px` di `ThemeBackground.tsx`.
+3. **Aset hero:** `avatar-hero-sticker.png` (cutout bergerigi merah) & `avatar-about-default.jpg`.
+4. **Riwayat Pendidikan & Pengalaman** (institusi, jurusan, peran, tahun — via CMS).
+5. **Daftar Proyek & Sertifikat** (Supabase + fallback statis di `src/data/`).
+6. **Handle Sosial Media** (GitHub: `diantitorafa24`, Instagram, TikTok, WhatsApp, Email).
+7. **CV file URL** (dapat diunggah/diperbarui dari Admin CMS).
