@@ -65,6 +65,7 @@ Website harus terasa dibuat oleh engineer manusia yang teliti, **bukan** hasil g
      - ❌ Salah: `Form2.tsx`, `Card3D.tsx`, `helpers.ts`, `api.ts`, `index2.tsx`
 2. **Batas Ukuran Komponen & Fungsi:**
    - Satu komponen React idealnya **maksimal ~150–200 baris**. Jika lebih panjang, pecah menjadi sub-komponen atau pindahkan logika state ke custom hook (`hooks/use...ts`).
+   - **Pengecualian:** form CRUD admin yang koheren & *single-responsibility* (`AdminMediaTab`, `AdminDashboardTab`, `AdminProjectsTab`, `AdminInboxTab`, `AdminCertificatesTab`) boleh melewati 200 baris (hingga ~360) selama tidak mencampur tanggung jawab. Jangan pecah paksa bila hasilnya props berlebihan antar parent-child.
    - Fungsi harus fokus pada satu tanggung jawab (*Single Responsibility*) dengan *early return* untuk menghindari `if/else` bersarang (*deep nesting*).
 3. **TypeScript Ketat:**
    - Dilarang menggunakan `any` kecuali benar-benar terpaksa dan disertai komentar alasan.

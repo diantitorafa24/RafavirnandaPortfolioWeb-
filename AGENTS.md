@@ -68,7 +68,7 @@ supabase/
 2. **Wajib Commit & Push ke GitHub:** Setiap selesai 1 perubahan yang terverifikasi, langsung `git commit` (format Conventional Commits) dan `git push origin main`.
 3. **Dilarang Keras Commit `.env`:** Jangan pernah menyentuh atau meng-commit kredensial rahasia.
 4. **Zero Clutter (Wajib Hapus File Tak Terpakai):** Setiap kali mengganti komponen, kode, atau aset gambar di `src/` atau `public/`, **langsung hapus file lama yang sudah tidak terpakai**.
-5. **Modularitas:** Jaga ukuran komponen tetap ringkas (< ~200 baris) dan pisahkan query Supabase ke `src/services/`.
+5. **Modularitas:** Jaga ukuran komponen tetap ringkas (< ~200 baris; pengecualian: form CRUD admin koheren — lihat RULES.md) dan pisahkan query Supabase ke `src/services/`.
 
 ---
 
