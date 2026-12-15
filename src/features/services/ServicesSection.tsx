@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Activity, Bot, Code2, Network } from 'lucide-react';
+import { Activity, ArrowRight, Bot, Code2, Network } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
@@ -55,35 +55,59 @@ export function ServicesSection() {
   return (
     <section
       id="service"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 cursor-default relative"
     >
-      <div className="px-6 md:px-12">
-        <SectionHeader eyebrow={t('Penawaran', 'What I Offer')} title={t('Layanan', 'Services')} />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {SERVICES.map((service, idx) => (
-          <motion.article
-            key={service.id}
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
-            className="glass-panel hover-card-lift rounded-2xl p-6 md:p-8 flex items-start gap-5"
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+          <SectionHeader
+            eyebrow={t('Penawaran', 'What I Offer')}
+            title={t('Layanan', 'Services')}
+            className="mb-4 md:mb-6"
+          />
+          <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+            {t(
+              'Kombinasi keahlian operasional jaringan ISP, infrastruktur fisik, pengembangan web, hingga automasi workflow siap pakai.',
+              'Combining hands-on ISP network operations, physical infrastructure, modern web development, and ready-to-run workflow automation.'
+            )}
+          </p>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-text-primary text-background text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity"
           >
-            <div className="p-3.5 rounded-xl glass-shard shrink-0" style={{ color: 'var(--glow)' }}>
-              {service.icon}
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold text-text-primary">
-                {t(service.titleId, service.titleEn)}
-              </h3>
-              <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-                {t(service.descId, service.descEn)}
-              </p>
-            </div>
-          </motion.article>
-        ))}
+            <span>{t('Diskusikan Kebutuhan', 'Discuss a Project')}</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
+          {SERVICES.map((service, idx) => (
+            <motion.article
+              key={service.id}
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
+              className="glass-panel hover-card-lift rounded-2xl p-6 flex flex-col justify-between gap-5"
+            >
+              <div className="flex items-center justify-between">
+                <div className="p-3 rounded-xl glass-shard shrink-0" style={{ color: 'var(--glow)' }}>
+                  {service.icon}
+                </div>
+                <span className="font-mono text-xs font-bold text-text-secondary/70">
+                  0{idx + 1}
+                </span>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-text-primary">
+                  {t(service.titleId, service.titleEn)}
+                </h3>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  {t(service.descId, service.descEn)}
+                </p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -49,7 +49,7 @@ export function AboutSection({
     <section
       ref={sectionRef}
       id="about"
-      className="scroll-mt-24 relative w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default overflow-hidden"
+      className="scroll-mt-24 relative w-full max-w-7xl mx-auto py-16 md:py-24 cursor-default overflow-hidden"
     >
       <div className="px-6 md:px-12">
         <SectionHeader eyebrow={t('Tentang', 'Discover')} title={t('Tentang Saya', 'About Me')} />

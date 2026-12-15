@@ -18,7 +18,7 @@ export function SectionHeader({ eyebrow, title, className }: SectionHeaderProps)
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={cn('mb-16 md:mb-24 w-full text-left', className)}
+      className={cn('mb-10 md:mb-14 w-full text-left', className)}
     >
       <h2 className="font-mono text-xs sm:text-sm font-medium tracking-[0.25em] text-text-secondary uppercase mb-3">
         {eyebrow}

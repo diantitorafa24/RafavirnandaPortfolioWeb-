@@ -10,12 +10,19 @@ interface ProjectCardProps {
   onSelect: (project: ProjectItem) => void;
   /** Grid position for staggered scroll reveal. */
   index?: number;
+  /** Render as a wide 2-column horizontal spotlight card on desktop. */
+  featured?: boolean;
 }
 
 /**
- * Selected Works card with slight zoom and monochrome silhouette shadow on hover.
+ * Selected Works card with slight zoom, tilt spotlight, and optional wide featured layout.
  */
-export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  onSelect,
+  index = 0,
+  featured = false,
+}: ProjectCardProps) {
   const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
   const tilt = useCardTilt(6);
@@ -30,12 +37,18 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
       className={`tilt-card relative group flex flex-col h-full glass-panel hover-card-lift rounded-2xl overflow-hidden ${
-        project.isFeatured ? 'gradient-border-featured' : ''
-      }`}
+        project.isFeatured || featured ? 'gradient-border-featured' : ''
+      } ${featured ? 'md:col-span-2 lg:col-span-2' : ''}`}
     >
       <div className="spotlight-glow" aria-hidden="true" />
-      <div className="relative z-[2] flex flex-col h-full">
-      <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
+      <div className={`relative z-[2] h-full ${featured ? 'grid grid-cols-1 md:grid-cols-12' : 'flex flex-col'}`}>
+      <div
+        className={`relative overflow-hidden bg-text-secondary/5 ${
+          featured
+            ? 'md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[280px] border-b md:border-b-0 md:border-r border-text-secondary/10'
+            : 'aspect-[16/10] border-b border-text-secondary/10'
+        }`}
+      >
         {!imgError ? (
           <img
             src={project.thumbnailUrl}
@@ -58,7 +71,7 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
         </span>
       </div>
 
-      <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+      <div className={`p-6 flex-1 flex flex-col justify-between gap-5 ${featured ? 'md:col-span-6 md:p-7' : ''}`}>
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-xs text-text-secondary">{project.category}</span>

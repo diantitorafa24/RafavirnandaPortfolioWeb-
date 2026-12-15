@@ -110,7 +110,7 @@ export function CertificatesSection({
   return (
     <section
       id="certificates"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 cursor-default relative"
     >
       <div className="px-6 md:px-12">
         <SectionHeader

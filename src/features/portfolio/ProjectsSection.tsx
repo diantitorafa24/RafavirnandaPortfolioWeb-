@@ -51,7 +51,7 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
   return (
     <section
       id="projects"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 px-6 md:px-12"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 px-6 md:px-12"
     >
       <SectionHeader
         eyebrow={t('Portofolio', 'Portfolio')}
@@ -97,13 +97,14 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
           {t('Tidak ada proyek yang cocok dengan filter.', 'No projects match the current filter.')}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredProjects.map((project, idx) => (
             <ProjectCard
               key={project.id}
               project={project}
               onSelect={setSelectedProject}
               index={idx}
+              featured={idx === 0 && activeCategory === 'All' && !query.trim() && filteredProjects.length >= 2}
             />
           ))}
         </div>

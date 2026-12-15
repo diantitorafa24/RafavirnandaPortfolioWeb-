@@ -74,35 +74,47 @@ const GROUPS: Array<{
   category: TechStackItem['category'];
   titleId: string;
   titleEn: string;
+  tag: string;
   descId: string;
   descEn: string;
+  spanClass: string;
+  gridClass: string;
 }> = [
   {
     category: 'Networking & Infrastructure',
     titleId: 'Jaringan & ISP',
     titleEn: 'Networking & ISP',
+    tag: 'Core NOC',
     descId:
       'Monitoring jaringan pelanggan via MikroTik Winbox, manajemen ODP/ONT, hingga instalasi kabel LAN & fiber optic.',
     descEn:
       'Customer network monitoring via MikroTik Winbox, ODP/ONT management, and LAN & fiber optic cabling.',
-  },
-  {
-    category: 'Web Development',
-    titleId: 'Pengembangan Web',
-    titleEn: 'Web Development',
-    descId:
-      'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, JavaScript, dan MySQL.',
-    descEn:
-      'Building responsive interfaces and structured backends using PHP, Laravel, JavaScript, and MySQL.',
+    spanClass: 'lg:col-span-7',
+    gridClass: 'grid-cols-2 sm:grid-cols-3',
   },
   {
     category: 'Automation & Tools',
     titleId: 'Automasi & Tools',
     titleEn: 'Automation & Tools',
+    tag: 'Workflow',
     descId:
       'Otomasi alur kerja dengan n8n & Telegram Bot API serta pengelolaan kode menggunakan Git dan GitHub.',
     descEn:
       'Workflow automation with n8n & Telegram Bot API, alongside version control using Git and GitHub.',
+    spanClass: 'lg:col-span-5',
+    gridClass: 'grid-cols-2',
+  },
+  {
+    category: 'Web Development',
+    titleId: 'Pengembangan Web',
+    titleEn: 'Web Development',
+    tag: 'Full-Stack',
+    descId:
+      'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, JavaScript, dan MySQL.',
+    descEn:
+      'Building responsive interfaces and structured backends using PHP, Laravel, JavaScript, and MySQL.',
+    spanClass: 'lg:col-span-12',
+    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-6',
   },
 ];
 
@@ -111,8 +123,8 @@ interface TechStackSectionProps {
 }
 
 /**
- * My Tech Stack section matching ryhar.my.id's 2-column grouped layout
- * with futuristic frosted-glass skill cards.
+ * My Tech Stack section arranged in an asymmetric 12-column Bento Grid
+ * with tilt/spotlight skill cards and infinite tool marquee.
  */
 export function TechStackSection({ skills = techStackData }: TechStackSectionProps) {
   const { t } = useLanguage();
@@ -120,7 +132,7 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
   return (
     <section
       id="skills"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default relative overflow-hidden"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 cursor-default relative overflow-hidden"
     >
       <div className="px-6 md:px-12">
         <SectionHeader
@@ -129,35 +141,43 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {GROUPS.map((group, groupIndex) => {
           const items = skills.filter((item) => item.category === group.category);
           return (
-            <div
+            <motion.div
               key={group.category}
-              className="flex flex-col md:flex-row gap-8 md:gap-16 items-start"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: groupIndex * 0.06, ease: 'easeOut' }}
+              className={`${group.spanClass} glass-panel rounded-3xl p-6 md:p-7 flex flex-col justify-between gap-6`}
             >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: groupIndex * 0.06, ease: 'easeOut' }}
-                className="md:w-1/3"
-              >
-                <h4 className="text-2xl font-black text-text-primary tracking-tight mb-2">
-                  {t(group.titleId, group.titleEn)}
-                </h4>
-                <p className="text-text-secondary font-medium text-sm leading-relaxed">
-                  {t(group.descId, group.descEn)}
-                </p>
-              </motion.div>
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div className="space-y-1.5 max-w-xl">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h4 className="text-xl md:text-2xl font-black text-text-primary tracking-tight">
+                      {t(group.titleId, group.titleEn)}
+                    </h4>
+                    <span className="px-2.5 py-0.5 rounded-full border border-text-primary/20 bg-background/80 font-mono text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                      {group.tag}
+                    </span>
+                  </div>
+                  <p className="text-text-secondary font-medium text-xs sm:text-sm leading-relaxed">
+                    {t(group.descId, group.descEn)}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-bold text-text-secondary shrink-0">
+                  {items.length} tools
+                </span>
+              </div>
 
-              <div className="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 w-full">
+              <div className={`grid ${group.gridClass} gap-3.5 w-full`}>
                 {items.map((tech, itemIndex) => (
                   <TechCard key={tech.id} tech={tech} itemIndex={itemIndex} />
                 ))}
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
