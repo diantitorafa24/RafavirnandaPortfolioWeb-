@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Briefcase, Cpu, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { AdminExperiencePanel } from './AdminExperiencePanel';
+import { AdminSkillsPanel } from './AdminSkillsPanel';
 import {
   createDynamicExperience,
   createDynamicSkill,
@@ -16,12 +17,6 @@ import type { TechStackItem } from '@/types/portfolio.types';
 interface AdminExperienceSkillsTabProps {
   onNotify: (type: 'success' | 'error', message: string) => void;
 }
-
-const SKILL_CATEGORIES: TechStackItem['category'][] = [
-  'Networking & Infrastructure',
-  'Web Development',
-  'Automation & Tools',
-];
 
 export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabProps) {
   const [experiences, setExperiences] = useState<DynamicExperienceItem[]>([]);
@@ -171,224 +166,45 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       {/* Work Experience Manager */}
-      <div className="glass-panel rounded-2xl p-6 space-y-5">
-        <div className="flex items-center gap-2">
-          <Briefcase className="w-5 h-5 text-text-primary" />
-          <h3 className="text-lg font-bold text-text-primary">Work Experience</h3>
-        </div>
-
-        <form onSubmit={handleAddExperience} className="space-y-3">
-          <input
-            type="text"
-            required
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            placeholder="Jabatan / Role (contoh: NOC Engineer)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <div className="grid grid-cols-2 gap-2.5">
-            <input
-              type="text"
-              required
-              value={organization}
-              onChange={(e) => setOrganization(e.target.value)}
-              placeholder="Perusahaan / Instansi"
-              className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-            />
-            <input
-              type="text"
-              required
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="Lokasi"
-              className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-            />
-          </div>
-          <input
-            type="text"
-            required
-            value={period}
-            onChange={(e) => setPeriod(e.target.value)}
-            placeholder="Periode (contoh: Oktober 2026 — Sekarang)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <textarea
-            required
-            rows={2}
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-            placeholder="Ringkasan tugas & pencapaian..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <input
-            type="text"
-            value={expSkills}
-            onChange={(e) => setExpSkills(e.target.value)}
-            placeholder="Tag Skill (pisahkan dengan koma)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <div className="flex gap-2">
-            <button
-              type="submit"
-              disabled={savingExp}
-              className="flex-1 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
-            >
-              <Plus className="w-4 h-4" />
-              {savingExp
-                ? 'Menyimpan...'
-                : editingExpId
-                  ? 'Simpan Perubahan'
-                  : 'Tambah Experience'}
-            </button>
-            {editingExpId && (
-              <button
-                type="button"
-                onClick={resetExpForm}
-                className="px-3 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1"
-              >
-                <X className="w-3.5 h-3.5" />
-                Batal
-              </button>
-            )}
-          </div>
-        </form>
-
-        <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
-          {loading ? (
-            <p className="text-xs text-text-secondary">Memuat data...</p>
-          ) : experiences.length === 0 ? (
-            <p className="text-xs text-text-secondary">
-              Belum ada Experience tambahan (data bawaan tetap tampil).
-            </p>
-          ) : (
-            experiences.map((exp) => (
-              <div
-                key={exp.id}
-                className="flex items-start justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-text-primary truncate">{exp.role}</p>
-                  <p className="text-xs text-text-secondary truncate">
-                    {exp.organization} &bull; {exp.period}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleEditExp(exp)}
-                    aria-label="Edit pengalaman"
-                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteExp(exp.id)}
-                    aria-label="Hapus pengalaman"
-                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
+      <AdminExperiencePanel
+        experiences={experiences}
+        loading={loading}
+        role={role}
+        setRole={setRole}
+        organization={organization}
+        setOrganization={setOrganization}
+        location={location}
+        setLocation={setLocation}
+        period={period}
+        setPeriod={setPeriod}
+        summary={summary}
+        setSummary={setSummary}
+        expSkills={expSkills}
+        setExpSkills={setExpSkills}
+        savingExp={savingExp}
+        editingExpId={editingExpId}
+        handleAddExperience={handleAddExperience}
+        resetExpForm={resetExpForm}
+        handleEditExp={handleEditExp}
+        handleDeleteExp={handleDeleteExp}
+      />
 
       {/* Tech Stack / Skills Manager */}
-      <div className="glass-panel rounded-2xl p-6 space-y-5">
-        <div className="flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-text-primary" />
-          <h3 className="text-lg font-bold text-text-primary">Tech Stack &amp; Skills</h3>
-        </div>
-
-        <form onSubmit={handleAddSkill} className="space-y-3">
-          <input
-            type="text"
-            required
-            value={skillName}
-            onChange={(e) => setSkillName(e.target.value)}
-            placeholder="Nama Skill / Tool (contoh: Docker, MikroTik)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <select
-            value={skillCategory}
-            onChange={(e) => setSkillCategory(e.target.value as TechStackItem['category'])}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          >
-            {SKILL_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-          <div className="flex gap-2">
-            <button
-              type="submit"
-              disabled={savingSkill}
-              className="flex-1 py-2.5 rounded-xl bg-text-primary text-background font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
-            >
-              <Plus className="w-4 h-4" />
-              {savingSkill
-                ? 'Menyimpan...'
-                : editingSkillId
-                  ? 'Simpan Perubahan Skill'
-                  : 'Tambah Skill'}
-            </button>
-            {editingSkillId && (
-              <button
-                type="button"
-                onClick={resetSkillForm}
-                className="px-3 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1"
-              >
-                <X className="w-3.5 h-3.5" />
-                Batal
-              </button>
-            )}
-          </div>
-        </form>
-
-        <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
-          {loading ? (
-            <p className="text-xs text-text-secondary">Memuat data...</p>
-          ) : skills.length === 0 ? (
-            <p className="text-xs text-text-secondary">
-              Belum ada Skill tambahan (data bawaan tetap tampil).
-            </p>
-          ) : (
-            skills.map((sk) => (
-              <div
-                key={sk.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-text-primary truncate">{sk.name}</p>
-                  <p className="text-xs text-text-secondary truncate">{sk.category}</p>
-                </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleEditSkill(sk)}
-                    aria-label="Edit skill"
-                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteSkill(sk.id)}
-                    aria-label="Hapus skill"
-                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
+      <AdminSkillsPanel
+        skills={skills}
+        loading={loading}
+        skillName={skillName}
+        setSkillName={setSkillName}
+        skillCategory={skillCategory}
+        setSkillCategory={setSkillCategory}
+        savingSkill={savingSkill}
+        editingSkillId={editingSkillId}
+        handleAddSkill={handleAddSkill}
+        resetSkillForm={resetSkillForm}
+        handleEditSkill={handleEditSkill}
+        handleDeleteSkill={handleDeleteSkill}
+      />
     </div>
   );
 }
+

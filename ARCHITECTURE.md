@@ -78,7 +78,11 @@ Rafavirnanda Portfolio Website/
 │   │
 │   ├── features/
 │   │   ├── hero/
-│   │   │   ├── HeroSection.tsx          # Cutout + torn-paper ribbon + floating stats + magnetic CTA
+│   │   │   ├── HeroSection.tsx          # Orkestrator: parallax, magnetic CTA, layout 2 kolom
+│   │   │   ├── HeroHeadline.tsx         # Word-reveal heading + observer + bio + typewriter
+│   │   │   ├── HeroActions.tsx          # CTA buttons + social links (SocialBrandIcon)
+│   │   │   ├── HeroPortrait.tsx         # Cutout bergerigi + torn-paper ribbon + floating cards
+│   │   │   ├── HeroSummaryCards.tsx     # Kartu ringkasan mobile-only (stacked)
 │   │   │   ├── NetworkCanvas.tsx        # Canvas partikel jaringan interaktif (Batch 1)
 │   │   │   └── RoleTypewriter.tsx       # Subtitle role ketik-hapus
 │   │   │
@@ -117,7 +121,9 @@ Rafavirnanda Portfolio Website/
 │   │       ├── AdminDashboardTab.tsx    # Analitik kunjungan + top referrers + ekspor CSV
 │   │       ├── AdminMediaTab.tsx        # Kelola foto hero/about & galeri (portfolio-media)
 │   │       ├── AdminProjectsTab.tsx     # CRUD proyek + CMS profile/CV
-│   │       ├── AdminExperienceSkillsTab.tsx # CRUD pengalaman (sticky stacking) & keahlian
+│   │       ├── AdminExperienceSkillsTab.tsx # CRUD pengalaman & keahlian (state + handler, grid 2 kolom)
+│   │       ├── AdminExperiencePanel.tsx    # Panel form+list Work Experience (verbatim dari tab)
+│   │       ├── AdminSkillsPanel.tsx        # Panel form+list Tech Stack/Skills (verbatim dari tab)
 │   │       ├── AdminCertificatesTab.tsx # CRUD sertifikat
 │   │       └── AdminInboxTab.tsx        # Inbox pesan + moderasi komentar + badge unread
 │   │
