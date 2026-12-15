@@ -227,11 +227,11 @@ export function AboutSection({
         style={{ x: marqueeShift }}
         className="mt-16 overflow-hidden select-none pointer-events-none py-4 space-y-1"
       >
-        <div className="flex animate-infinite-scroll-reverse text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-text-primary/[0.03] whitespace-nowrap py-1">
+        <div className="flex animate-infinite-scroll-reverse text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-slate-900/15 dark:text-white/15 whitespace-nowrap py-1">
           <span>{topWatermark.repeat(6)}</span>
           <span>{topWatermark.repeat(6)}</span>
         </div>
-        <div className="flex animate-infinite-scroll text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-text-primary/[0.03] whitespace-nowrap py-1">
+        <div className="flex animate-infinite-scroll text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-slate-900/15 dark:text-white/15 whitespace-nowrap py-1">
           <span>{bottomWatermark.repeat(6)}</span>
           <span>{bottomWatermark.repeat(6)}</span>
         </div>
