@@ -51,7 +51,7 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
   return (
     <section
       id="projects"
-      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 px-6 md:px-12 border-t border-text-secondary/10"
+      className="scroll-mt-24 w-full max-w-7xl mx-auto py-24 md:py-32 px-6 md:px-12"
     >
       <SectionHeader
         eyebrow={t('Portofolio', 'Portfolio')}

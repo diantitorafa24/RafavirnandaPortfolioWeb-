@@ -5,6 +5,7 @@ import { GrainOverlay } from '@/components/layout/GrainOverlay';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { SectionDivider } from '@/components/ui/SectionDivider';
 import { CommandTerminalModal } from '@/components/ui/CommandTerminalModal';
 import { KonamiToast } from '@/components/ui/KonamiToast';
 import { useKonamiMode } from '@/hooks/useKonamiMode';
@@ -109,17 +110,24 @@ export function App() {
             projectsCount={projects.length}
             skillsCount={skills.length}
           />
+          <SectionDivider label="01 // ABOUT" />
           <AboutSection
             aboutAvatarUrl={aboutAvatarUrl}
             whoAmI={whoAmI}
             myApproach={myApproach}
             statusText={statusText}
           />
+          <SectionDivider label="02 // STACK" />
           <TechStackSection skills={skills} />
+          <SectionDivider label="03 // EXPERIENCE" />
           <ExperienceSection experiences={experiences} />
+          <SectionDivider label="04 // PROJECTS" />
           <ProjectsSection projects={projects} />
+          <SectionDivider label="05 // CREDENTIALS" />
           <CertificatesSection certificates={certificates} />
+          <SectionDivider label="06 // SERVICES" />
           <ServicesSection />
+          <SectionDivider label="07 // CONTACT" />
           <ContactSection />
         </main>
 
