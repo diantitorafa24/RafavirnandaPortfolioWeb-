@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
-import type { CertificateItem } from '@/data/certificatesData';
+import { certificatesData, type CertificateItem } from '@/data/certificatesData';
 import {
   createDynamicCertificate,
   deleteDynamicCertificate,
@@ -52,8 +52,8 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
     setDescription('');
   };
 
-  const handleEdit = (cert: CertificateItem) => {
-    setEditingId(cert.id);
+  const handleEdit = (cert: CertificateItem, isStatic = false) => {
+    setEditingId(isStatic ? null : cert.id);
     setTitle(cert.title);
     setIssuer(cert.issuer);
     setIssueDate(cert.issueDate);
@@ -228,13 +228,14 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
       </form>
 
       <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Sertifikat Tambahan (Supabase)</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-lg font-bold text-text-primary">Daftar Sertifikat</h3>
+          <span className="font-mono text-xs text-text-secondary">
+            {items.length} Supabase
+          </span>
+        </div>
         {loading ? (
           <p className="text-sm text-text-secondary">Memuat sertifikat...</p>
-        ) : items.length === 0 ? (
-          <p className="text-sm text-text-secondary py-6 text-center border border-dashed border-text-secondary/20 rounded-xl">
-            Belum ada sertifikat tambahan dari Admin. Sertifikat bawaan tetap tampil di halaman utama.
-          </p>
         ) : (
           <div className="space-y-3">
             {items.map((cert) => (
@@ -275,6 +276,50 @@ export function AdminCertificatesTab({ onNotify }: AdminCertificatesTabProps) {
                 </div>
               </div>
             ))}
+
+            {certificatesData
+              .filter(
+                (c) =>
+                  !items.some(
+                    (d) =>
+                      (d.certificateNumber || d.title).trim().toLowerCase() ===
+                      (c.certificateNumber || c.title).trim().toLowerCase()
+                  )
+              )
+              .map((cert) => (
+                <div
+                  key={cert.id}
+                  className="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-dashed border-text-secondary/20 bg-background/40"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={cert.imageUrl}
+                      alt={cert.title}
+                      className="w-16 h-12 rounded-lg object-cover shrink-0 bg-thirdary"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-text-primary truncate">{cert.title}</p>
+                        <span className="px-1.5 py-0.5 rounded bg-text-secondary/15 font-mono text-[10px] text-text-secondary shrink-0">
+                          Bawaan
+                        </span>
+                      </div>
+                      <p className="text-xs text-text-secondary truncate">
+                        {cert.issuer} &bull; {cert.issueDate}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(cert, true)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-text-primary hover:bg-text-secondary/10 rounded-lg shrink-0"
+                    aria-label={`Edit ${cert.title}`}
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </button>
+                </div>
+              ))}
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import type { Dispatch, FormEvent, SetStateAction } from 'react';
 import { Cpu, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { techStackData } from '@/data/techStackData';
 import type { TechStackItem } from '@/types/portfolio.types';
 
 const SKILL_CATEGORIES: TechStackItem['category'][] = [
@@ -19,7 +20,7 @@ interface AdminSkillsPanelProps {
   editingSkillId: string | null;
   handleAddSkill: (e: FormEvent) => Promise<void>;
   resetSkillForm: () => void;
-  handleEditSkill: (sk: TechStackItem) => void;
+  handleEditSkill: (sk: TechStackItem, isStatic?: boolean) => void;
   handleDeleteSkill: (id: string) => Promise<void>;
 }
 
@@ -92,43 +93,69 @@ export function AdminSkillsPanel({
           </div>
         </form>
 
-        <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
+        <div className="space-y-2.5 pt-2 border-t border-text-secondary/15 max-h-[380px] overflow-y-auto custom-scrollbar pr-1">
           {loading ? (
             <p className="text-xs text-text-secondary">Memuat data...</p>
-          ) : skills.length === 0 ? (
-            <p className="text-xs text-text-secondary">
-              Belum ada Skill tambahan (data bawaan tetap tampil).
-            </p>
           ) : (
-            skills.map((sk) => (
-              <div
-                key={sk.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-text-primary truncate">{sk.name}</p>
-                  <p className="text-xs text-text-secondary truncate">{sk.category}</p>
+            <>
+              {skills.map((sk) => (
+                <div
+                  key={sk.id}
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-text-primary truncate">{sk.name}</p>
+                    <p className="text-xs text-text-secondary truncate">{sk.category}</p>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleEditSkill(sk)}
+                      aria-label="Edit skill"
+                      className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteSkill(sk.id)}
+                      aria-label="Hapus skill"
+                      className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleEditSkill(sk)}
-                    aria-label="Edit skill"
-                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+              ))}
+
+              {techStackData
+                .filter((s) => !skills.some((d) => d.name.trim().toLowerCase() === s.name.trim().toLowerCase()))
+                .map((sk) => (
+                  <div
+                    key={sk.id}
+                    className="flex items-center justify-between gap-3 p-3 rounded-xl border border-dashed border-text-secondary/20 bg-background/40"
                   >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteSkill(sk.id)}
-                    aria-label="Hapus skill"
-                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-text-primary truncate">{sk.name}</p>
+                        <span className="px-1.5 py-0.5 rounded bg-text-secondary/15 font-mono text-[10px] text-text-secondary shrink-0">
+                          Bawaan
+                        </span>
+                      </div>
+                      <p className="text-xs text-text-secondary truncate">{sk.category}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleEditSkill(sk, true)}
+                      aria-label={`Edit ${sk.name}`}
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-text-primary hover:bg-text-secondary/10 rounded-lg shrink-0"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  </div>
+                ))}
+            </>
           )}
         </div>
       </div>

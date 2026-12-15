@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Pencil, Plus, Star, Trash2, Upload, X } from 'lucide-react';
+import { projectsData } from '@/data/projectsData';
 import {
   createDynamicProject,
   deleteDynamicProject,
@@ -60,8 +61,8 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
     setIsFeatured(false);
   };
 
-  const handleEdit = (item: ProjectItem) => {
-    setEditingId(item.id);
+  const handleEdit = (item: ProjectItem, isStatic = false) => {
+    setEditingId(isStatic ? null : item.id);
     setTitle(item.title);
     setCategory(item.category);
     setStatus(item.status);
@@ -284,13 +285,14 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
       </form>
 
       <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Proyek Tambahan (Supabase)</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-lg font-bold text-text-primary">Daftar Proyek</h3>
+          <span className="font-mono text-xs text-text-secondary">
+            {items.length} Supabase
+          </span>
+        </div>
         {loading ? (
           <p className="text-sm text-text-secondary">Memuat proyek...</p>
-        ) : items.length === 0 ? (
-          <p className="text-sm text-text-secondary py-6 text-center border border-dashed border-text-secondary/20 rounded-xl">
-            Belum ada proyek tambahan dari Admin. Proyek bawaan tetap tampil di halaman utama.
-          </p>
         ) : (
           <div className="space-y-3">
             {items.map((item) => (
@@ -336,6 +338,43 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
                 </div>
               </div>
             ))}
+
+            {projectsData
+              .filter((p) => !items.some((d) => d.title.trim().toLowerCase() === p.title.trim().toLowerCase()))
+              .map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-4 p-3.5 rounded-xl border border-dashed border-text-secondary/20 bg-background/40"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={item.thumbnailUrl}
+                      alt={item.title}
+                      className="w-16 h-12 rounded-lg object-cover shrink-0 bg-thirdary"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-text-primary truncate">{item.title}</p>
+                        <span className="px-1.5 py-0.5 rounded bg-text-secondary/15 font-mono text-[10px] text-text-secondary shrink-0">
+                          Bawaan
+                        </span>
+                      </div>
+                      <p className="text-xs text-text-secondary truncate">
+                        {item.category} &bull; {item.year}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(item, true)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-text-primary hover:bg-text-secondary/10 rounded-lg shrink-0"
+                    aria-label={`Edit ${item.title}`}
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </button>
+                </div>
+              ))}
           </div>
         )}
       </div>

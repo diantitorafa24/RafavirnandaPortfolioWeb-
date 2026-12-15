@@ -1,5 +1,6 @@
 import type { Dispatch, FormEvent, SetStateAction } from 'react';
 import { Briefcase, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { profileData } from '@/data/profileData';
 import type { DynamicExperienceItem } from '@/types/admin.types';
 
 interface AdminExperiencePanelProps {
@@ -21,7 +22,7 @@ interface AdminExperiencePanelProps {
   editingExpId: string | null;
   handleAddExperience: (e: FormEvent) => Promise<void>;
   resetExpForm: () => void;
-  handleEditExp: (exp: DynamicExperienceItem) => void;
+  handleEditExp: (exp: DynamicExperienceItem, isStatic?: boolean) => void;
   handleDeleteExp: (id: string) => Promise<void>;
 }
 
@@ -135,42 +136,77 @@ export function AdminExperiencePanel({
         <div className="space-y-2.5 pt-2 border-t border-text-secondary/15">
           {loading ? (
             <p className="text-xs text-text-secondary">Memuat data...</p>
-          ) : experiences.length === 0 ? (
-            <p className="text-xs text-text-secondary">
-              Belum ada Experience tambahan (data bawaan tetap tampil).
-            </p>
           ) : (
-            experiences.map((exp) => (
-              <div
-                key={exp.id}
-                className="flex items-start justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-text-primary truncate">{exp.role}</p>
-                  <p className="text-xs text-text-secondary truncate">
-                    {exp.organization} &bull; {exp.period}
-                  </p>
+            <>
+              {experiences.map((exp) => (
+                <div
+                  key={exp.id}
+                  className="flex items-start justify-between gap-3 p-3 rounded-xl border border-text-secondary/15 bg-background/60"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-text-primary truncate">{exp.role}</p>
+                    <p className="text-xs text-text-secondary truncate">
+                      {exp.organization} &bull; {exp.period}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleEditExp(exp)}
+                      aria-label="Edit pengalaman"
+                      className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteExp(exp.id)}
+                      aria-label="Hapus pengalaman"
+                      className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleEditExp(exp)}
-                    aria-label="Edit pengalaman"
-                    className="p-1.5 text-text-secondary hover:text-text-primary hover:bg-text-secondary/10 rounded-lg"
+              ))}
+
+              {profileData.experience
+                .filter(
+                  (e) =>
+                    !experiences.some(
+                      (d) =>
+                        d.role.trim().toLowerCase() === e.role.trim().toLowerCase() &&
+                        d.organization.trim().toLowerCase() === e.organization.trim().toLowerCase()
+                    )
+                )
+                .map((exp) => (
+                  <div
+                    key={exp.id}
+                    className="flex items-start justify-between gap-3 p-3 rounded-xl border border-dashed border-text-secondary/20 bg-background/40"
                   >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteExp(exp.id)}
-                    aria-label="Hapus pengalaman"
-                    className="p-1.5 text-red-500 hover:bg-red-500/10 rounded-lg"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-text-primary truncate">{exp.role}</p>
+                        <span className="px-1.5 py-0.5 rounded bg-text-secondary/15 font-mono text-[10px] text-text-secondary shrink-0">
+                          Bawaan
+                        </span>
+                      </div>
+                      <p className="text-xs text-text-secondary truncate">
+                        {exp.organization} &bull; {exp.period}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleEditExp(exp, true)}
+                      aria-label={`Edit ${exp.role}`}
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-text-primary hover:bg-text-secondary/10 rounded-lg shrink-0"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  </div>
+                ))}
+            </>
           )}
         </div>
       </div>

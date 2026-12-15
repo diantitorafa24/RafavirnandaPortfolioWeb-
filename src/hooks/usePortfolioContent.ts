@@ -63,6 +63,15 @@ export function usePortfolioContent(): PortfolioContentState {
           highlights: [],
         }));
 
+        const projKeys = new Set(dynamicProjects.map((p) => p.title.trim().toLowerCase()));
+        const certKeys = new Set(
+          dynamicCerts.map((c) => (c.certificateNumber || c.title).trim().toLowerCase())
+        );
+        const expKeys = new Set(
+          mappedExps.map((e) => `${e.role.trim().toLowerCase()}::${e.organization.trim().toLowerCase()}`)
+        );
+        const skillKeys = new Set(dynamicSkills.map((s) => s.name.trim().toLowerCase()));
+
         setState({
           heroAvatarUrl: settings?.hero_avatar_url || profileData.heroAvatarUrl,
           aboutAvatarUrl: settings?.about_avatar_url || profileData.avatarUrl,
@@ -72,10 +81,29 @@ export function usePortfolioContent(): PortfolioContentState {
           myApproach: settings?.my_approach || profileData.myApproach,
           statusText: settings?.status_text || profileData.personalDetails.status,
           cvUrl: settings?.cv_url || null,
-          projects: [...dynamicProjects, ...projectsData],
-          certificates: [...dynamicCerts, ...certificatesData],
-          experiences: [...mappedExps, ...profileData.experience],
-          skills: [...dynamicSkills, ...techStackData],
+          projects: [
+            ...dynamicProjects,
+            ...projectsData.filter((p) => !projKeys.has(p.title.trim().toLowerCase())),
+          ],
+          certificates: [
+            ...dynamicCerts,
+            ...certificatesData.filter(
+              (c) => !certKeys.has((c.certificateNumber || c.title).trim().toLowerCase())
+            ),
+          ],
+          experiences: [
+            ...mappedExps,
+            ...profileData.experience.filter(
+              (e) =>
+                !expKeys.has(
+                  `${e.role.trim().toLowerCase()}::${e.organization.trim().toLowerCase()}`
+                )
+            ),
+          ],
+          skills: [
+            ...dynamicSkills,
+            ...techStackData.filter((s) => !skillKeys.has(s.name.trim().toLowerCase())),
+          ],
         });
       })
       .catch(() => {

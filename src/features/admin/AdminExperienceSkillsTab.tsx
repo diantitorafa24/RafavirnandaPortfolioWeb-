@@ -65,8 +65,8 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
     setExpSkills('MikroTik, NOC, Troubleshooting');
   };
 
-  const handleEditExp = (exp: DynamicExperienceItem) => {
-    setEditingExpId(exp.id);
+  const handleEditExp = (exp: DynamicExperienceItem, isStatic = false) => {
+    setEditingExpId(isStatic ? null : exp.id);
     setRole(exp.role);
     setOrganization(exp.organization);
     setLocation(exp.location);
@@ -112,8 +112,8 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
     setSkillCategory('Web Development');
   };
 
-  const handleEditSkill = (sk: TechStackItem) => {
-    setEditingSkillId(sk.id);
+  const handleEditSkill = (sk: TechStackItem, isStatic = false) => {
+    setEditingSkillId(isStatic ? null : sk.id);
     setSkillName(sk.name);
     setSkillCategory(sk.category);
   };
