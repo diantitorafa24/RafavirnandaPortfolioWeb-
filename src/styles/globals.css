@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --background: #f2f2f1;
-  --foreground: #ffffff;
-  --thirdary: #e8e8e6;
-  --text-primary: #17171a;
-  --text-secondary: #5c5c66;
-  --button-hover: #e2e2e0;
+  --background: 242 242 241;
+  --foreground: 255 255 255;
+  --thirdary: 232 232 230;
+  --text-primary: 23 23 26;
+  --text-secondary: 92 92 102;
+  --button-hover: 226 226 224;
   --bg-project-card: rgba(255, 255, 255, 0.88);
   --text-project-card: #f2f2f1;
 
@@ -20,12 +20,12 @@
 }
 
 .dark {
-  --background: #0b0b0c;
-  --foreground: #121214;
-  --thirdary: #17171a;
-  --text-primary: #ededec;
-  --text-secondary: #9a9aa0;
-  --button-hover: #26262a;
+  --background: 11 11 12;
+  --foreground: 18 18 20;
+  --thirdary: 23 23 26;
+  --text-primary: 237 237 236;
+  --text-secondary: 154 154 160;
+  --button-hover: 38 38 42;
   --bg-project-card: rgba(20, 20, 24, 0.9);
   --text-project-card: #0b0b0c;
 
@@ -38,8 +38,8 @@
 
 @layer base {
   html {
-    background-color: var(--background);
-    color: var(--text-primary);
+    background-color: rgb(var(--background));
+    color: rgb(var(--text-primary));
     scroll-behavior: smooth;
     transition: background-color 0.45s ease, color 0.35s ease;
   }

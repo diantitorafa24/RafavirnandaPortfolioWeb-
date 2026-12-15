@@ -25,6 +25,11 @@ function withAlpha(color: string, alpha: number): string {
     const b = parseInt(hex.slice(4, 6), 16);
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
+  // RGB triplet from CSS vars (e.g. "92 92 102")
+  const triplet = color.match(/^(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})$/);
+  if (triplet) {
+    return `rgba(${triplet[1]}, ${triplet[2]}, ${triplet[3]}, ${alpha})`;
+  }
   return color;
 }
 

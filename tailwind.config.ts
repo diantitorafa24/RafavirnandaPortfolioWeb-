@@ -6,12 +6,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        thirdary: 'var(--thirdary)',
-        'text-primary': 'var(--text-primary)',
-        'text-secondary': 'var(--text-secondary)',
-        'button-hover': 'var(--button-hover)',
+        background: 'rgb(var(--background) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground) / <alpha-value>)',
+        thirdary: 'rgb(var(--thirdary) / <alpha-value>)',
+        'text-primary': 'rgb(var(--text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
+        'button-hover': 'rgb(var(--button-hover) / <alpha-value>)',
         'bg-project-card': 'var(--bg-project-card)',
         'text-project-card': 'var(--text-project-card)',
       },
