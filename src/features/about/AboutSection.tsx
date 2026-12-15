@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { profileData } from '@/data/profileData';
@@ -30,6 +30,13 @@ export function AboutSection({
   const { lang, t } = useLanguage();
   const { personalDetails, education } = profileData;
   const [imgError, setImgError] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [28, -28]);
+  const marqueeShift = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
   const displayedWhoAmI = lang === 'en' && whoAmI === profileData.whoAmI ? WHO_AM_I_EN : whoAmI;
   const displayedApproach =
@@ -40,6 +47,7 @@ export function AboutSection({
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="scroll-mt-24 relative w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default overflow-hidden"
     >
@@ -48,13 +56,16 @@ export function AboutSection({
       </div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 px-6 md:px-12 items-start">
-        {/* Left: Portrait Card */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-start relative">
+        {/* Left: Portrait Card with scroll-linked parallax */}
+        <motion.div
+          style={{ y: portraitY }}
+          className="lg:col-span-5 flex flex-col items-center justify-start relative"
+        >
           <motion.div
-            initial={{ opacity: 0, filter: 'blur(8px)', y: 24 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="w-full max-w-[360px] lg:max-w-[430px] relative"
           >
             <div className="relative z-10 p-2 bg-background border border-text-secondary/15 rounded-2xl overflow-hidden aspect-[4/5] w-full group hover-card-lift">
@@ -73,14 +84,14 @@ export function AboutSection({
               )}
             </div>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Right: Who Am I + My Approach (2 cols), Personal Details, Education */}
         <motion.div
-          initial={{ opacity: 0, filter: 'blur(8px)', y: 24 }}
-          whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="lg:col-span-7 space-y-6"
         >
           {/* Side-by-side Who Am I & My Approach */}
@@ -210,9 +221,10 @@ export function AboutSection({
         </motion.div>
       </div>
 
-      {/* Subtle 2-row opposite-direction watermark marquee (top -> right, bottom -> left) */}
-      <div
+      {/* Subtle 2-row opposite-direction watermark marquee with scroll drift */}
+      <motion.div
         aria-hidden="true"
+        style={{ x: marqueeShift }}
         className="mt-16 overflow-hidden select-none pointer-events-none py-4 space-y-1"
       >
         <div className="flex animate-infinite-scroll-reverse text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-text-primary/[0.03] whitespace-nowrap py-1">
@@ -223,7 +235,7 @@ export function AboutSection({
           <span>{bottomWatermark.repeat(6)}</span>
           <span>{bottomWatermark.repeat(6)}</span>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

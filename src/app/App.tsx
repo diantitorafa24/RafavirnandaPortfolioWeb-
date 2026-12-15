@@ -5,6 +5,7 @@ import { GrainOverlay } from '@/components/layout/GrainOverlay';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { ScrollSectionRail } from '@/components/ui/ScrollSectionRail';
 import { SectionDivider } from '@/components/ui/SectionDivider';
 import { CommandTerminalModal } from '@/components/ui/CommandTerminalModal';
 import { KonamiToast } from '@/components/ui/KonamiToast';
@@ -96,6 +97,7 @@ export function App() {
     <LanguageProvider>
       <div className="relative min-h-screen overflow-x-clip flex flex-col text-text-primary">
         <ScrollProgressBar />
+        <ScrollSectionRail />
         <ThemeBackground />
         <GrainOverlay />
         <Preloader />

@@ -37,10 +37,10 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full space-y-12">
         {/* Top Row: Map & Connect Cards (matching ryhar.my.id) */}
         <motion.div
-          initial={{ opacity: 0, filter: 'blur(10px)', y: -24, scale: 0.98 }}
-          whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-8"
         >
           {/* Bekasi Map Card */}

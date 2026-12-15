@@ -65,10 +65,10 @@ export function ServicesSection() {
         {SERVICES.map((service, idx) => (
           <motion.article
             key={service.id}
-            initial={{ opacity: 0, filter: 'blur(10px)', y: 30 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            initial={{ opacity: 0, y: 26, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: idx * 0.08 }}
+            transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
             className="glass-panel hover-card-lift rounded-2xl p-6 md:p-8 flex items-start gap-5"
           >
             <div className="p-3.5 rounded-xl glass-shard shrink-0" style={{ color: 'var(--glow)' }}>

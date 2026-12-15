@@ -79,9 +79,9 @@ export function HeroSection({
       <NetworkCanvas className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-70 dark:opacity-90" />
       {/* Left column */}
       <motion.div
-        initial={{ opacity: 0, filter: 'blur(10px)', x: -40, scale: 0.95 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
+        initial={{ opacity: 0, x: -32, scale: 0.97 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
         style={textParallaxStyle}
       >
         <div className="flex flex-col gap-2">
@@ -101,9 +101,9 @@ export function HeroSection({
 
       {/* Right column: HUD portrait with dashed orbit rings, tilted </> badge & floating cards */}
       <motion.div
-        initial={{ opacity: 0, filter: 'blur(10px)', x: 40, scale: 0.95 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
+        initial={{ opacity: 0, x: 32, scale: 0.97 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.55, ease: 'easeOut' }}
         style={parallaxStyle}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >

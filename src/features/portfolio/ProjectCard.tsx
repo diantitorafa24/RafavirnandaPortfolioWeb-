@@ -22,10 +22,10 @@ export function ProjectCard({ project, onSelect, index = 0 }: ProjectCardProps) 
 
   return (
     <motion.article
-      initial={{ opacity: 0, filter: 'blur(10px)', y: 40, scale: 0.95 }}
-      whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay: index * 0.08 }}
+      transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
       ref={tilt.ref}
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}

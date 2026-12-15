@@ -138,10 +138,10 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
               className="flex flex-col md:flex-row gap-8 md:gap-16 items-start"
             >
               <motion.div
-                initial={{ opacity: 0, filter: 'blur(8px)', y: 20 }}
-                whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
+                transition={{ duration: 0.45, delay: groupIndex * 0.06, ease: 'easeOut' }}
                 className="md:w-1/3"
               >
                 <h4 className="text-2xl font-black text-text-primary tracking-tight mb-2">
