@@ -79,6 +79,7 @@ Rafavirnanda Portfolio Website/
 │   ├── features/
 │   │   ├── hero/
 │   │   │   ├── HeroSection.tsx          # Cutout + torn-paper ribbon + floating stats + magnetic CTA
+│   │   │   ├── NetworkCanvas.tsx        # Canvas partikel jaringan interaktif (Batch 1)
 │   │   │   └── RoleTypewriter.tsx       # Subtitle role ketik-hapus
 │   │   │
 │   │   ├── about/
@@ -115,7 +116,8 @@ Rafavirnanda Portfolio Website/
 │   │       ├── AdminLoginCard.tsx       # Form login Supabase Auth (owner-only)
 │   │       ├── AdminDashboardTab.tsx    # Analitik kunjungan + top referrers + ekspor CSV
 │   │       ├── AdminMediaTab.tsx        # Kelola foto hero/about & galeri (portfolio-media)
-│   │       ├── AdminProjectsTab.tsx     # CRUD proyek + CMS profile/CV + experience/skills
+│   │       ├── AdminProjectsTab.tsx     # CRUD proyek + CMS profile/CV
+│   │       ├── AdminExperienceSkillsTab.tsx # CRUD pengalaman (sticky stacking) & keahlian
 │   │       ├── AdminCertificatesTab.tsx # CRUD sertifikat
 │   │       └── AdminInboxTab.tsx        # Inbox pesan + moderasi komentar + badge unread
 │   │
