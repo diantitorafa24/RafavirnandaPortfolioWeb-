@@ -92,7 +92,7 @@ export function AboutSection({
               )}
             </div>
 
-            <div className="px-2 pt-3.5 pb-1.5 flex items-center justify-between gap-3">
+            <div className="px-2 pt-3.5 pb-1.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-[#0B1D39] dark:text-white truncate">
                   {personalDetails.fullName}
@@ -106,6 +106,20 @@ export function AboutSection({
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                 {statusText}
               </span>
+            </div>
+
+            <div className="mt-2.5 mx-2 pt-3 pb-1 border-t border-slate-100 dark:border-slate-800">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#F97316] mb-1">
+                Motto
+              </p>
+              <p className="text-xs italic text-text-secondary leading-relaxed">
+                &ldquo;
+                {t(
+                  'Jaringan stabil, kode rapi, dan terus berkembang di setiap tantangan.',
+                  'Reliable networks, clean code, and continuous growth in every challenge.'
+                )}
+                &rdquo;
+              </p>
             </div>
           </div>
         </motion.div>
@@ -293,19 +307,36 @@ export function AboutSection({
         </motion.div>
       </div>
 
-      {/* Subtle 2-row opposite-direction watermark marquee */}
+      {/* Clean 2-row opposite-direction editorial marquee */}
       <motion.div
         aria-hidden="true"
         style={{ x: marqueeShift }}
-        className="mt-16 overflow-hidden select-none pointer-events-none py-4 space-y-1"
+        className="mt-16 overflow-hidden select-none pointer-events-none border-y border-slate-200/80 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/40 py-5 space-y-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       >
-        <div className="flex animate-infinite-scroll-reverse text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-slate-900/10 dark:text-white/10 whitespace-nowrap py-1">
-          <span>{topWatermark.repeat(6)}</span>
-          <span>{topWatermark.repeat(6)}</span>
+        <div className="flex w-max animate-infinite-scroll-reverse text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-[#0B1D39]/20 dark:text-white/20 whitespace-nowrap">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <span key={idx} className="inline-flex items-center gap-8">
+                  <span>{topWatermark.trim()}</span>
+                  <span className="text-[#F97316]/60 text-lg sm:text-2xl">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-        <div className="flex animate-infinite-scroll text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.25] tracking-tight text-slate-900/10 dark:text-white/10 whitespace-nowrap py-1">
-          <span>{bottomWatermark.repeat(6)}</span>
-          <span>{bottomWatermark.repeat(6)}</span>
+
+        <div className="flex w-max animate-infinite-scroll text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-[#0B1D39]/12 dark:text-white/12 whitespace-nowrap">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <span key={idx} className="inline-flex items-center gap-8">
+                  <span>{bottomWatermark.trim()}</span>
+                  <span className="text-[#F97316]/45 text-lg sm:text-2xl">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </motion.div>
     </section>
