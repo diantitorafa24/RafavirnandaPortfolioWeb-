@@ -63,6 +63,10 @@ export function AboutSection({
         <SectionHeader
           eyebrow={t('Tentang', 'Discover')}
           title={t('Tentang Saya', 'About Me')}
+          subtitle={t(
+            'Profil singkat, latar belakang pendidikan, dan pendekatan kerja saya di bidang jaringan serta pengembangan web.',
+            'A brief overview of my background, education, and approach across networking and web development.'
+          )}
         />
       </div>
 

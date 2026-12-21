@@ -116,6 +116,10 @@ export function CertificatesSection({
         <SectionHeader
           eyebrow={t('Kredensial', 'Credentials')}
           title={t('Sertifikat', 'Certificates')}
+          subtitle={t(
+            'Sertifikasi kompetensi resmi yang memvalidasi keahlian jaringan dan teknologi.',
+            'Verified competency certifications validating my networking and technical skills.'
+          )}
         />
       </div>
 

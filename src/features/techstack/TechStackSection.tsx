@@ -110,11 +110,11 @@ const GROUPS: Array<{
     titleEn: 'Web Development',
     tag: 'Full-Stack',
     descId:
-      'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, JavaScript, dan MySQL.',
+      'Membangun antarmuka responsif dan backend terstruktur menggunakan PHP, Laravel, React, TypeScript, dan MySQL.',
     descEn:
-      'Building responsive interfaces and structured backends using PHP, Laravel, JavaScript, and MySQL.',
+      'Building responsive interfaces and structured backends using PHP, Laravel, React, TypeScript, and MySQL.',
     spanClass: 'lg:col-span-12',
-    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-6',
+    gridClass: 'grid-cols-2 sm:grid-cols-4',
   },
 ];
 
@@ -138,6 +138,10 @@ export function TechStackSection({ skills = techStackData }: TechStackSectionPro
         <SectionHeader
           eyebrow={t('Keahlian & Tools', 'Skills & Tools')}
           title={t('Tech Stack Saya', 'My Tech Stack')}
+          subtitle={t(
+            'Perangkat jaringan, teknologi web, dan tools automasi yang saya gunakan sehari-hari.',
+            'Networking gear, web technologies, and automation tools I work with daily.'
+          )}
         />
       </div>
 

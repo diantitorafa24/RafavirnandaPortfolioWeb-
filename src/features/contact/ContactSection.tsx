@@ -31,7 +31,14 @@ export function ContactSection() {
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 cursor-default relative overflow-hidden"
     >
       <div className="px-6 md:px-12">
-        <SectionHeader eyebrow={t('Terhubung', 'Get In Touch')} title={t('Hubungi Saya', 'Contact Me')} />
+        <SectionHeader
+          eyebrow={t('Terhubung', 'Get In Touch')}
+          title={t('Hubungi Saya', 'Contact Me')}
+          subtitle={t(
+            'Terbuka untuk kolaborasi proyek, diskusi teknis, maupun peluang karier baru.',
+            'Open to project collaborations, technical discussions, and new career opportunities.'
+          )}
+        />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full space-y-12">

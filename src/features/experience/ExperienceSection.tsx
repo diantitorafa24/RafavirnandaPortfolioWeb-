@@ -28,6 +28,10 @@ export function ExperienceSection({
         <SectionHeader
           eyebrow={t('Jejak Karier', 'Career Path')}
           title={t('Pengalaman Kerja', 'Work Experience')}
+          subtitle={t(
+            'Rekam jejak pengalaman kerja dan magang di industri jaringan ISP serta layanan pelanggan.',
+            'Professional work and internship experience in ISP networking and customer operations.'
+          )}
         />
       </div>
 
