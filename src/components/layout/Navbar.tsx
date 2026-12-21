@@ -29,7 +29,7 @@ interface NavbarProps {
 export function Navbar({ onOpenTerminal }: NavbarProps) {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const { lang, toggleLang, t } = useLanguage();
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
