@@ -1,0 +1,152 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Briefcase, CheckCircle2, ChevronDown, MapPin, Server } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import type { FieldProjectItem } from '@/data/fieldProjectsData';
+
+interface FieldProjectsGridProps {
+  items: FieldProjectItem[];
+}
+
+/**
+ * 4-column expandable infrastructure & field project cards inspired by clean NOC portfolios.
+ */
+export function FieldProjectsGrid({ items }: FieldProjectsGridProps) {
+  const { lang, t } = useLanguage();
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  if (items.length === 0) {
+    return (
+      <div className="glass-panel rounded-2xl p-10 text-center text-sm text-text-secondary">
+        {t('Belum ada proyek lapangan tercatat.', 'No field projects recorded yet.')}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+      {items.map((item, idx) => {
+        const isExpanded = Boolean(expandedIds[item.id]);
+        const location = lang === 'en' ? item.locationEn : item.locationId;
+        const scope = lang === 'en' ? item.scopeEn : item.scopeId;
+        const responsibilities =
+          lang === 'en' ? item.responsibilitiesEn : item.responsibilitiesId;
+        const visibleTech = item.technologies.slice(0, 3);
+        const hiddenCount = Math.max(0, item.technologies.length - 3);
+
+        return (
+          <motion.article
+            key={item.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
+            className={`glass-panel hover-card-lift rounded-2xl p-5 transition-all duration-300 border ${
+              isExpanded
+                ? 'border-[#0ea5e9]/60 dark:border-[#6BE0F2]/50 shadow-[0_12px_32px_rgba(107,224,242,0.12)]'
+                : 'border-text-secondary/20'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => toggleExpand(item.id)}
+              aria-expanded={isExpanded}
+              className="w-full text-left space-y-4 focus:outline-none"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
+                    isExpanded
+                      ? 'bg-[#6BE0F2]/15 border-[#6BE0F2]/50 text-[#0284c7] dark:text-[#6BE0F2]'
+                      : 'bg-background/80 border-text-secondary/20 text-text-secondary'
+                  }`}
+                >
+                  <Server className="w-5 h-5" />
+                </span>
+
+                <ChevronDown
+                  className={`w-4 h-4 text-text-secondary transition-transform duration-300 mt-1 ${
+                    isExpanded ? 'rotate-180 text-text-primary' : ''
+                  }`}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <h3 className="text-base font-bold text-text-primary leading-snug">
+                  {item.client}
+                </h3>
+                <p className="flex items-center gap-1.5 text-xs text-text-secondary">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{location}</span>
+                </p>
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-text-primary/90">
+                  <Briefcase className="w-3.5 h-3.5 shrink-0 text-text-secondary" />
+                  <span className="line-clamp-2">{scope}</span>
+                </p>
+              </div>
+
+              {!isExpanded && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {visibleTech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded-md bg-background/80 border border-text-secondary/20 font-mono text-[10px] font-medium text-text-secondary"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {hiddenCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-md bg-background/80 border border-text-secondary/20 font-mono text-[10px] font-bold text-text-primary">
+                      +{hiddenCount}
+                    </span>
+                  )}
+                </div>
+              )}
+            </button>
+
+            {isExpanded && (
+              <div className="mt-4 pt-4 border-t border-text-secondary/15 space-y-4">
+                <div className="space-y-2">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                    {t('Tanggung Jawab Utama', 'Key Responsibilities')}
+                  </p>
+                  <ul className="space-y-1.5">
+                    {responsibilities.map((resp) => (
+                      <li
+                        key={resp}
+                        className="flex items-start gap-2 text-xs text-text-secondary leading-relaxed"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0ea5e9] dark:text-[#6BE0F2] shrink-0 mt-0.5" />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                    {t('Teknologi', 'Technologies')}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded-md bg-background/85 border border-text-secondary/20 font-mono text-[10px] font-medium text-text-primary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </motion.article>
+        );
+      })}
+    </div>
+  );
+}

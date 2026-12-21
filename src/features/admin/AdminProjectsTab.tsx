@@ -98,10 +98,14 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
     }
   };
 
+  const isFieldMode =
+    category.trim().toLowerCase() === 'proyek lapangan' ||
+    category.trim().toLowerCase() === 'field project';
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!thumbnailUrl.trim()) {
-      onNotify('error', 'Upload atau isi URL thumbnail proyek terlebih dahulu.');
+    if (!isFieldMode && !thumbnailUrl.trim()) {
+      onNotify('error', 'Upload atau isi URL thumbnail karya terlebih dahulu.');
       return;
     }
 
@@ -117,7 +121,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean),
-      thumbnailUrl: thumbnailUrl.trim(),
+      thumbnailUrl: thumbnailUrl.trim() || '/images/projects/portfolio-web.jpg',
       liveUrl: liveUrl.trim() || undefined,
       repoUrl: repoUrl.trim() || undefined,
       isFeatured,
@@ -175,12 +179,45 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           )}
         </div>
 
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-background/60 border border-text-secondary/15">
+          <button
+            type="button"
+            onClick={() => {
+              if (isFieldMode) {
+                setCategory('Web Development');
+                setStatus('Production');
+              }
+            }}
+            className={`py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              !isFieldMode
+                ? 'bg-text-primary text-background'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Karya Digital
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory('Proyek Lapangan');
+              if (status === 'Production') setStatus('Jakarta');
+            }}
+            className={`py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              isFieldMode
+                ? 'bg-text-primary text-background'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            Proyek Lapangan
+          </button>
+        </div>
+
         <input
           type="text"
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Judul Proyek"
+          placeholder={isFieldMode ? 'Nama Klien / Proyek (misal: OSAVE Tangerang)' : 'Judul Karya'}
           className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
@@ -198,7 +235,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             required
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            placeholder="Status"
+            placeholder={isFieldMode ? 'Lokasi' : 'Status'}
             className="col-span-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
           />
           <input
@@ -216,7 +253,11 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           rows={2}
           value={shortDescription}
           onChange={(e) => setShortDescription(e.target.value)}
-          placeholder="Ringkasan singkat proyek..."
+          placeholder={
+            isFieldMode
+              ? 'Scope pekerjaan (misal: Server Rack Migration & Cabling)'
+              : 'Ringkasan singkat karya...'
+          }
           className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
@@ -224,7 +265,11 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           rows={3}
           value={fullDescription}
           onChange={(e) => setFullDescription(e.target.value)}
-          placeholder="Deskripsi lengkap (opsional)..."
+          placeholder={
+            isFieldMode
+              ? 'Daftar tanggung jawab (1 poin per baris)...'
+              : 'Deskripsi lengkap (opsional)...'
+          }
           className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
@@ -232,30 +277,32 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           type="text"
           value={techStack}
           onChange={(e) => setTechStack(e.target.value)}
-          placeholder="Tech Stack (pisahkan dengan koma)"
+          placeholder="Tech Stack / Perangkat (pisahkan dengan koma)"
           className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
         />
 
-        <div className="flex items-center gap-2">
-          <input
-            type="url"
-            required
-            value={thumbnailUrl}
-            onChange={(e) => setThumbnailUrl(e.target.value)}
-            placeholder="URL Foto Thumbnail Proyek"
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-          />
-          <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
-            <Upload className="w-3.5 h-3.5" />
-            {uploading ? '...' : 'Upload'}
+        {!isFieldMode && (
+          <div className="flex items-center gap-2">
             <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={(e) => void handleThumbUpload(e)}
-              className="hidden"
+              type="url"
+              required
+              value={thumbnailUrl}
+              onChange={(e) => setThumbnailUrl(e.target.value)}
+              placeholder="URL Foto Thumbnail Karya"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
             />
-          </label>
-        </div>
+            <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
+              <Upload className="w-3.5 h-3.5" />
+              {uploading ? '...' : 'Upload'}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => void handleThumbUpload(e)}
+                className="hidden"
+              />
+            </label>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-2.5">
           <input
