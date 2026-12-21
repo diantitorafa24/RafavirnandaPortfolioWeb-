@@ -169,18 +169,18 @@ export const profileData: ProfileData = {
       skills: ['UTP & RJ45', 'Fiber Optic', 'Topologi ISP', 'Winbox', 'ONT Modem'],
     },
     {
-      id: 'exp-field-projects',
-      role: 'Field Infrastructure & Server Migration',
-      organization: 'Proyek Lapangan (MDI TelkomInfra • OSAVE • BIN)',
-      location: 'Jakarta & Tangerang',
-      period: 'Oktober 2026',
+      id: 'exp-crm-prestisa',
+      role: 'Customer Relationship Management (CRM)',
+      organization: 'PT. Prestisa',
+      location: 'Bekasi',
+      period: 'Maret – Juli 2026',
       summary:
-        'Terlibat langsung dalam proyek instalasi infrastruktur jaringan dan server di lapangan, mencakup migrasi rak server MDI TelkomInfra di Jakarta, instalasi access point serta perakitan rack server OSAVE di Tangerang, hingga instalasi perangkat CCTV dan speaker pada proyek BIN.',
+        'Mengelola hubungan pelanggan dan komunikasi bisnis di PT. Prestisa, meliputi penanganan kebutuhan klien, tindak lanjut pesanan serta layanan purna jual, koordinasi tim internal, dan pencatatan data interaksi pelanggan untuk menjaga kepuasan serta retensi klien.',
       highlights: [
-        'Migrasi Rak Server MDI TelkomInfra Jakarta & perakitan rack server OSAVE Tangerang.',
-        'Instalasi Access Point, penarikan kabel jaringan, serta pemasangan CCTV & speaker.',
+        'Penanganan komunikasi dan kebutuhan pelanggan serta tindak lanjut pesanan secara responsif.',
+        'Koordinasi dengan tim internal dan pencatatan data interaksi pelanggan pada sistem CRM.',
       ],
-      skills: ['Rack Server', 'Access Point', 'LAN Cabling', 'CCTV & Audio', 'Hardware Setup'],
+      skills: ['CRM', 'Client Communication', 'Order Follow-up', 'Customer Support', 'Coordination'],
     },
   ],
 };

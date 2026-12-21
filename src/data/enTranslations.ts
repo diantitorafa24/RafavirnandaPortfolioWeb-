@@ -15,11 +15,10 @@ const EXPERIENCE_EN: Record<string, Partial<ExperienceItem>> = {
       'Completed an industry internship in the NOC division focusing on ODP-based customer connection monitoring, ONT modem checks, ISP network topology (router, switch, ODP, ONT), as well as UTP LAN cabling, RJ45 crimping, and basic Fiber Optic splicing.',
     skills: ['UTP & RJ45', 'Fiber Optic', 'ISP Topology', 'Winbox', 'ONT Modem'],
   },
-  'exp-field-projects': {
-    organization: 'Field Projects (MDI TelkomInfra • OSAVE • BIN)',
-    period: 'October 2026',
+  'exp-crm-prestisa': {
+    period: 'March – July 2026',
     summary:
-      'Directly involved in on-site network and server infrastructure deployments, including MDI TelkomInfra server rack migration in Jakarta, Access Point installation and OSAVE server rack assembly in Tangerang, as well as CCTV and audio speaker setup for the BIN project.',
+      'Managed customer relationships and business communications at PT. Prestisa, including handling client inquiries, order follow-ups and after-sales support, internal team coordination, and maintaining customer interaction records to support client satisfaction and retention.',
   },
 };
 
