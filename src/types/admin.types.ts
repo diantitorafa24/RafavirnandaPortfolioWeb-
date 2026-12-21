@@ -42,6 +42,7 @@ export interface CreateProjectInput {
   repoUrl?: string;
   year: string;
   isFeatured?: boolean;
+  replacedStaticId?: string;
 }
 
 export interface CreateCertificateInput {
@@ -62,6 +63,7 @@ export interface DynamicExperienceItem {
   period: string;
   summary: string;
   skills: string[];
+  replacedStaticId?: string;
 }
 
 export type CreateExperienceInput = Omit<DynamicExperienceItem, 'id'>;

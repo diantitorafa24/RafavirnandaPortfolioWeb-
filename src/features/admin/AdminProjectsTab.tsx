@@ -20,6 +20,8 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingStaticId, setEditingStaticId] = useState<string | null>(null);
+  const [editingFeatures, setEditingFeatures] = useState<string[]>([]);
 
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Web Application');
@@ -48,6 +50,8 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
 
   const resetForm = () => {
     setEditingId(null);
+    setEditingStaticId(null);
+    setEditingFeatures([]);
     setTitle('');
     setCategory('Web Application');
     setStatus('Production');
@@ -63,6 +67,8 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
 
   const handleEdit = (item: ProjectItem, isStatic = false) => {
     setEditingId(isStatic ? null : item.id);
+    setEditingStaticId(isStatic ? item.id : item.replacedStaticId ?? null);
+    setEditingFeatures(item.features ?? []);
     setTitle(item.title);
     setCategory(item.category);
     setStatus(item.status);
@@ -106,7 +112,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
       year: year.trim(),
       shortDescription: shortDescription.trim(),
       fullDescription: (fullDescription || shortDescription).trim(),
-      features: [],
+      features: editingFeatures,
       techStack: techStack
         .split(',')
         .map((t) => t.trim())
@@ -115,6 +121,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
       liveUrl: liveUrl.trim() || undefined,
       repoUrl: repoUrl.trim() || undefined,
       isFeatured,
+      replacedStaticId: editingStaticId ?? undefined,
     };
 
     setSubmitting(true);
@@ -124,7 +131,10 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
         onNotify('success', 'Proyek berhasil diperbarui!');
       } else {
         await createDynamicProject(payload);
-        onNotify('success', 'Proyek baru berhasil ditambahkan!');
+        onNotify(
+          'success',
+          editingStaticId ? 'Proyek berhasil diperbarui!' : 'Proyek baru berhasil ditambahkan!'
+        );
       }
       resetForm();
       await loadProjects();
@@ -151,9 +161,9 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
       <form onSubmit={handleSubmit} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-bold text-text-primary">
-            {editingId ? 'Edit Proyek' : 'Tambah Proyek Baru'}
+            {editingId || editingStaticId ? 'Edit Proyek' : 'Tambah Proyek Baru'}
           </h3>
-          {editingId && (
+          {(editingId || editingStaticId) && (
             <button
               type="button"
               onClick={resetForm}
@@ -280,7 +290,11 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           className="w-full py-3 rounded-xl bg-text-primary text-background font-bold text-sm inline-flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-60"
         >
           <Plus className="w-4 h-4" />
-          {submitting ? 'Menyimpan...' : editingId ? 'Update Proyek' : 'Simpan Proyek'}
+          {submitting
+            ? 'Menyimpan...'
+            : editingId || editingStaticId
+              ? 'Update Proyek'
+              : 'Simpan Proyek'}
         </button>
       </form>
 
@@ -340,7 +354,14 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
             ))}
 
             {projectsData
-              .filter((p) => !items.some((d) => d.title.trim().toLowerCase() === p.title.trim().toLowerCase()))
+              .filter(
+                (p) =>
+                  !items.some(
+                    (d) =>
+                      d.replacedStaticId === p.id ||
+                      d.title.trim().toLowerCase() === p.title.trim().toLowerCase()
+                  )
+              )
               .map((item) => (
                 <div
                   key={item.id}

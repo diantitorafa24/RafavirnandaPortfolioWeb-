@@ -11,6 +11,21 @@ import type { TechStackItem } from '@/types/portfolio.types';
 import { requireAdminClient } from './adminService';
 import { isSupabaseConfigured, supabase } from './supabaseClient';
 
+const STATIC_MARKER_PREFIX = '__static:';
+
+function encodeSkillsWithStaticMarker(skills: string[], replacedStaticId?: string): string[] {
+  const clean = skills.filter((s) => !s.startsWith(STATIC_MARKER_PREFIX));
+  if (replacedStaticId) {
+    clean.push(`${STATIC_MARKER_PREFIX}${replacedStaticId}`);
+  }
+  return clean;
+}
+
+function encodeIconWithStaticMarker(iconName: string, replacedStaticId?: string): string {
+  const baseIcon = (iconName || 'Code2').split('|')[0];
+  return replacedStaticId ? `${baseIcon}|${replacedStaticId}` : baseIcon;
+}
+
 export async function fetchDynamicExperiences(): Promise<DynamicExperienceItem[]> {
   if (!isSupabaseConfigured || !supabase) return [];
   const { data, error } = await supabase
@@ -19,15 +34,20 @@ export async function fetchDynamicExperiences(): Promise<DynamicExperienceItem[]
     .order('created_at', { ascending: false });
   if (error || !data) return [];
 
-  return data.map((row) => ({
-    id: String(row.id),
-    role: String(row.role),
-    organization: String(row.organization),
-    location: String(row.location),
-    period: String(row.period),
-    summary: String(row.summary),
-    skills: Array.isArray(row.skills) ? row.skills : [],
-  }));
+  return data.map((row) => {
+    const rawSkills = Array.isArray(row.skills) ? (row.skills as string[]) : [];
+    const marker = rawSkills.find((s) => typeof s === 'string' && s.startsWith(STATIC_MARKER_PREFIX));
+    return {
+      id: String(row.id),
+      role: String(row.role),
+      organization: String(row.organization),
+      location: String(row.location),
+      period: String(row.period),
+      summary: String(row.summary),
+      skills: rawSkills.filter((s) => typeof s === 'string' && !s.startsWith(STATIC_MARKER_PREFIX)),
+      replacedStaticId: marker ? marker.slice(STATIC_MARKER_PREFIX.length) : undefined,
+    };
+  });
 }
 
 export async function createDynamicExperience(input: CreateExperienceInput): Promise<void> {
@@ -38,7 +58,7 @@ export async function createDynamicExperience(input: CreateExperienceInput): Pro
     location: input.location,
     period: input.period,
     summary: input.summary,
-    skills: input.skills,
+    skills: encodeSkillsWithStaticMarker(input.skills, input.replacedStaticId),
   });
   if (error) throw new Error(error.message || 'Gagal menambah pengalaman kerja.');
 }
@@ -56,7 +76,7 @@ export async function updateDynamicExperience(
       location: input.location,
       period: input.period,
       summary: input.summary,
-      skills: input.skills,
+      skills: encodeSkillsWithStaticMarker(input.skills, input.replacedStaticId),
     })
     .eq('id', id);
   if (error) throw new Error(error.message || 'Gagal memperbarui pengalaman kerja.');
@@ -76,12 +96,17 @@ export async function fetchDynamicSkills(): Promise<TechStackItem[]> {
     .order('created_at', { ascending: false });
   if (error || !data) return [];
 
-  return data.map((row) => ({
-    id: String(row.id),
-    name: String(row.name),
-    category: row.category as TechStackItem['category'],
-    iconName: String(row.icon_name || 'Code2'),
-  }));
+  return data.map((row) => {
+    const rawIcon = String(row.icon_name || 'Code2');
+    const [iconName, replacedStaticId] = rawIcon.split('|');
+    return {
+      id: String(row.id),
+      name: String(row.name),
+      category: row.category as TechStackItem['category'],
+      iconName: iconName || 'Code2',
+      replacedStaticId: replacedStaticId || undefined,
+    };
+  });
 }
 
 export async function createDynamicSkill(input: CreateSkillInput): Promise<void> {
@@ -89,7 +114,7 @@ export async function createDynamicSkill(input: CreateSkillInput): Promise<void>
   const { error } = await client.from('portfolio_skills').insert({
     name: input.name,
     category: input.category,
-    icon_name: input.iconName,
+    icon_name: encodeIconWithStaticMarker(input.iconName, input.replacedStaticId),
   });
   if (error) throw new Error(error.message || 'Gagal menambah skill.');
 }
@@ -101,7 +126,7 @@ export async function updateDynamicSkill(id: string, input: CreateSkillInput): P
     .update({
       name: input.name,
       category: input.category,
-      icon_name: input.iconName,
+      icon_name: encodeIconWithStaticMarker(input.iconName, input.replacedStaticId),
     })
     .eq('id', id);
   if (error) throw new Error(error.message || 'Gagal memperbarui skill.');

@@ -148,6 +148,16 @@ export async function updateSiteSettings(
   if (error) throw new Error(error.message || 'Gagal menyimpan pengaturan situs.');
 }
 
+const STATIC_MARKER_PREFIX = '__static:';
+
+function encodeFeaturesWithStaticMarker(features: string[], replacedStaticId?: string): string[] {
+  const clean = features.filter((f) => !f.startsWith(STATIC_MARKER_PREFIX));
+  if (replacedStaticId) {
+    clean.push(`${STATIC_MARKER_PREFIX}${replacedStaticId}`);
+  }
+  return clean;
+}
+
 export async function fetchDynamicProjects(): Promise<ProjectItem[]> {
   if (!isSupabaseConfigured || !supabase) return [];
   const { data, error } = await supabase
@@ -157,21 +167,26 @@ export async function fetchDynamicProjects(): Promise<ProjectItem[]> {
     .order('created_at', { ascending: false });
   if (error || !data) return [];
 
-  return data.map((row) => ({
-    id: String(row.id),
-    title: String(row.title),
-    category: String(row.category),
-    status: String(row.status),
-    shortDescription: String(row.short_description),
-    fullDescription: String(row.full_description),
-    features: Array.isArray(row.features) ? row.features : [],
-    techStack: Array.isArray(row.tech_stack) ? row.tech_stack : [],
-    thumbnailUrl: String(row.thumbnail_url),
-    liveUrl: row.live_url ? String(row.live_url) : undefined,
-    repoUrl: row.repo_url ? String(row.repo_url) : undefined,
-    year: String(row.year),
-    isFeatured: Boolean(row.is_featured),
-  }));
+  return data.map((row) => {
+    const rawFeatures = Array.isArray(row.features) ? (row.features as string[]) : [];
+    const marker = rawFeatures.find((f) => typeof f === 'string' && f.startsWith(STATIC_MARKER_PREFIX));
+    return {
+      id: String(row.id),
+      title: String(row.title),
+      category: String(row.category),
+      status: String(row.status),
+      shortDescription: String(row.short_description),
+      fullDescription: String(row.full_description),
+      features: rawFeatures.filter((f) => typeof f === 'string' && !f.startsWith(STATIC_MARKER_PREFIX)),
+      techStack: Array.isArray(row.tech_stack) ? row.tech_stack : [],
+      thumbnailUrl: String(row.thumbnail_url),
+      liveUrl: row.live_url ? String(row.live_url) : undefined,
+      repoUrl: row.repo_url ? String(row.repo_url) : undefined,
+      year: String(row.year),
+      isFeatured: Boolean(row.is_featured),
+      replacedStaticId: marker ? marker.slice(STATIC_MARKER_PREFIX.length) : undefined,
+    };
+  });
 }
 
 export async function createDynamicProject(input: CreateProjectInput): Promise<void> {
@@ -182,7 +197,7 @@ export async function createDynamicProject(input: CreateProjectInput): Promise<v
     status: input.status,
     short_description: input.shortDescription,
     full_description: input.fullDescription,
-    features: input.features,
+    features: encodeFeaturesWithStaticMarker(input.features, input.replacedStaticId),
     tech_stack: input.techStack,
     thumbnail_url: input.thumbnailUrl,
     live_url: input.liveUrl || null,
@@ -203,7 +218,7 @@ export async function updateDynamicProject(id: string, input: CreateProjectInput
       status: input.status,
       short_description: input.shortDescription,
       full_description: input.fullDescription,
-      features: input.features,
+      features: encodeFeaturesWithStaticMarker(input.features, input.replacedStaticId),
       tech_stack: input.techStack,
       thumbnail_url: input.thumbnailUrl,
       live_url: input.liveUrl || null,

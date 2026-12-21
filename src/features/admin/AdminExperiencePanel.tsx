@@ -175,8 +175,9 @@ export function AdminExperiencePanel({
                   (e) =>
                     !experiences.some(
                       (d) =>
-                        d.role.trim().toLowerCase() === e.role.trim().toLowerCase() &&
-                        d.organization.trim().toLowerCase() === e.organization.trim().toLowerCase()
+                        d.replacedStaticId === e.id ||
+                        (d.role.trim().toLowerCase() === e.role.trim().toLowerCase() &&
+                          d.organization.trim().toLowerCase() === e.organization.trim().toLowerCase())
                     )
                 )
                 .map((exp) => (

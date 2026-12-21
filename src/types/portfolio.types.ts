@@ -12,6 +12,7 @@ export interface ProjectItem {
   repoUrl?: string;
   year: string;
   isFeatured?: boolean;
+  replacedStaticId?: string;
 }
 
 export interface TechStackItem {
@@ -19,4 +20,5 @@ export interface TechStackItem {
   name: string;
   category: 'Networking & Infrastructure' | 'Web Development' | 'Automation & Tools';
   iconName: string;
+  replacedStaticId?: string;
 }

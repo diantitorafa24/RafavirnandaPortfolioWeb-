@@ -35,7 +35,10 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
   const [savingExp, setSavingExp] = useState(false);
   const [savingSkill, setSavingSkill] = useState(false);
   const [editingExpId, setEditingExpId] = useState<string | null>(null);
+  const [editingStaticExpId, setEditingStaticExpId] = useState<string | null>(null);
   const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
+  const [editingStaticSkillId, setEditingStaticSkillId] = useState<string | null>(null);
+  const [editingSkillIcon, setEditingSkillIcon] = useState<string>('Code2');
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -57,6 +60,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
 
   const resetExpForm = () => {
     setEditingExpId(null);
+    setEditingStaticExpId(null);
     setRole('');
     setOrganization('');
     setLocation('Bekasi');
@@ -67,6 +71,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
 
   const handleEditExp = (exp: DynamicExperienceItem, isStatic = false) => {
     setEditingExpId(isStatic ? null : exp.id);
+    setEditingStaticExpId(isStatic ? exp.id : exp.replacedStaticId ?? null);
     setRole(exp.role);
     setOrganization(exp.organization);
     setLocation(exp.location);
@@ -89,13 +94,19 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
+        replacedStaticId: editingStaticExpId ?? undefined,
       };
       if (editingExpId) {
         await updateDynamicExperience(editingExpId, payload);
         onNotify('success', 'Pengalaman kerja berhasil diperbarui!');
       } else {
         await createDynamicExperience(payload);
-        onNotify('success', 'Pengalaman kerja berhasil ditambahkan!');
+        onNotify(
+          'success',
+          editingStaticExpId
+            ? 'Pengalaman kerja berhasil diperbarui!'
+            : 'Pengalaman kerja berhasil ditambahkan!'
+        );
       }
       resetExpForm();
       await loadData();
@@ -108,12 +119,16 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
 
   const resetSkillForm = () => {
     setEditingSkillId(null);
+    setEditingStaticSkillId(null);
+    setEditingSkillIcon('Code2');
     setSkillName('');
     setSkillCategory('Web Development');
   };
 
   const handleEditSkill = (sk: TechStackItem, isStatic = false) => {
     setEditingSkillId(isStatic ? null : sk.id);
+    setEditingStaticSkillId(isStatic ? sk.id : sk.replacedStaticId ?? null);
+    setEditingSkillIcon(sk.iconName || 'Code2');
     setSkillName(sk.name);
     setSkillCategory(sk.category);
   };
@@ -125,14 +140,18 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
       const payload = {
         name: skillName.trim(),
         category: skillCategory,
-        iconName: 'Code2',
+        iconName: editingSkillIcon,
+        replacedStaticId: editingStaticSkillId ?? undefined,
       };
       if (editingSkillId) {
         await updateDynamicSkill(editingSkillId, payload);
         onNotify('success', 'Skill berhasil diperbarui!');
       } else {
         await createDynamicSkill(payload);
-        onNotify('success', 'Skill baru berhasil ditambahkan!');
+        onNotify(
+          'success',
+          editingStaticSkillId ? 'Skill berhasil diperbarui!' : 'Skill baru berhasil ditambahkan!'
+        );
       }
       resetSkillForm();
       await loadData();
@@ -182,7 +201,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
         expSkills={expSkills}
         setExpSkills={setExpSkills}
         savingExp={savingExp}
-        editingExpId={editingExpId}
+        editingExpId={editingExpId || editingStaticExpId}
         handleAddExperience={handleAddExperience}
         resetExpForm={resetExpForm}
         handleEditExp={handleEditExp}
@@ -198,7 +217,7 @@ export function AdminExperienceSkillsTab({ onNotify }: AdminExperienceSkillsTabP
         skillCategory={skillCategory}
         setSkillCategory={setSkillCategory}
         savingSkill={savingSkill}
-        editingSkillId={editingSkillId}
+        editingSkillId={editingSkillId || editingStaticSkillId}
         handleAddSkill={handleAddSkill}
         resetSkillForm={resetSkillForm}
         handleEditSkill={handleEditSkill}

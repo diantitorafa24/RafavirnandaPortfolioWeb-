@@ -129,7 +129,14 @@ export function AdminSkillsPanel({
               ))}
 
               {techStackData
-                .filter((s) => !skills.some((d) => d.name.trim().toLowerCase() === s.name.trim().toLowerCase()))
+                .filter(
+                  (s) =>
+                    !skills.some(
+                      (d) =>
+                        d.replacedStaticId === s.id ||
+                        d.name.trim().toLowerCase() === s.name.trim().toLowerCase()
+                    )
+                )
                 .map((sk) => (
                   <div
                     key={sk.id}
