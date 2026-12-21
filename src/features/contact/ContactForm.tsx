@@ -28,7 +28,7 @@ export function ContactForm({ onNotify }: ContactFormProps) {
   } = useContactForm(onNotify);
 
   const inputClass =
-    'w-full bg-background border border-text-secondary/20 focus:border-text-primary focus:outline-none rounded-xl px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary/60 transition-colors';
+    'w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/15 focus:outline-none rounded-xl px-4 py-3 text-sm text-[#0B1D39] dark:text-white placeholder:text-text-secondary/60 transition-all';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -98,7 +98,11 @@ export function ContactForm({ onNotify }: ContactFormProps) {
         {errors.message && <p className="text-xs text-red-500">{errors.message}</p>}
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full py-3.5">
+      <Button
+        type="submit"
+        disabled={isSubmitting}
+        className="w-full py-3.5 bg-[#F97316] hover:bg-[#ea580c] text-white border-0 shadow-sm"
+      >
         {isSubmitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />

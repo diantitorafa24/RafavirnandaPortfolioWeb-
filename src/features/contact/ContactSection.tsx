@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
@@ -10,8 +10,8 @@ import { ContactForm } from './ContactForm';
 import { CommentSection } from './CommentSection';
 
 /**
- * Contact Me section matching ryhar.my.id's map + social cards grid,
- * paired with Supabase-backed Contact Form and Real-Time Visitor Comments.
+ * Contact Me section: clean white/navy/orange layout featuring an interactive Bekasi map,
+ * 2x2 social connect grid + direct email card, Contact Form, and Real-Time Visitor Comments.
  */
 export function ContactSection() {
   const { t } = useLanguage();
@@ -41,73 +41,112 @@ export function ContactSection() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full space-y-12">
-        {/* Top Row: Map & Connect Cards (matching ryhar.my.id) */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full space-y-8">
+        {/* Top Row: Framed Map + Connect Grid */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
         >
           {/* Bekasi Map Card */}
-          <div className="glass-panel hover-card-lift rounded-3xl overflow-hidden h-[360px] lg:h-auto min-h-[360px] relative group">
-            <div className="absolute top-4 left-4 z-10 bg-background/90 backdrop-blur-md px-4 py-2 rounded-xl border border-text-secondary/20 shadow-lg pointer-events-none flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-text-primary shrink-0" />
-              <div>
-                <p className="text-sm font-bold text-text-primary">Bekasi, Jawa Barat</p>
-                <p className="text-xs font-medium text-text-secondary">Indonesia</p>
+          <div className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2.5 shadow-sm flex flex-col">
+            <div className="relative rounded-xl overflow-hidden flex-1 min-h-[300px] lg:min-h-[340px] bg-slate-100 dark:bg-slate-800">
+              <div className="absolute top-3.5 left-3.5 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-md pointer-events-none flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-lg bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-[#0B1D39] dark:text-white leading-tight">
+                    Bekasi, Jawa Barat
+                  </p>
+                  <p className="text-[11px] text-text-secondary">Indonesia</p>
+                </div>
               </div>
+              <iframe
+                title="Lokasi Bekasi, Jawa Barat"
+                src="https://maps.google.com/maps?q=Bekasi,Jawa+Barat&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-full min-h-[300px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-            <iframe
-              title="Lokasi Bekasi, Jawa Barat"
-              src="https://maps.google.com/maps?q=Bekasi,Jawa+Barat&t=&z=12&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
 
-          {/* Connect Cards */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-col gap-4">
-            {profileData.socialLinks.map((social) => (
-              <a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group glass-shard hover-card-lift rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between gap-3"
-              >
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-text-secondary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shrink-0">
-                    <SocialBrandIcon platform={social.platform} className="w-6 h-6 sm:w-7 sm:h-7" />
+          {/* Connect Cards + Direct Email */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+              {profileData.socialLinks.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-11 h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
+                      <SocialBrandIcon platform={social.platform} className="w-6 h-6" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-bold text-[#0B1D39] dark:text-white leading-tight">
+                        {social.label}
+                      </h4>
+                      <p className="text-xs font-mono text-text-secondary truncate mt-0.5">
+                        {social.handle}
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-left">
-                    <h4 className="text-sm sm:text-lg font-bold text-text-primary leading-tight">
-                      {social.label}
-                    </h4>
-                    <p className="text-xs sm:text-sm font-mono text-text-secondary truncate max-w-[120px] sm:max-w-none">
-                      {social.handle}
-                    </p>
-                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#F97316] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                </a>
+              ))}
+            </div>
+
+            {/* Direct Email Card */}
+            <a
+              href={`mailto:${profileData.personalDetails.email}`}
+              className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span className="w-11 h-11 rounded-xl bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+                    {t('Email Langsung', 'Direct Email')}
+                  </p>
+                  <p className="text-sm font-bold text-[#0B1D39] dark:text-white truncate mt-0.5">
+                    {profileData.personalDetails.email}
+                  </p>
                 </div>
-                <ArrowUpRight className="hidden sm:block w-5 h-5 text-text-secondary group-hover:text-text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-            ))}
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F97316] shrink-0">
+                <span className="hidden sm:inline">{t('Kirim Email', 'Send Email')}</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </span>
+            </a>
           </div>
         </motion.div>
 
-        {/* Bottom Row: Supabase Contact Form + Real-Time Guestbook Comments */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 glass-panel hover-card-lift rounded-2xl p-6 md:p-8 space-y-6">
-            <div className="space-y-1">
-              <h3 className="text-xl font-bold text-text-primary">{t('Kirim Pesan', 'Send a Message')}</h3>
-              <p className="text-sm text-text-secondary">
-                {t(
-                  'Punya pertanyaan, kebutuhan jaringan, atau tawaran proyek? Silakan kirim pesan di bawah.',
-                  'Have a question, network inquiry, or project offer? Feel free to send a message below.'
-                )}
-              </p>
+        {/* Bottom Row: Contact Form + Real-Time Visitor Comments */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-7 shadow-sm space-y-6">
+            <div className="flex items-start gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <span className="w-10 h-10 rounded-xl bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0 mt-0.5">
+                <Send className="w-4 h-4" />
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-[#0B1D39] dark:text-white">
+                  {t('Kirim Pesan', 'Send a Message')}
+                </h3>
+                <p className="text-xs sm:text-sm text-text-secondary mt-0.5 leading-relaxed">
+                  {t(
+                    'Punya pertanyaan, kebutuhan jaringan, atau tawaran proyek? Silakan kirim pesan di bawah.',
+                    'Have a question, network inquiry, or project offer? Feel free to send a message below.'
+                  )}
+                </p>
+              </div>
             </div>
             <ContactForm onNotify={handleNotify} />
           </div>
