@@ -35,7 +35,7 @@ export function ExperienceSection({
         {/* Vertical timeline rail */}
         <div
           aria-hidden="true"
-          className="absolute left-9 sm:left-[3.25rem] md:left-[3.5rem] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#6BE0F2]/80 via-text-primary/30 to-transparent"
+          className="absolute left-9 sm:left-[3.25rem] md:left-[3.5rem] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#F97316] via-slate-300 dark:via-slate-700 to-transparent"
         />
 
         <div className="group/list flex flex-col gap-6">
@@ -46,8 +46,8 @@ export function ExperienceSection({
                 aria-hidden="true"
                 className={`absolute left-[5px] sm:left-0 top-7 w-3.5 h-3.5 rounded-full border-2 border-background transition-transform duration-300 ${
                   idx === 0
-                    ? 'bg-[#6BE0F2] shadow-[0_0_12px_#6BE0F2] scale-110'
-                    : 'bg-text-primary/70'
+                    ? 'bg-[#F97316] shadow-[0_0_10px_rgba(249,115,22,0.65)] scale-110'
+                    : 'bg-slate-400 dark:bg-slate-600'
                 }`}
               />
 
@@ -56,17 +56,17 @@ export function ExperienceSection({
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.05, ease: 'easeOut' }}
-                className={`group/item glass-panel hover-card-lift relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 md:p-7 rounded-2xl transition-all duration-500 hover:!opacity-100 hover:!blur-none group-hover/list:opacity-60 ${
-                  idx === 0 ? 'gradient-border-featured' : ''
+                className={`group/item glass-panel hover-card-lift relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 md:p-7 rounded-2xl transition-all duration-300 ${
+                  idx === 0 ? 'border-[#F97316]/50' : ''
                 }`}
               >
                 <div className="md:col-span-3 pt-0.5 flex flex-col items-start gap-2">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-background/85 border border-text-primary/20 font-mono text-[11px] font-bold tracking-wider text-text-primary uppercase">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-bold tracking-wider text-text-primary uppercase">
                     {item.period}
                   </span>
                   {idx === 0 && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#0ea5e9] dark:text-[#6BE0F2]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6BE0F2] animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#F97316]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse" />
                       {t('Aktif Saat Ini', 'Current Role')}
                     </span>
                   )}

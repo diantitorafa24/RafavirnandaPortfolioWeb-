@@ -1,39 +1,39 @@
 import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
-import { ScrambleText } from './ScrambleText';
 
 interface SectionHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
+  subtitle?: string;
   className?: string;
 }
 
 /**
- * Left-aligned editorial section header with GPU-composited reveal and animated accent underline.
+ * Centered clean section header with vibrant orange accent underline matching rdtyadw.net.
  */
-export function SectionHeader({ eyebrow, title, className }: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, subtitle, className }: SectionHeaderProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={cn('mb-10 md:mb-14 w-full text-left', className)}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      className={cn('mb-12 md:mb-14 w-full text-center', className)}
     >
-      <h2 className="font-mono text-xs sm:text-sm font-medium tracking-[0.25em] text-text-secondary uppercase mb-3">
-        {eyebrow}
+      {eyebrow && (
+        <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#F97316] uppercase mb-2">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="text-3xl md:text-4xl font-extrabold text-[#0B1D39] dark:text-white tracking-tight">
+        {title}
       </h2>
-      <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium text-text-primary tracking-tight">
-        <ScrambleText key={title} text={title} />
-      </h3>
-      <motion.div
-        aria-hidden="true"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
-        className="mt-4 h-[2px] w-20 origin-left rounded-full bg-gradient-to-r from-[#6BE0F2] to-text-primary/40"
-      />
+      <div aria-hidden="true" className="mt-3 mx-auto h-[3px] w-12 rounded-full bg-[#F97316]" />
+      {subtitle && (
+        <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-text-secondary leading-relaxed">
+          {subtitle}
+        </p>
+      )}
     </motion.div>
   );
 }

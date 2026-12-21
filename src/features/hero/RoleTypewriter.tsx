@@ -46,12 +46,12 @@ export function RoleTypewriter({ roles }: RoleTypewriterProps) {
 
   return (
     <div className="relative min-h-[2rem]">
-      <span className="text-text-primary text-xl md:text-2xl lg:text-3xl font-bold tracking-tight">
+      <span className="text-[#F97316] text-xl md:text-2xl font-bold tracking-tight">
         {currentText}
       </span>
       <span
         aria-hidden="true"
-        className="animate-cursor text-text-secondary text-2xl lg:text-3xl font-light"
+        className="animate-cursor text-[#F97316]/70 text-xl md:text-2xl font-light"
       >
         |
       </span>

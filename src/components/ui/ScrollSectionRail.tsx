@@ -64,7 +64,7 @@ export function ScrollSectionRail() {
                 className={cn(
                   'block rounded-full transition-all duration-300',
                   isActive
-                    ? 'w-2.5 h-6 bg-[#6BE0F2] shadow-[0_0_10px_#6BE0F2]'
+                    ? 'w-2.5 h-6 bg-[#F97316] shadow-[0_0_10px_rgba(249,115,22,0.5)]'
                     : 'w-2 h-2 bg-text-secondary/40 group-hover:bg-text-primary group-hover:scale-125'
                 )}
               />

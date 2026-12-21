@@ -112,24 +112,24 @@ export function App() {
             projectsCount={projects.length}
             skillsCount={skills.length}
           />
-          <SectionDivider label="01 // ABOUT" />
+          <SectionDivider />
           <AboutSection
             aboutAvatarUrl={aboutAvatarUrl}
             whoAmI={whoAmI}
             myApproach={myApproach}
             statusText={statusText}
           />
-          <SectionDivider label="02 // STACK" />
+          <SectionDivider />
           <TechStackSection skills={skills} />
-          <SectionDivider label="03 // EXPERIENCE" />
+          <SectionDivider />
           <ExperienceSection experiences={experiences} />
-          <SectionDivider label="04 // PROJECTS" />
+          <SectionDivider />
           <ProjectsSection projects={projects} />
-          <SectionDivider label="05 // CREDENTIALS" />
+          <SectionDivider />
           <CertificatesSection certificates={certificates} />
-          <SectionDivider label="06 // SERVICES" />
+          <SectionDivider />
           <ServicesSection />
-          <SectionDivider label="07 // CONTACT" />
+          <SectionDivider />
           <ContactSection />
         </main>
 

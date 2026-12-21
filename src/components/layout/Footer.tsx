@@ -27,7 +27,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 border-t border-text-primary/25 bg-background/85 backdrop-blur-md">
+    <footer className="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div className="space-y-3">

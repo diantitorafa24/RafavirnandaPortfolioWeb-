@@ -73,31 +73,33 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center px-6 md:px-12 pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
+      className="relative w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center px-6 md:px-12 pt-16 pb-20 md:pt-20 md:pb-24 overflow-hidden"
     >
       {/* Interactive network-topology backdrop (decorative) */}
-      <NetworkCanvas className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-70 dark:opacity-90" />
+      <NetworkCanvas className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-50 dark:opacity-70" />
       {/* Left column */}
       <motion.div
-        initial={{ opacity: 0, x: -32, scale: 0.97 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
         style={textParallaxStyle}
       >
         <div className="flex flex-col gap-2">
-        <HeroHeadline shortName={shortName} />
+          <HeroHeadline shortName={shortName} />
 
-          <RoleTypewriter roles={profileData.roles} />
+          <div className="text-[#F97316]">
+            <RoleTypewriter roles={profileData.roles} />
+          </div>
 
-          <div className="max-w-xl mt-4">
-            <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">
+          <div className="max-w-xl mt-2">
+            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
               {displayedBio}
             </p>
           </div>
 
-        <HeroActions magnet={magnet} cvUrl={cvUrl} />
-      </div>
-    </motion.div>
+          <HeroActions magnet={magnet} cvUrl={cvUrl} />
+        </div>
+      </motion.div>
 
       {/* Right column: HUD portrait with dashed orbit rings, tilted </> badge & floating cards */}
       <motion.div

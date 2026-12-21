@@ -1,70 +1,23 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface HeroHeadlineProps {
   shortName: string;
 }
 
-/** Staggered word-reveal headline ("Halo, saya Rafavirnanda"). */
+/** Clean pill eyebrow + bold navy headline matching rdtyadw.net. */
 export function HeroHeadline({ shortName }: HeroHeadlineProps) {
   const { t } = useLanguage();
-  const prefersReducedMotion = useReducedMotion();
-  const headlineWords = useMemo(
-    () => t('Halo, saya', "Hi, I'm").split(' '),
-    [t]
-  );
-  const wordReveal = useRef<HTMLSpanElement | null>(null);
-  const [revealKey, setRevealKey] = useState(0);
-  const revealedRef = useRef(false);
-
-  useEffect(() => {
-    const el = wordReveal.current;
-    if (!el || revealedRef.current) return;
-    if (prefersReducedMotion) {
-      revealedRef.current = true;
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setRevealKey((k) => k + 1);
-          revealedRef.current = true;
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [prefersReducedMotion]);
 
   return (
-          <div>
-            <h1 className="text-text-primary text-4xl md:text-5xl lg:text-7xl font-semibold tracking-tight leading-tight">
-              <span ref={wordReveal} className="inline">
-                {headlineWords.map((word, i) => (
-                  <motion.span
-                    key={`${revealKey}-${i}`}
-                    initial={{ opacity: 0, y: '0.6em' }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.15 + i * 0.12,
-                      ease: 'easeOut',
-                    }}
-                    className="inline-block will-change-transform"
-                  >
-                    {word}
-                    {i < headlineWords.length - 1 ? '\u00A0' : ''}
-                  </motion.span>
-                ))}
-              </span>{' '}
-              <span className="font-medium bg-gradient-to-r from-[#17171a] to-[#5c5c66] dark:from-[#ededec] dark:to-[#9a9aa0] bg-clip-text text-transparent">
-                {shortName}
-              </span>
-            </h1>
-          </div>
+    <div className="space-y-4">
+      <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+        <span>{t('Halo, saya', "Hi, I'm")}</span>
+      </span>
+
+      <h1 className="text-[#0B1D39] dark:text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+        {shortName}
+      </h1>
+    </div>
   );
 }
-

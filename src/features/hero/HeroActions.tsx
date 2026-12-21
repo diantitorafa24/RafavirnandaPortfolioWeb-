@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, Mail } from 'lucide-react';
+import { ChevronRight, FileText } from 'lucide-react';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMagnetic } from '@/hooks/useMagnetic';
@@ -9,66 +9,77 @@ interface HeroActionsProps {
   cvUrl: string | null;
 }
 
-/** Primary/secondary CTAs (magnetic explore button, contact, CV) + social links. */
+const HERO_CHIPS = ['NOC Engineer', 'Web Developer', 'MikroTik', 'Laravel', 'n8n'];
+
+/** Role chips + clean navy/white CTAs matching rdtyadw.net + social links. */
 export function HeroActions({ magnet, cvUrl }: HeroActionsProps) {
   const { t } = useLanguage();
 
   return (
     <>
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+      <div className="flex flex-wrap gap-2 mt-4">
+        {HERO_CHIPS.map((chip) => (
+          <span
+            key={chip}
+            className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm"
+          >
+            {chip}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-3.5 mt-7">
+        <a
+          ref={magnet.ref}
+          onPointerMove={magnet.onPointerMove}
+          onPointerLeave={magnet.onPointerLeave}
+          href="#projects"
+          className="magnetic group cursor-pointer text-sm font-bold bg-[#0B1D39] hover:bg-[#142d54] dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#0B1D39] px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200"
+        >
+          <span>{t('Lihat Portofolio', 'View Portfolio')}</span>
+          <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+        </a>
+
+        <a
+          href="#contact"
+          className="cursor-pointer text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#0B1D39] dark:hover:border-white text-[#0B1D39] dark:text-white px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200"
+        >
+          <span>{t('Hubungi Saya', 'Contact Me')}</span>
+        </a>
+
+        {cvUrl && (
+          <a
+            href={cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#F97316] text-[#0B1D39] dark:text-white px-5 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200"
+          >
+            <FileText className="w-4 h-4 text-[#F97316]" />
+            <span>CV</span>
+          </a>
+        )}
+      </div>
+
+      <div className="mt-9 pt-6 border-t border-slate-200/80 dark:border-slate-800">
+        <span className="text-[11px] uppercase tracking-widest font-bold text-slate-500 dark:text-slate-400 mb-3 block">
+          {t('Terhubung', 'Connect')}
+        </span>
+        <div className="flex flex-row flex-wrap gap-3">
+          {profileData.socialLinks.map((social) => (
             <a
-              ref={magnet.ref}
-              onPointerMove={magnet.onPointerMove}
-              onPointerLeave={magnet.onPointerLeave}
-              href="#projects"
-              className="magnetic group cursor-pointer text-sm md:text-base font-bold bg-[#0f172a] text-white dark:bg-[#ececec] dark:text-[#0a0a0a] px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_25px_rgba(255,255,255,0.12)] transition-all duration-300 ease-out"
+              key={social.id}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${social.label} (${social.handle})`}
+              title={`${social.label} — ${social.handle}`}
+              className="p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-[#F97316] hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
             >
-              <span>{t('Jelajahi Karya', 'Explore Work')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              <SocialBrandIcon platform={social.platform} className="w-5 h-5" />
             </a>
-
-            <a
-              href="#contact"
-              className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
-            >
-              <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
-              <span>{t('Hubungi Saya', 'Contact Me')}</span>
-            </a>
-
-            {cvUrl && (
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group cursor-pointer text-sm md:text-base font-bold border-2 border-text-secondary/20 hover:border-text-primary text-text-primary px-6 py-4 rounded-xl flex flex-row items-center justify-center gap-2.5 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] glass-shard transition-all duration-300 ease-out"
-              >
-                <FileText className="w-4 h-4" />
-                <span>CV</span>
-              </a>
-            )}
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-text-secondary/10">
-            <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-4 block">
-              {t('Terhubung', 'Connect')}
-            </span>
-            <div className="flex flex-row flex-wrap gap-4">
-              {profileData.socialLinks.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${social.label} (${social.handle})`}
-                  title={`${social.label} — ${social.handle}`}
-                  className="p-2.5 glass-shard rounded-xl hover:border-text-primary hover:-translate-y-1 active:scale-95 transition-all duration-300"
-                >
-                  <SocialBrandIcon platform={social.platform} className="w-6 h-6" />
-                </a>
-              ))}
-            </div>
-          </div>
+          ))}
+        </div>
+      </div>
     </>
   );
 }
-

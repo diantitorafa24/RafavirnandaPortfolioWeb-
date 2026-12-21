@@ -45,10 +45,10 @@ export function FieldProjectsGrid({ items }: FieldProjectsGridProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
-            className={`glass-panel hover-card-lift rounded-2xl p-5 transition-all duration-300 border ${
+            className={`bg-white dark:bg-slate-900 hover-card-lift rounded-2xl p-5 transition-all duration-300 border shadow-sm ${
               isExpanded
-                ? 'border-[#0ea5e9]/60 dark:border-[#6BE0F2]/50 shadow-[0_12px_32px_rgba(107,224,242,0.12)]'
-                : 'border-text-secondary/20'
+                ? 'border-[#F97316] shadow-[0_12px_30px_rgba(249,115,22,0.12)]'
+                : 'border-slate-200 dark:border-slate-800'
             }`}
           >
             <button
@@ -61,8 +61,8 @@ export function FieldProjectsGrid({ items }: FieldProjectsGridProps) {
                 <span
                   className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
                     isExpanded
-                      ? 'bg-[#6BE0F2]/15 border-[#6BE0F2]/50 text-[#0284c7] dark:text-[#6BE0F2]'
-                      : 'bg-background/80 border-text-secondary/20 text-text-secondary'
+                      ? 'bg-[#F97316]/10 border-[#F97316]/40 text-[#F97316]'
+                      : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   <Server className="w-5 h-5" />
@@ -120,7 +120,7 @@ export function FieldProjectsGrid({ items }: FieldProjectsGridProps) {
                         key={resp}
                         className="flex items-start gap-2 text-xs text-text-secondary leading-relaxed"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0ea5e9] dark:text-[#6BE0F2] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#F97316] shrink-0 mt-0.5" />
                         <span>{resp}</span>
                       </li>
                     ))}

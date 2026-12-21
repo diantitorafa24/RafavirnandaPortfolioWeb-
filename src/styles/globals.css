@@ -3,37 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --background: 242 242 241;
+  --background: 248 250 252;
   --foreground: 255 255 255;
-  --thirdary: 232 232 230;
-  --text-primary: 23 23 26;
-  --text-secondary: 92 92 102;
-  --button-hover: 226 226 224;
-  --bg-project-card: rgba(255, 255, 255, 0.88);
-  --text-project-card: #f2f2f1;
+  --thirdary: 241 245 249;
+  --text-primary: 11 29 57;
+  --text-secondary: 71 85 105;
+  --button-hover: 226 232 240;
+  --bg-project-card: rgba(255, 255, 255, 0.96);
+  --text-project-card: #0b1d39;
 
-  --glass: rgba(255, 255, 255, 0.88);
-  --glass-fallback: rgba(255, 255, 255, 0.96);
-  --glass-border: rgba(15, 23, 42, 0.14);
-  --crack: rgba(20, 20, 30, 0.55);
-  --glow: #5b6cff;
+  --glass: rgba(255, 255, 255, 0.96);
+  --glass-fallback: rgba(255, 255, 255, 0.98);
+  --glass-border: rgba(203, 213, 225, 0.95);
+  --crack: rgba(15, 23, 42, 0.06);
+  --glow: #F97316;
 }
 
 .dark {
-  --background: 11 11 12;
-  --foreground: 18 18 20;
-  --thirdary: 23 23 26;
-  --text-primary: 237 237 236;
-  --text-secondary: 154 154 160;
-  --button-hover: 38 38 42;
-  --bg-project-card: rgba(20, 20, 24, 0.9);
-  --text-project-card: #0b0b0c;
+  --background: 11 17 32;
+  --foreground: 17 24 39;
+  --thirdary: 30 41 59;
+  --text-primary: 248 250 252;
+  --text-secondary: 148 163 184;
+  --button-hover: 30 41 59;
+  --bg-project-card: rgba(17, 24, 39, 0.95);
+  --text-project-card: #f8fafc;
 
-  --glass: rgba(20, 20, 24, 0.9);
-  --glass-fallback: rgba(20, 20, 24, 0.96);
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --crack: rgba(255, 255, 255, 0.55);
-  --glow: #7df9ff;
+  --glass: rgba(17, 24, 39, 0.95);
+  --glass-fallback: rgba(17, 24, 39, 0.98);
+  --glass-border: rgba(51, 65, 85, 0.85);
+  --crack: rgba(255, 255, 255, 0.08);
+  --glow: #F97316;
 }
 
 @layer base {

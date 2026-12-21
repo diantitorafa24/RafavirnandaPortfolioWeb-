@@ -89,22 +89,33 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
       id="projects"
       className="scroll-mt-24 w-full max-w-7xl mx-auto py-16 md:py-24 px-6 md:px-12"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
-        <SectionHeader
-          eyebrow={t('Portofolio', 'Portfolio')}
-          title={
-            activeTab === 'works'
-              ? t('Karya Pilihan', 'Selected Works')
-              : t('Portofolio Proyek', 'Field Projects')
-          }
-          className="mb-0 md:mb-0"
-        />
+      <SectionHeader
+        eyebrow={t('Portofolio', 'Portfolio')}
+        title={
+          activeTab === 'works'
+            ? t('Karya Pilihan', 'Selected Works')
+            : t('Portofolio Proyek', 'Field Projects')
+        }
+        subtitle={
+          activeTab === 'works'
+            ? t(
+                'Pengembangan website, aplikasi, dan automasi workflow yang telah dibangun.',
+                'Web development, applications, and workflow automation systems built.'
+              )
+            : t(
+                'Implementasi jaringan lapangan, migrasi server, dan instalasi infrastruktur yang telah diselesaikan.',
+                'Field network deployments, server migrations, and physical infrastructure installations completed.'
+              )
+        }
+        className="mb-8 md:mb-10"
+      />
 
-        {/* Dual menu switcher: Karya vs Proyek Lapangan */}
+      {/* Centered dual menu switcher: Karya vs Proyek Lapangan */}
+      <div className="flex justify-center mb-10">
         <div
           role="tablist"
           aria-label={t('Pilih kategori portofolio', 'Select portfolio view')}
-          className="inline-flex p-1.5 rounded-2xl glass-panel border border-text-primary/20 self-start md:self-auto shrink-0"
+          className="inline-flex p-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm"
         >
           <button
             type="button"
@@ -112,10 +123,10 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
             aria-selected={activeTab === 'works'}
             onClick={() => setActiveTab('works')}
             className={cn(
-              'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all',
+              'inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all',
               activeTab === 'works'
-                ? 'bg-text-primary text-background shadow-sm'
-                : 'text-text-secondary hover:text-text-primary'
+                ? 'bg-[#0B1D39] dark:bg-white text-white dark:text-[#0B1D39] shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white'
             )}
           >
             <Code2 className="w-4 h-4" />
@@ -128,10 +139,10 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
             aria-selected={activeTab === 'field'}
             onClick={() => setActiveTab('field')}
             className={cn(
-              'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all',
+              'inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all',
               activeTab === 'field'
-                ? 'bg-text-primary text-background shadow-sm'
-                : 'text-text-secondary hover:text-text-primary'
+                ? 'bg-[#F97316] text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white'
             )}
           >
             <Server className="w-4 h-4" />
@@ -203,15 +214,7 @@ export function ProjectsSection({ projects = projectsData }: ProjectsSectionProp
           <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
         </>
       ) : (
-        <div className="space-y-6">
-          <p className="text-sm text-text-secondary max-w-2xl">
-            {t(
-              'Implementasi jaringan lapangan, migrasi server, instalasi infrastruktur, dan operasional NOC yang telah diselesaikan. Klik kartu untuk melihat detail tanggung jawab.',
-              'Field network deployments, server migrations, physical infrastructure installations, and NOC operations completed. Click any card to inspect responsibilities.'
-            )}
-          </p>
-          <FieldProjectsGrid items={fieldItems} />
-        </div>
+        <FieldProjectsGrid items={fieldItems} />
       )}
     </section>
   );
