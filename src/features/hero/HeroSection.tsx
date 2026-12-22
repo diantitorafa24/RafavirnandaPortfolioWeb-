@@ -49,8 +49,10 @@ export function HeroSection({
   /* Batch 4: magnetic primary CTA + staggered word-reveal headline. */
   const magnet = useMagnetic(0.2);
 
-  const displayedBio =
-    lang === 'en' && heroBio === profileData.heroBio ? HERO_BIO_EN : heroBio;
+  const isDefaultHeroBio =
+    heroBio.trim() === profileData.heroBio.trim() ||
+    heroBio.trim().startsWith('Siswa kelas XII');
+  const displayedBio = lang === 'en' && isDefaultHeroBio ? HERO_BIO_EN : heroBio;
 
   const coreSkills = [
     {

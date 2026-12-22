@@ -1,5 +1,6 @@
 export interface CertificateItem {
   id: string;
+  replacedStaticId?: string;
   title: string;
   issuer: string;
   certificateNumber: string;

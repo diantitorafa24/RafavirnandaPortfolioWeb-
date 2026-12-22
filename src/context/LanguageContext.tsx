@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 export type AppLanguage = 'id' | 'en';
 
@@ -12,6 +20,14 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = 'rv_lang';
 
+function persistLang(next: AppLanguage) {
+  try {
+    localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Ignore storage failures
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<AppLanguage>(() => {
     try {
@@ -22,29 +38,34 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   });
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = useCallback((next: AppLanguage) => {
     setLangState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage failures
-    }
+    persistLang(next);
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLang(lang === 'id' ? 'en' : 'id');
-  }, [lang, setLang]);
+    setLangState((prev) => {
+      const next: AppLanguage = prev === 'id' ? 'en' : 'id';
+      persistLang(next);
+      return next;
+    });
+  }, []);
 
   const t = useCallback(
     (idText: string, enText: string) => (lang === 'en' ? enText : idText),
     [lang]
   );
 
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
-      {children}
-    </LanguageContext.Provider>
+  const value = useMemo(
+    () => ({ lang, setLang, toggleLang, t }),
+    [lang, setLang, toggleLang, t]
   );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage(): LanguageContextValue {

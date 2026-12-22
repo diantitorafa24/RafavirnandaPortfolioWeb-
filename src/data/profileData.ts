@@ -16,6 +16,7 @@ export interface EducationItem {
 
 export interface ExperienceItem {
   id: string;
+  replacedStaticId?: string;
   role: string;
   organization: string;
   location: string;

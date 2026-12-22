@@ -46,9 +46,15 @@ export function AboutSection({
   });
   const marqueeShift = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
-  const displayedWhoAmI = lang === 'en' && whoAmI === profileData.whoAmI ? WHO_AM_I_EN : whoAmI;
-  const displayedApproach =
-    lang === 'en' && myApproach === profileData.myApproach ? MY_APPROACH_EN : myApproach;
+  const isDefaultWhoAmI =
+    whoAmI.trim() === profileData.whoAmI.trim() ||
+    whoAmI.trim().startsWith('Saya adalah siswa');
+  const isDefaultApproach =
+    myApproach.trim() === profileData.myApproach.trim() ||
+    myApproach.trim().startsWith('Saya menggabungkan');
+
+  const displayedWhoAmI = lang === 'en' && isDefaultWhoAmI ? WHO_AM_I_EN : whoAmI;
+  const displayedApproach = lang === 'en' && isDefaultApproach ? MY_APPROACH_EN : myApproach;
 
   const topWatermark = `Hello I'm ${profileData.brandName} `;
   const bottomWatermark = 'NOC Engineer & Web Developer ';

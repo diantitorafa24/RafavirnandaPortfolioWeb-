@@ -86,18 +86,24 @@ const CERTIFICATES_EN: Record<string, Partial<CertificateItem>> = {
 
 export function localizeExperience(item: ExperienceItem, lang: 'id' | 'en'): ExperienceItem {
   if (lang !== 'en') return item;
-  const patch = EXPERIENCE_EN[item.id];
+  const patch =
+    EXPERIENCE_EN[item.id] ??
+    (item.replacedStaticId ? EXPERIENCE_EN[item.replacedStaticId] : undefined);
   return patch ? { ...item, ...patch } : item;
 }
 
 export function localizeProject(item: ProjectItem, lang: 'id' | 'en'): ProjectItem {
   if (lang !== 'en') return item;
-  const patch = PROJECTS_EN[item.id];
+  const patch =
+    PROJECTS_EN[item.id] ??
+    (item.replacedStaticId ? PROJECTS_EN[item.replacedStaticId] : undefined);
   return patch ? { ...item, ...patch } : item;
 }
 
 export function localizeCertificate(item: CertificateItem, lang: 'id' | 'en'): CertificateItem {
   if (lang !== 'en') return item;
-  const patch = CERTIFICATES_EN[item.id];
+  const patch =
+    CERTIFICATES_EN[item.id] ??
+    (item.replacedStaticId ? CERTIFICATES_EN[item.replacedStaticId] : undefined);
   return patch ? { ...item, ...patch } : item;
 }
