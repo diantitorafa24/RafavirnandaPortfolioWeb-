@@ -60,6 +60,21 @@ export async function signOutAdmin(): Promise<void> {
   await supabase.auth.signOut();
 }
 
+export function subscribeAdminAuth(
+  onSessionChange: (session: Session | null) => void
+): () => void {
+  if (!isSupabaseConfigured || !supabase) return () => {};
+  const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    if (nextSession && !isOwnerSession(nextSession)) {
+      void signOutAdmin();
+      onSessionChange(null);
+      return;
+    }
+    onSessionChange(nextSession);
+  });
+  return () => data.subscription.unsubscribe();
+}
+
 export async function uploadPortfolioMedia(file: File, folder = 'gallery'): Promise<string> {
   const client = requireAdminClient();
   const validation = validateAvatarFile(file);

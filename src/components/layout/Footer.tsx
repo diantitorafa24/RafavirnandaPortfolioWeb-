@@ -5,14 +5,14 @@ import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
 
 const NAV_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#certificates', label: 'Certificates' },
-  { href: '#service', label: 'Service' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#home', labelId: 'Beranda', labelEn: 'Home' },
+  { href: '#about', labelId: 'Tentang Saya', labelEn: 'About' },
+  { href: '#skills', labelId: 'Keahlian', labelEn: 'Skills' },
+  { href: '#experience', labelId: 'Pengalaman', labelEn: 'Experience' },
+  { href: '#projects', labelId: 'Portofolio', labelEn: 'Portfolio' },
+  { href: '#certificates', labelId: 'Sertifikasi', labelEn: 'Certificates' },
+  { href: '#service', labelId: 'Layanan', labelEn: 'Services' },
+  { href: '#contact', labelId: 'Kontak', labelEn: 'Contact' },
 ];
 
 /**
@@ -57,7 +57,7 @@ export function Footer() {
                     href={link.href}
                     className="text-sm text-text-secondary hover:text-text-primary transition-colors"
                   >
-                    {link.label}
+                    {t(link.labelId, link.labelEn)}
                   </a>
                 </li>
               ))}

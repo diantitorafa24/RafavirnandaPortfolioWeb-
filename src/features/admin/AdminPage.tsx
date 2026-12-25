@@ -15,8 +15,7 @@ import {
 } from 'lucide-react';
 import { ThemeBackground } from '@/components/layout/ThemeBackground';
 import { ToastNotification, type ToastState } from '@/components/ui/ToastNotification';
-import { getAdminSession, isOwnerSession, signOutAdmin } from '@/services/adminService';
-import { supabase } from '@/services/supabaseClient';
+import { getAdminSession, signOutAdmin, subscribeAdminAuth } from '@/services/adminService';
 import { AdminCertificatesTab } from './AdminCertificatesTab';
 import { AdminDashboardTab } from './AdminDashboardTab';
 import { AdminExperienceSkillsTab } from './AdminExperienceSkillsTab';
@@ -68,16 +67,7 @@ export function AdminPage({ onNavigateHome }: AdminPageProps) {
       setCheckingAuth(false);
     });
 
-    if (!supabase) return;
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (nextSession && !isOwnerSession(nextSession)) {
-        void signOutAdmin();
-        setSession(null);
-        return;
-      }
-      setSession(nextSession);
-    });
-    return () => data.subscription.unsubscribe();
+    return subscribeAdminAuth(setSession);
   }, []);
 
   const toggleTheme = () => {

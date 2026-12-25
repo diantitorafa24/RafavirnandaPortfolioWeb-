@@ -29,7 +29,13 @@ interface NavbarProps {
 export function Navbar({ onOpenTerminal }: NavbarProps) {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const { lang, toggleLang, t } = useLanguage();
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem('theme') !== 'light';
+    } catch {
+      return true;
+    }
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -38,6 +44,11 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage failures
     }
   }, [isDark]);
 
