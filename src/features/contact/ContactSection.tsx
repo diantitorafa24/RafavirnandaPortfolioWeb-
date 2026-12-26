@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, QrCode, Send } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { DigitalCardModal } from '@/components/ui/DigitalCardModal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { ToastNotification, type ToastState } from '@/components/ui/ToastNotification';
@@ -17,6 +18,7 @@ import { LocalTimeBadge } from './LocalTimeBadge';
 export function ContactSection() {
   const { t } = useLanguage();
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const handleNotify = useCallback((nextToast: ToastState) => {
     setToast(nextToast);
@@ -107,29 +109,49 @@ export function ContactSection() {
               ))}
             </div>
 
-            {/* Direct Email Card */}
-            <a
-              href={`mailto:${profileData.personalDetails.email}`}
-              className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <span className="w-11 h-11 rounded-xl bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
-                    {t('Email Langsung', 'Direct Email')}
-                  </p>
-                  <p className="text-sm font-bold text-[#0B1D39] dark:text-white truncate mt-0.5">
-                    {profileData.personalDetails.email}
-                  </p>
+            {/* Direct Email & Digital QR Card */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <a
+                href={`mailto:${profileData.personalDetails.email}`}
+                className="sm:col-span-8 group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="w-11 h-11 rounded-xl bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+                      {t('Email Langsung', 'Direct Email')}
+                    </p>
+                    <p className="text-sm font-bold text-[#0B1D39] dark:text-white truncate mt-0.5">
+                      {profileData.personalDetails.email}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F97316] shrink-0">
-                <span className="hidden sm:inline">{t('Kirim Email', 'Send Email')}</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-            </a>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#F97316] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setQrOpen(true)}
+                className="sm:col-span-4 group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between sm:justify-center gap-3 text-left sm:text-center"
+              >
+                <div className="flex items-center gap-3 sm:flex-col sm:gap-1.5">
+                  <span className="w-10 h-10 rounded-xl bg-[#0B1D39]/5 dark:bg-white/10 text-[#0B1D39] dark:text-white group-hover:text-[#F97316] flex items-center justify-center shrink-0 transition-colors">
+                    <QrCode className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold text-[#0B1D39] dark:text-white">
+                      {t('Kartu QR', 'QR Card')}
+                    </p>
+                    <p className="text-[10px] text-text-secondary sm:hidden">
+                      {t('Bagikan profil cepat', 'Quick profile share')}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#F97316] sm:hidden shrink-0" />
+              </button>
+            </div>
           </div>
         </motion.div>
 
@@ -161,6 +183,11 @@ export function ContactSection() {
         </div>
       </div>
 
+      <DigitalCardModal
+        isOpen={qrOpen}
+        onClose={() => setQrOpen(false)}
+        onCopySuccess={(msg) => setToast({ type: 'success', message: msg })}
+      />
       <ToastNotification toast={toast} onDismiss={handleDismiss} />
     </section>
   );

@@ -1,6 +1,8 @@
-import { ArrowUp } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUp, QrCode } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { DigitalCardModal } from '@/components/ui/DigitalCardModal';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
 
@@ -21,6 +23,7 @@ const NAV_LINKS = [
 export function Footer() {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
+  const [qrOpen, setQrOpen] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -91,16 +94,29 @@ export function Footer() {
             &copy; {currentYear} {profileData.fullName}. All rights reserved.
           </p>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
-          >
-            <span>{t('Kembali ke Atas', 'Back to Top')}</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setQrOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+            >
+              <QrCode className="w-3.5 h-3.5" />
+              <span>{t('Kartu QR', 'QR Card')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-text-primary border border-text-secondary/20 hover:border-text-primary hover:bg-thirdary transition-colors"
+            >
+              <span>{t('Kembali ke Atas', 'Back to Top')}</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
+
+      <DigitalCardModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
     </footer>
   );
 }
