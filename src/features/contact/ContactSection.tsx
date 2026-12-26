@@ -8,6 +8,7 @@ import { ToastNotification, type ToastState } from '@/components/ui/ToastNotific
 import { profileData } from '@/data/profileData';
 import { ContactForm } from './ContactForm';
 import { CommentSection } from './CommentSection';
+import { LocalTimeBadge } from './LocalTimeBadge';
 
 /**
  * Contact Me section: clean white/navy/orange layout featuring an interactive Bekasi map,
@@ -63,6 +64,9 @@ export function ContactSection() {
                   </p>
                   <p className="text-[11px] text-text-secondary">Indonesia</p>
                 </div>
+              </div>
+              <div className="absolute bottom-3.5 left-3.5 z-10">
+                <LocalTimeBadge />
               </div>
               <iframe
                 title="Lokasi Bekasi, Jawa Barat"
