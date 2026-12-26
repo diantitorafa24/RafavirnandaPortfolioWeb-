@@ -1,49 +1,26 @@
-import { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
+import { useJakartaClock } from '@/components/ui/LiveClockWidget';
 import { useLanguage } from '@/context/LanguageContext';
 
-interface JakartaClockState {
-  timeLabel: string;
-  isActiveHours: boolean;
-}
-
-function getJakartaClock(): JakartaClockState {
-  const now = new Date();
-  const timeLabel = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Jakarta',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(now);
-  const hour = Number(timeLabel.split(':')[0] || 0);
-  return {
-    timeLabel,
-    isActiveHours: hour >= 8 && hour < 22,
-  };
-}
-
 /**
- * Live Bekasi / Jakarta (WIB, UTC+7) clock & response availability badge.
+ * Live Bekasi / Jakarta (WIB, UTC+7) date, HH:MM:SS clock & response availability badge.
  */
 export function LocalTimeBadge() {
   const { t } = useLanguage();
-  const [clock, setClock] = useState<JakartaClockState>(() => getJakartaClock());
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setClock(getJakartaClock());
-    }, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
+  const clock = useJakartaClock();
 
   return (
-    <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-md pointer-events-none flex items-center gap-2.5">
+    <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-md pointer-events-none flex items-center gap-3">
       <span className="w-8 h-8 rounded-lg bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
         <Clock className="w-4 h-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-bold font-mono text-[#0B1D39] dark:text-white leading-tight">
-          {clock.timeLabel} WIB <span className="text-[10px] font-normal text-text-secondary">(UTC+7)</span>
+        <p className="text-[11px] font-medium text-text-secondary truncate">
+          {clock.dateLabel}
+        </p>
+        <p className="text-xs font-bold font-mono tabular-nums text-[#0B1D39] dark:text-white leading-tight mt-0.5">
+          {clock.timeLabel} WIB{' '}
+          <span className="text-[10px] font-normal text-text-secondary">(UTC+7)</span>
         </p>
         <p className="text-[11px] text-text-secondary flex items-center gap-1.5 mt-0.5">
           <span

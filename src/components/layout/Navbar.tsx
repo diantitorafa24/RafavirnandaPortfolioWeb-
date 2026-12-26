@@ -4,6 +4,7 @@ import { Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { LiveClockBar } from '@/components/ui/LiveClockWidget';
 import { cn } from '@/utils/cn';
 
 const NAV_ITEMS = [
@@ -54,6 +55,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 w-full bg-white/90 dark:bg-[#0b1120]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <LiveClockBar />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         <a href="#home" className="inline-flex items-center gap-2.5 shrink-0">
           <BrandLogo className="w-8 h-8 shrink-0" />
