@@ -12,6 +12,8 @@ import { KonamiToast } from '@/components/ui/KonamiToast';
 import { useKonamiMode } from '@/hooks/useKonamiMode';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { HeroSection } from '@/features/hero/HeroSection';
+import { KeyMetricsStrip } from '@/features/hero/KeyMetricsStrip';
+import { fieldProjectsData } from '@/data/fieldProjectsData';
 import { AboutSection } from '@/features/about/AboutSection';
 import { TechStackSection } from '@/features/techstack/TechStackSection';
 import { ExperienceSection } from '@/features/experience/ExperienceSection';
@@ -111,6 +113,12 @@ export function App() {
             cvUrl={cvUrl}
             projectsCount={projects.length}
             skillsCount={skills.length}
+          />
+          <KeyMetricsStrip
+            totalProjectsCount={projects.length + fieldProjectsData.length}
+            skillsCount={skills.length}
+            certificatesCount={certificates.length}
+            experiencesCount={experiences.length}
           />
           <SectionDivider />
           <AboutSection
