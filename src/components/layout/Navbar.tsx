@@ -110,7 +110,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
             'pointer-events-auto overflow-hidden border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500',
             isIsland
               ? 'bg-white/85 dark:bg-[#0b1120]/85 border-slate-200/90 dark:border-slate-700/80 shadow-[0_14px_38px_-10px_rgba(11,29,57,0.22)] dark:shadow-[0_16px_42px_-10px_rgba(0,0,0,0.7)]'
-              : 'bg-white/95 dark:bg-[#0b1120]/95 border-x-0 border-t-0 border-b-slate-200/80 dark:border-b-slate-800/80 shadow-none'
+              : 'bg-white/95 dark:bg-[#0b1120]/95 border-slate-200/80 dark:border-slate-700/80 border-x-0 border-t-0 shadow-none'
           )}
         >
           {/* Real-time clock telemetry bar smoothly collapses in Dynamic Island mode */}
