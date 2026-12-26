@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -24,13 +31,21 @@ interface NavbarProps {
   onOpenTerminal?: () => void;
 }
 
+function getTargetIslandWidth(viewportWidth: number): number {
+  if (viewportWidth < 640) return Math.max(280, viewportWidth - 24);
+  if (viewportWidth < 1024) return Math.min(viewportWidth - 32, 680);
+  return Math.min(viewportWidth - 32, 1080);
+}
+
 /**
- * Navigation bar that starts full-width at top and morphs into a floating
- * Dynamic Island capsule once the user scrolls past the Hero section.
+ * Navigation bar that smoothly morphs in sync with scroll tempo from a full-width
+ * top header into a centered floating Dynamic Island capsule once past the Hero.
  */
 export function Navbar({ onOpenTerminal }: NavbarProps) {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const { lang, toggleLang, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
+
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('theme') !== 'light';
@@ -38,6 +53,10 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
       return true;
     }
   });
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
+  );
+  const [morphRange, setMorphRange] = useState<[number, number]>([60, 480]);
   const [isIsland, setIsIsland] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -56,24 +75,44 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
   }, [isDark]);
 
   useEffect(() => {
-    const checkScroll = () => {
+    const updateMetrics = () => {
+      setViewportWidth(window.innerWidth);
       const heroEl = document.getElementById('home');
       if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        setIsIsland(window.scrollY > 80 && rect.bottom <= 140);
-      } else {
-        setIsIsland(window.scrollY > 360);
+        const end = Math.max(280, heroEl.offsetTop + heroEl.offsetHeight - 130);
+        const start = Math.max(40, Math.round(end * 0.18));
+        setMorphRange([start, end]);
       }
     };
 
-    checkScroll();
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-    };
+    updateMetrics();
+    window.addEventListener('resize', updateMetrics, { passive: true });
+    return () => window.removeEventListener('resize', updateMetrics);
   }, []);
+
+  const { scrollY } = useScroll();
+  const rawProgress = useTransform(scrollY, morphRange, [0, 1], { clamp: true });
+  const springProgress = useSpring(rawProgress, {
+    stiffness: prefersReducedMotion ? 500 : 80,
+    damping: prefersReducedMotion ? 50 : 22,
+    mass: 1.05,
+  });
+
+  useEffect(() => {
+    return springProgress.on('change', (v) => {
+      setIsIsland(v > 0.55);
+    });
+  }, [springProgress]);
+
+  const targetIslandWidth = getTargetIslandWidth(viewportWidth);
+  const barWidth = useTransform(springProgress, [0, 1], [viewportWidth, targetIslandWidth]);
+  const barMarginTop = useTransform(springProgress, [0, 1], [0, 14]);
+  const barRadius = useTransform(springProgress, [0, 1], [0, 36]);
+  const clockHeight = useTransform(springProgress, [0, 0.55], [29, 0]);
+  const clockOpacity = useTransform(springProgress, [0, 0.45], [1, 0]);
+  const subtitleHeight = useTransform(springProgress, [0, 0.55], [14, 0]);
+  const subtitleOpacity = useTransform(springProgress, [0, 0.45], [1, 0]);
+  const navHeight = useTransform(springProgress, [0, 1], [64, 56]);
 
   return (
     <>
@@ -81,34 +120,34 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
       <div aria-hidden="true" className="h-[94px] w-full shrink-0" />
 
       <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex flex-col items-center">
-        <div
-          className={cn(
-            'pointer-events-auto w-full border backdrop-blur-xl motion-reduce:transition-none',
-            isIsland
-              ? 'mt-3 max-w-[calc(100%-1.5rem)] sm:max-w-[640px] lg:max-w-[1020px] rounded-full bg-white/80 dark:bg-[#0b1120]/80 border-slate-200/90 dark:border-slate-700/80 shadow-[0_14px_38px_-10px_rgba(11,29,57,0.22)] dark:shadow-[0_16px_42px_-10px_rgba(0,0,0,0.65)]'
-              : 'mt-0 max-w-full rounded-none bg-white/90 dark:bg-[#0b1120]/90 border-x-0 border-t-0 border-b-slate-200/80 dark:border-b-slate-800/80 shadow-none'
-          )}
+        <motion.div
           style={{
-            transition:
-              'max-width 520ms cubic-bezier(0.34, 1.35, 0.64, 1), margin-top 520ms cubic-bezier(0.34, 1.35, 0.64, 1), border-radius 520ms cubic-bezier(0.34, 1.35, 0.64, 1), background-color 450ms ease, border-color 450ms ease, box-shadow 500ms ease',
+            width: barWidth,
+            marginTop: barMarginTop,
+            borderRadius: barRadius,
           }}
+          className={cn(
+            'pointer-events-auto overflow-hidden border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500',
+            isIsland
+              ? 'bg-white/80 dark:bg-[#0b1120]/82 border-slate-200/90 dark:border-slate-700/80 shadow-[0_14px_38px_-10px_rgba(11,29,57,0.22)] dark:shadow-[0_16px_42px_-10px_rgba(0,0,0,0.68)]'
+              : 'bg-white/90 dark:bg-[#0b1120]/90 border-x-0 border-t-0 border-b-slate-200/80 dark:border-b-slate-800/80 shadow-none'
+          )}
         >
-          {/* Real-time clock telemetry bar smoothly collapses in Dynamic Island mode */}
-          <div
-            className={cn(
-              'overflow-hidden transition-all duration-500 ease-out motion-reduce:transition-none',
-              isIsland ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-12 opacity-100'
-            )}
+          {/* Real-time clock telemetry bar smoothly collapses in sync with scroll */}
+          <motion.div
+            style={{ height: clockHeight, opacity: clockOpacity }}
+            className="overflow-hidden"
           >
             <LiveClockBar />
-          </div>
+          </motion.div>
 
-          <div
+          <motion.div
+            style={{ height: navHeight }}
             className={cn(
-              'mx-auto flex items-center justify-between transition-all duration-500 ease-out motion-reduce:transition-none',
+              'mx-auto flex items-center justify-between transition-[padding] duration-500',
               isIsland
-                ? 'h-14 px-4 sm:px-5 gap-3'
-                : 'max-w-7xl h-16 px-4 sm:px-6 lg:px-10 gap-4'
+                ? 'px-5 sm:px-6 gap-3'
+                : 'max-w-7xl px-4 sm:px-6 lg:px-10 gap-4'
             )}
           >
             <a href="#home" className="inline-flex items-center gap-2.5 shrink-0">
@@ -119,17 +158,15 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 )}
               />
               <div className="leading-tight">
-                <span className="block text-sm font-extrabold tracking-tight text-[#0B1D39] dark:text-white">
+                <span className="block text-sm font-extrabold tracking-tight text-[#0B1D39] dark:text-white whitespace-nowrap">
                   rafavirnanda.my.id
                 </span>
-                <span
-                  className={cn(
-                    'block text-[10px] font-medium text-slate-500 dark:text-slate-400 overflow-hidden transition-all duration-400',
-                    isIsland ? 'max-h-0 opacity-0' : 'max-h-4 opacity-100'
-                  )}
+                <motion.span
+                  style={{ height: subtitleHeight, opacity: subtitleOpacity }}
+                  className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 overflow-hidden whitespace-nowrap"
                 >
                   NOC Engineer &amp; Web Developer
-                </span>
+                </motion.span>
               </div>
             </a>
 
@@ -138,7 +175,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
               aria-label="Navigasi utama"
               className={cn(
                 'hidden lg:flex items-center transition-all duration-500',
-                isIsland ? 'gap-3.5 xl:gap-4' : 'gap-5'
+                isIsland ? 'gap-3 xl:gap-4' : 'gap-5'
               )}
             >
               {NAV_ITEMS.map((item) => {
@@ -170,7 +207,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                   aria-label={t('Buka Console Terminal (Ctrl+K)', 'Open Console Terminal (Ctrl+K)')}
                   title="Terminal (Ctrl+K)"
                   className={cn(
-                    'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-[#0B1D39] dark:hover:border-white transition-all duration-300',
+                    'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-[#0B1D39] dark:hover:border-white transition-all duration-300 shrink-0',
                     isIsland ? 'rounded-full' : 'rounded-lg'
                   )}
                 >
@@ -183,7 +220,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 onClick={toggleLang}
                 aria-label={t('Ganti bahasa ke English', 'Switch language to Indonesian')}
                 className={cn(
-                  'px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-200 hover:border-[#0B1D39] dark:hover:border-white transition-all duration-300',
+                  'px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-bold uppercase text-slate-700 dark:text-slate-200 hover:border-[#0B1D39] dark:hover:border-white transition-all duration-300 shrink-0',
                   isIsland ? 'rounded-full' : 'rounded-lg'
                 )}
               >
@@ -199,7 +236,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                     : t('Aktifkan mode gelap', 'Enable dark mode')
                 }
                 className={cn(
-                  'p-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white transition-all duration-300',
+                  'p-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white transition-all duration-300 shrink-0',
                   isIsland ? 'rounded-full' : 'rounded-lg'
                 )}
               >
@@ -209,7 +246,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
               <a
                 href="#contact"
                 className={cn(
-                  'hidden md:inline-flex items-center bg-[#F97316] hover:bg-[#ea580c] text-white text-xs font-bold shadow-sm transition-all duration-300',
+                  'hidden md:inline-flex items-center bg-[#F97316] hover:bg-[#ea580c] text-white text-xs font-bold shadow-sm transition-all duration-300 whitespace-nowrap shrink-0',
                   isIsland ? 'px-3.5 py-1.5 rounded-full' : 'px-4 py-2 rounded-lg'
                 )}
               >
@@ -222,15 +259,15 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
                 aria-expanded={mobileOpen}
                 className={cn(
-                  'lg:hidden p-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-all duration-300',
+                  'lg:hidden p-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-all duration-300 shrink-0',
                   isIsland ? 'rounded-full' : 'rounded-lg'
                 )}
               >
                 {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Mobile & Tablet drawer */}
         <AnimatePresence>
@@ -240,11 +277,11 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
               initial={{ opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
               className={cn(
                 'pointer-events-auto lg:hidden w-full border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-xl px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-2 shadow-xl',
                 isIsland
-                  ? 'mt-2 max-w-[calc(100%-1.5rem)] sm:max-w-[640px] rounded-2xl'
+                  ? 'mt-2 max-w-[calc(100%-1.5rem)] sm:max-w-[680px] rounded-2xl'
                   : 'border-x-0 rounded-none'
               )}
             >
