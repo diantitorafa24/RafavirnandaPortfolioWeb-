@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -38,8 +31,8 @@ function getTargetIslandWidth(viewportWidth: number): number {
 }
 
 /**
- * Navigation bar that smoothly morphs in sync with scroll tempo from a full-width
- * top header into a centered floating Dynamic Island capsule once past the Hero.
+ * Navigation bar that starts full-width at top and smoothly morphs into a centered
+ * floating Dynamic Island capsule as soon as the user scrolls past the Hero section.
  */
 export function Navbar({ onOpenTerminal }: NavbarProps) {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
@@ -56,7 +49,6 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1280
   );
-  const [morphRange, setMorphRange] = useState<[number, number]>([60, 480]);
   const [isIsland, setIsIsland] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -75,44 +67,30 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
   }, [isDark]);
 
   useEffect(() => {
-    const updateMetrics = () => {
+    const updateState = () => {
       setViewportWidth(window.innerWidth);
       const heroEl = document.getElementById('home');
       if (heroEl) {
-        const end = Math.max(280, heroEl.offsetTop + heroEl.offsetHeight - 130);
-        const start = Math.max(40, Math.round(end * 0.18));
-        setMorphRange([start, end]);
+        const rect = heroEl.getBoundingClientRect();
+        setIsIsland(window.scrollY > 80 && rect.bottom <= 150);
+      } else {
+        setIsIsland(window.scrollY > 360);
       }
     };
 
-    updateMetrics();
-    window.addEventListener('resize', updateMetrics, { passive: true });
-    return () => window.removeEventListener('resize', updateMetrics);
+    updateState();
+    window.addEventListener('scroll', updateState, { passive: true });
+    window.addEventListener('resize', updateState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateState);
+      window.removeEventListener('resize', updateState);
+    };
   }, []);
 
-  const { scrollY } = useScroll();
-  const rawProgress = useTransform(scrollY, morphRange, [0, 1], { clamp: true });
-  const springProgress = useSpring(rawProgress, {
-    stiffness: prefersReducedMotion ? 500 : 80,
-    damping: prefersReducedMotion ? 50 : 22,
-    mass: 1.05,
-  });
-
-  useEffect(() => {
-    return springProgress.on('change', (v) => {
-      setIsIsland(v > 0.55);
-    });
-  }, [springProgress]);
-
   const targetIslandWidth = getTargetIslandWidth(viewportWidth);
-  const barWidth = useTransform(springProgress, [0, 1], [viewportWidth, targetIslandWidth]);
-  const barMarginTop = useTransform(springProgress, [0, 1], [0, 14]);
-  const barRadius = useTransform(springProgress, [0, 1], [0, 36]);
-  const clockHeight = useTransform(springProgress, [0, 0.55], [29, 0]);
-  const clockOpacity = useTransform(springProgress, [0, 0.45], [1, 0]);
-  const subtitleHeight = useTransform(springProgress, [0, 0.55], [14, 0]);
-  const subtitleOpacity = useTransform(springProgress, [0, 0.45], [1, 0]);
-  const navHeight = useTransform(springProgress, [0, 1], [64, 56]);
+  const morphTransition = prefersReducedMotion
+    ? { duration: 0.01 }
+    : { type: 'spring' as const, stiffness: 165, damping: 23, mass: 0.95 };
 
   return (
     <>
@@ -121,28 +99,37 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
 
       <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex flex-col items-center">
         <motion.div
-          style={{
-            width: barWidth,
-            marginTop: barMarginTop,
-            borderRadius: barRadius,
+          initial={false}
+          animate={{
+            width: isIsland ? targetIslandWidth : viewportWidth,
+            marginTop: isIsland ? 14 : 0,
+            borderRadius: isIsland ? 36 : 0,
           }}
+          transition={morphTransition}
           className={cn(
             'pointer-events-auto overflow-hidden border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500',
             isIsland
-              ? 'bg-white/80 dark:bg-[#0b1120]/82 border-slate-200/90 dark:border-slate-700/80 shadow-[0_14px_38px_-10px_rgba(11,29,57,0.22)] dark:shadow-[0_16px_42px_-10px_rgba(0,0,0,0.68)]'
-              : 'bg-white/90 dark:bg-[#0b1120]/90 border-x-0 border-t-0 border-b-slate-200/80 dark:border-b-slate-800/80 shadow-none'
+              ? 'bg-white/85 dark:bg-[#0b1120]/85 border-slate-200/90 dark:border-slate-700/80 shadow-[0_14px_38px_-10px_rgba(11,29,57,0.22)] dark:shadow-[0_16px_42px_-10px_rgba(0,0,0,0.7)]'
+              : 'bg-white/95 dark:bg-[#0b1120]/95 border-x-0 border-t-0 border-b-slate-200/80 dark:border-b-slate-800/80 shadow-none'
           )}
         >
-          {/* Real-time clock telemetry bar smoothly collapses in sync with scroll */}
+          {/* Real-time clock telemetry bar smoothly collapses in Dynamic Island mode */}
           <motion.div
-            style={{ height: clockHeight, opacity: clockOpacity }}
+            initial={false}
+            animate={{
+              height: isIsland ? 0 : 29,
+              opacity: isIsland ? 0 : 1,
+            }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
             <LiveClockBar />
           </motion.div>
 
           <motion.div
-            style={{ height: navHeight }}
+            initial={false}
+            animate={{ height: isIsland ? 56 : 64 }}
+            transition={morphTransition}
             className={cn(
               'mx-auto flex items-center justify-between transition-[padding] duration-500',
               isIsland
@@ -162,7 +149,12 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                   rafavirnanda.my.id
                 </span>
                 <motion.span
-                  style={{ height: subtitleHeight, opacity: subtitleOpacity }}
+                  initial={false}
+                  animate={{
+                    height: isIsland ? 0 : 14,
+                    opacity: isIsland ? 0 : 1,
+                  }}
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.35, ease: 'easeOut' }}
                   className="block text-[10px] font-medium text-slate-500 dark:text-slate-400 overflow-hidden whitespace-nowrap"
                 >
                   NOC Engineer &amp; Web Developer
