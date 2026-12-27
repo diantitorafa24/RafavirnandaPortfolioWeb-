@@ -5,6 +5,7 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 import { DigitalCardModal } from '@/components/ui/DigitalCardModal';
 import { SocialBrandIcon } from '@/components/ui/SocialBrandIcon';
 import { profileData } from '@/data/profileData';
+import { NocStatusPill } from './NocStatusPill';
 
 const NAV_LINKS = [
   { href: '#home', labelId: 'Beranda', labelEn: 'Home' },
@@ -89,10 +90,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-text-secondary/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-text-secondary text-center sm:text-left">
-            &copy; {currentYear} {profileData.fullName}. All rights reserved.
-          </p>
+        <div className="mt-10 pt-6 border-t border-text-secondary/10 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <p className="text-xs text-text-secondary text-center sm:text-left">
+              &copy; {currentYear} {profileData.fullName}. All rights reserved.
+            </p>
+            <NocStatusPill />
+          </div>
 
           <div className="flex items-center gap-2.5">
             <button
