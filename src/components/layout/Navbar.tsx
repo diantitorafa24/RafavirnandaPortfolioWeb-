@@ -25,9 +25,9 @@ interface NavbarProps {
 }
 
 function getTargetIslandWidth(viewportWidth: number): number {
-  if (viewportWidth < 640) return Math.max(280, viewportWidth - 24);
-  if (viewportWidth < 1024) return Math.min(viewportWidth - 32, 680);
-  return Math.min(viewportWidth - 32, 1080);
+  if (viewportWidth < 640) return Math.max(280, viewportWidth - 20);
+  if (viewportWidth < 1024) return Math.min(viewportWidth - 28, 720);
+  return Math.min(viewportWidth - 32, 1200);
 }
 
 /**
@@ -133,19 +133,19 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
             className={cn(
               'mx-auto flex items-center justify-between transition-[padding] duration-500',
               isIsland
-                ? 'px-5 sm:px-6 gap-3'
-                : 'max-w-7xl px-4 sm:px-6 lg:px-10 gap-4'
+                ? 'px-3.5 sm:px-5 gap-2 lg:gap-3'
+                : 'max-w-7xl px-4 sm:px-6 lg:px-10 gap-3 lg:gap-4'
             )}
           >
-            <a href="#home" className="inline-flex items-center gap-2.5 shrink-0">
+            <a href="#home" className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
               <BrandLogo
                 className={cn(
                   'shrink-0 transition-all duration-500',
                   isIsland ? 'w-7 h-7' : 'w-8 h-8'
                 )}
               />
-              <div className="leading-tight">
-                <span className="block text-sm font-extrabold tracking-tight text-[#0B1D39] dark:text-white whitespace-nowrap">
+              <div className="leading-tight min-w-0">
+                <span className="block text-xs sm:text-sm font-extrabold tracking-tight text-[#0B1D39] dark:text-white whitespace-nowrap truncate">
                   rafavirnanda.my.id
                 </span>
                 <motion.span
@@ -167,7 +167,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
               aria-label="Navigasi utama"
               className={cn(
                 'hidden lg:flex items-center transition-all duration-500',
-                isIsland ? 'gap-3 xl:gap-4' : 'gap-5'
+                isIsland ? 'gap-2.5 xl:gap-3.5' : 'gap-4 xl:gap-5'
               )}
             >
               {NAV_ITEMS.map((item) => {
@@ -179,7 +179,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       'transition-colors duration-200 whitespace-nowrap',
-                      isIsland ? 'text-xs' : 'text-xs xl:text-sm',
+                      isIsland ? 'text-[11px] xl:text-xs' : 'text-xs xl:text-sm',
                       isActive
                         ? 'text-[#F97316] font-bold'
                         : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white font-medium'
@@ -191,7 +191,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
               })}
             </nav>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               {onOpenTerminal && (
                 <button
                   type="button"
@@ -220,7 +220,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 )}
               >
                 <Coffee className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline text-[11px]">Support</span>
+                {!isIsland && <span className="hidden xl:inline text-[11px]">Support</span>}
               </a>
 
               <button
@@ -255,10 +255,10 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 href="#contact"
                 className={cn(
                   'hidden md:inline-flex items-center bg-[#F97316] hover:bg-[#ea580c] text-white text-xs font-bold shadow-sm transition-all duration-300 whitespace-nowrap shrink-0',
-                  isIsland ? 'px-3.5 py-1.5 rounded-full' : 'px-4 py-2 rounded-lg'
+                  isIsland ? 'px-3 py-1.5 rounded-full' : 'px-3.5 py-2 rounded-lg'
                 )}
               >
-                {t('Hubungi Saya', 'Hire Me')}
+                {t('Hubungi', 'Hire Me')}
               </a>
 
               <button
