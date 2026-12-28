@@ -20,6 +20,7 @@ import { ExperienceSection } from '@/features/experience/ExperienceSection';
 import { ProjectsSection } from '@/features/portfolio/ProjectsSection';
 import { CertificatesSection } from '@/features/certificates/CertificatesSection';
 import { ServicesSection } from '@/features/services/ServicesSection';
+import { SupportSection } from '@/features/support/SupportSection';
 import { ContactSection } from '@/features/contact/ContactSection';
 import { usePortfolioContent } from '@/hooks/usePortfolioContent';
 import { trackPageVisit } from '@/services/visitService';
@@ -137,6 +138,8 @@ export function App() {
           <CertificatesSection certificates={certificates} />
           <SectionDivider />
           <ServicesSection />
+          <SectionDivider />
+          <SupportSection />
           <SectionDivider />
           <ContactSection />
         </main>

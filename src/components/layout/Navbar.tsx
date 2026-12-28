@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, Moon, Sun, Terminal, X } from 'lucide-react';
+import { Coffee, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { id: 'contact', labelId: 'Kontak', labelEn: 'Contact' },
 ] as const;
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
+const SECTION_IDS: string[] = [...NAV_ITEMS.map((item) => item.id), 'support'];
 
 interface NavbarProps {
   onOpenTerminal?: () => void;
@@ -207,6 +207,22 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 </button>
               )}
 
+              <a
+                href="#support"
+                aria-label={t('Dukung Karya Saya (Support Me)', 'Support Me')}
+                title={t('Support Me (Saweria & QRIS)', 'Support Me (Saweria & QRIS)')}
+                className={cn(
+                  'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-bold transition-all duration-300 shrink-0',
+                  activeSection === 'support'
+                    ? 'border-[#F97316] bg-[#F97316]/10 text-[#F97316]'
+                    : 'border-slate-200 dark:border-slate-700 text-[#F97316] hover:border-[#F97316]',
+                  isIsland ? 'rounded-full' : 'rounded-lg'
+                )}
+              >
+                <Coffee className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline text-[11px]">Support</span>
+              </a>
+
               <button
                 type="button"
                 onClick={toggleLang}
@@ -295,6 +311,19 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                   </a>
                 );
               })}
+              <a
+                href="#support"
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  'col-span-2 sm:col-span-4 px-3 py-2 rounded-xl text-sm text-center font-bold transition-colors inline-flex items-center justify-center gap-2',
+                  activeSection === 'support'
+                    ? 'bg-[#F97316] text-white'
+                    : 'bg-[#F97316]/10 text-[#F97316] hover:bg-[#F97316]/20'
+                )}
+              >
+                <Coffee className="w-4 h-4" />
+                <span>{t('Support Me (Saweria & QRIS)', 'Support Me (Saweria & QRIS)')}</span>
+              </a>
             </motion.nav>
           )}
         </AnimatePresence>

@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: '#projects', labelId: 'Portofolio', labelEn: 'Portfolio' },
   { href: '#certificates', labelId: 'Sertifikasi', labelEn: 'Certificates' },
   { href: '#service', labelId: 'Layanan', labelEn: 'Services' },
+  { href: '#support', labelId: 'Support Me', labelEn: 'Support Me' },
   { href: '#contact', labelId: 'Kontak', labelEn: 'Contact' },
 ];
 

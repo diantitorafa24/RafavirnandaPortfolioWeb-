@@ -13,6 +13,7 @@ const RAIL_SECTIONS = [
   { id: 'projects', labelId: 'Proyek', labelEn: 'Projects' },
   { id: 'certificates', labelId: 'Sertifikat', labelEn: 'Certificates' },
   { id: 'service', labelId: 'Layanan', labelEn: 'Service' },
+  { id: 'support', labelId: 'Dukungan', labelEn: 'Support' },
   { id: 'contact', labelId: 'Kontak', labelEn: 'Contact' },
 ] as const;
 
