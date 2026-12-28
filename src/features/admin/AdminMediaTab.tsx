@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Copy, FileText, ImagePlus, RotateCcw, Save, Trash2, Upload } from 'lucide-react';
+import { ImageCropModal, type CropAspectPreset } from '@/components/ui/ImageCropModal';
 import { profileData } from '@/data/profileData';
 import {
   deletePortfolioMedia,
@@ -29,6 +30,11 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
   const [loadingGallery, setLoadingGallery] = useState(true);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
+  const [cropPending, setCropPending] = useState<{
+    file: File;
+    target: 'hero' | 'about' | 'gallery';
+    aspect: CropAspectPreset;
+  } | null>(null);
 
   const loadData = useCallback(async () => {
     setLoadingGallery(true);
@@ -57,25 +63,52 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
     void loadData();
   }, [loadData]);
 
-  const handleProfileUpload = async (
+  const handleProfileUpload = (
     e: ChangeEvent<HTMLInputElement>,
     target: 'hero' | 'about'
   ) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    setCropPending({
+      file,
+      target,
+      aspect: target === 'about' ? '4:5' : 'original',
+    });
+  };
 
+  const handleGalleryUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setCropPending({
+      file,
+      target: 'gallery',
+      aspect: '1:1',
+    });
+  };
+
+  const handleConfirmCrop = async (croppedFile: File) => {
+    if (!cropPending) return;
+    const { target } = cropPending;
+    setCropPending(null);
     setUploadingKey(target);
     try {
-      const publicUrl = await uploadPortfolioMedia(file, 'profile');
-      if (target === 'hero') {
-        await updateSiteSettings({ hero_avatar_url: publicUrl });
-        setHeroUrl(publicUrl);
-        onNotify('success', 'Foto Hero berhasil diperbarui!');
+      if (target === 'gallery') {
+        await uploadPortfolioMedia(croppedFile, 'gallery');
+        onNotify('success', 'Foto berhasil dipotong & ditambahkan ke galeri!');
+        await loadData();
       } else {
-        await updateSiteSettings({ about_avatar_url: publicUrl });
-        setAboutUrl(publicUrl);
-        onNotify('success', 'Foto About berhasil diperbarui!');
+        const publicUrl = await uploadPortfolioMedia(croppedFile, 'profile');
+        if (target === 'hero') {
+          await updateSiteSettings({ hero_avatar_url: publicUrl });
+          setHeroUrl(publicUrl);
+          onNotify('success', 'Foto Hero berhasil dipotong & diperbarui!');
+        } else {
+          await updateSiteSettings({ about_avatar_url: publicUrl });
+          setAboutUrl(publicUrl);
+          onNotify('success', 'Foto About berhasil dipotong & diperbarui!');
+        }
       }
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal mengunggah foto.');
@@ -137,23 +170,6 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal menyimpan profil.');
     } finally {
       setSavingProfile(false);
-    }
-  };
-
-  const handleGalleryUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
-    setUploadingKey('gallery');
-    try {
-      await uploadPortfolioMedia(file, 'gallery');
-      onNotify('success', 'Foto berhasil ditambahkan ke galeri!');
-      await loadData();
-    } catch (err) {
-      onNotify('error', err instanceof Error ? err.message : 'Gagal upload foto.');
-    } finally {
-      setUploadingKey(null);
     }
   };
 
@@ -377,6 +393,12 @@ export function AdminMediaTab({ onNotify }: AdminMediaTabProps) {
           </div>
         )}
       </div>
+      <ImageCropModal
+        file={cropPending?.file ?? null}
+        defaultAspect={cropPending?.aspect ?? 'original'}
+        onCancel={() => setCropPending(null)}
+        onConfirm={(cropped) => void handleConfirmCrop(cropped)}
+      />
     </div>
   );
 }

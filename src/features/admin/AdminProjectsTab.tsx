@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Pencil, Plus, Star, Trash2, Upload, X } from 'lucide-react';
+import { ImageCropModal } from '@/components/ui/ImageCropModal';
 import { projectsData } from '@/data/projectsData';
 import {
   createDynamicProject,
@@ -19,6 +20,7 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [cropFile, setCropFile] = useState<File | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingStaticId, setEditingStaticId] = useState<string | null>(null);
   const [editingFeatures, setEditingFeatures] = useState<string[]>([]);
@@ -82,15 +84,20 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
     setIsFeatured(Boolean(item.isFeatured));
   };
 
-  const handleThumbUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+  const handleThumbUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    setCropFile(file);
+  };
+
+  const handleConfirmCrop = async (croppedFile: File) => {
+    setCropFile(null);
     setUploading(true);
     try {
-      const url = await uploadPortfolioMedia(file, 'projects');
+      const url = await uploadPortfolioMedia(croppedFile, 'projects');
       setThumbnailUrl(url);
-      onNotify('success', 'Thumbnail proyek berhasil diunggah.');
+      onNotify('success', 'Thumbnail proyek berhasil dipotong & diunggah.');
     } catch (err) {
       onNotify('error', err instanceof Error ? err.message : 'Gagal upload thumbnail.');
     } finally {
@@ -282,25 +289,44 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
         />
 
         {!isFieldMode && (
-          <div className="flex items-center gap-2">
-            <input
-              type="url"
-              required
-              value={thumbnailUrl}
-              onChange={(e) => setThumbnailUrl(e.target.value)}
-              placeholder="URL Foto Thumbnail Karya"
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
-            />
-            <label className="cursor-pointer px-3.5 py-2.5 rounded-xl border border-text-secondary/25 text-xs font-bold text-text-primary hover:border-text-primary inline-flex items-center gap-1.5 shrink-0">
-              <Upload className="w-3.5 h-3.5" />
-              {uploading ? '...' : 'Upload'}
+          <div className="space-y-2.5">
+            {thumbnailUrl.trim() && (
+              <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 aspect-[16/10]">
+                <img
+                  src={thumbnailUrl}
+                  alt="Preview thumbnail karya"
+                  className="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setThumbnailUrl('')}
+                  aria-label="Hapus thumbnail"
+                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/70 text-white hover:bg-black/90 transition-colors"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+            <div className="flex items-center gap-2">
               <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={(e) => void handleThumbUpload(e)}
-                className="hidden"
+                type="url"
+                required
+                value={thumbnailUrl}
+                onChange={(e) => setThumbnailUrl(e.target.value)}
+                placeholder="URL Foto Thumbnail Karya"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#141418] border border-slate-300 dark:border-white/20 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-400 focus:outline-none focus:border-slate-900 dark:focus:border-white"
               />
-            </label>
+              <label className="cursor-pointer px-3.5 py-2.5 rounded-xl bg-[#F97316]/10 border border-[#F97316]/30 text-xs font-bold text-[#F97316] hover:bg-[#F97316] hover:text-white inline-flex items-center gap-1.5 shrink-0 transition-colors">
+                <Upload className="w-3.5 h-3.5" />
+                {uploading ? '...' : 'Pilih & Crop'}
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => handleThumbUpload(e)}
+                  className="hidden"
+                />
+              </label>
+            </div>
           </div>
         )}
 
@@ -446,6 +472,12 @@ export function AdminProjectsTab({ onNotify }: AdminProjectsTabProps) {
           </div>
         )}
       </div>
+      <ImageCropModal
+        file={cropFile}
+        defaultAspect="16:10"
+        onCancel={() => setCropFile(null)}
+        onConfirm={(cropped) => void handleConfirmCrop(cropped)}
+      />
     </div>
   );
 }
