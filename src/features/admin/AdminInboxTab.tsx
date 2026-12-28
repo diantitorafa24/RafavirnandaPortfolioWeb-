@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCheck, Mail, MessageSquare, Reply, Search, Trash2 } from 'lucide-react';
+import { CheckCheck, Mail, MessageSquare, RefreshCw, Reply, Search, Trash2 } from 'lucide-react';
 import {
   deleteContactMessage,
   deleteVisitorComment,
@@ -87,6 +87,22 @@ export function AdminInboxTab({ onNotify, onUnreadCountChange }: AdminInboxTabPr
     }
   };
 
+  const handleMarkAllRead = async () => {
+    const unread = messages.filter((m) => !m.is_read);
+    if (unread.length === 0) return;
+    try {
+      await Promise.all(unread.map((m) => markContactMessageRead(m.id, true)));
+      setMessages((prev) => {
+        const next = prev.map((m) => ({ ...m, is_read: true }));
+        syncUnread(next);
+        return next;
+      });
+      onNotify('success', `${unread.length} pesan ditandai sudah dibaca.`);
+    } catch (err) {
+      onNotify('error', err instanceof Error ? err.message : 'Gagal memperbarui status.');
+    }
+  };
+
   const handleDeleteMsg = async (id: string) => {
     try {
       await deleteContactMessage(id);
@@ -124,16 +140,34 @@ export function AdminInboxTab({ onNotify, onUnreadCountChange }: AdminInboxTabPr
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       <div className="glass-panel rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Mail className="w-5 h-5 text-text-primary" />
-            <h3 className="text-lg font-bold text-text-primary">Pesan Masuk ({messages.length})</h3>
+            <Mail className="w-5 h-5 text-[#F97316]" />
+            <h3 className="text-lg font-bold text-[#0B1D39] dark:text-white">
+              Pesan Masuk ({messages.length})
+            </h3>
           </div>
-          {unreadCount > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full bg-text-primary text-background text-[11px] font-bold">
-              {unreadCount} Baru
-            </span>
-          )}
+          <div className="flex items-center gap-2">
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                onClick={() => void handleMarkAllRead()}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F97316] text-white text-[11px] font-bold hover:bg-[#ea580c] transition-colors"
+                title="Tandai semua sudah dibaca"
+              >
+                <CheckCheck className="w-3.5 h-3.5" />
+                <span>{unreadCount} Baru • Tandai Dibaca</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => void loadAll()}
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-text-secondary hover:text-[#F97316] transition-colors"
+              title="Muat ulang"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2">
