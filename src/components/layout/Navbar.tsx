@@ -27,7 +27,7 @@ interface NavbarProps {
 function getTargetIslandWidth(viewportWidth: number): number {
   if (viewportWidth < 640) return Math.max(280, viewportWidth - 20);
   if (viewportWidth < 1024) return Math.min(viewportWidth - 28, 720);
-  return Math.min(viewportWidth - 32, 1200);
+  return Math.min(viewportWidth - 32, 1140);
 }
 
 /**
@@ -90,7 +90,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
   const targetIslandWidth = getTargetIslandWidth(viewportWidth);
   const morphTransition = prefersReducedMotion
     ? { duration: 0.01 }
-    : { type: 'spring' as const, stiffness: 165, damping: 23, mass: 0.95 };
+    : { duration: 0.52, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
     <>
@@ -130,12 +130,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
             initial={false}
             animate={{ height: isIsland ? 56 : 64 }}
             transition={morphTransition}
-            className={cn(
-              'mx-auto flex items-center justify-between transition-[padding] duration-500',
-              isIsland
-                ? 'px-3.5 sm:px-5 gap-2 lg:gap-3'
-                : 'max-w-7xl px-4 sm:px-6 lg:px-10 gap-3 lg:gap-4'
-            )}
+            className="w-full max-w-[1140px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 lg:gap-3"
           >
             <a href="#home" className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
               <BrandLogo
@@ -165,10 +160,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
             {/* Desktop navigation */}
             <nav
               aria-label="Navigasi utama"
-              className={cn(
-                'hidden lg:flex items-center transition-all duration-500',
-                isIsland ? 'gap-2.5 xl:gap-3.5' : 'gap-4 xl:gap-5'
-              )}
+              className="hidden lg:flex items-center gap-3 xl:gap-4"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -178,8 +170,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                     href={`#${item.id}`}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'transition-colors duration-200 whitespace-nowrap',
-                      isIsland ? 'text-[11px] xl:text-xs' : 'text-xs xl:text-sm',
+                      'text-xs xl:text-[13px] transition-colors duration-200 whitespace-nowrap',
                       isActive
                         ? 'text-[#F97316] font-bold'
                         : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1D39] dark:hover:text-white font-medium'
@@ -212,7 +203,7 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 aria-label={t('Dukung Karya Saya (Support Me)', 'Support Me')}
                 title={t('Support Me (Saweria & QRIS)', 'Support Me (Saweria & QRIS)')}
                 className={cn(
-                  'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-bold transition-all duration-300 shrink-0',
+                  'hidden sm:inline-flex items-center justify-center p-2 border text-xs font-bold transition-all duration-300 shrink-0',
                   activeSection === 'support'
                     ? 'border-[#F97316] bg-[#F97316]/10 text-[#F97316]'
                     : 'border-slate-200 dark:border-slate-700 text-[#F97316] hover:border-[#F97316]',
@@ -220,7 +211,6 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
                 )}
               >
                 <Coffee className="w-3.5 h-3.5" />
-                {!isIsland && <span className="hidden xl:inline text-[11px]">Support</span>}
               </a>
 
               <button
