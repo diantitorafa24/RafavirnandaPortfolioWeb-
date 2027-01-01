@@ -10,6 +10,17 @@ interface ContactFormErrors {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const COOLDOWN_MS = 30_000;
+const COOLDOWN_KEY = 'rv_contact_cooldown';
+
+function getRemainingCooldownSec(): number {
+  try {
+    const last = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+    const diff = COOLDOWN_MS - (Date.now() - last);
+    return diff > 0 ? Math.ceil(diff / 1000) : 0;
+  } catch {
+    return 0;
+  }
+}
 
 /**
  * Manages contact form state, validation, anti-spam cooldown, and submission.
@@ -47,10 +58,11 @@ export function useContactForm(onNotify: (toast: ToastState) => void) {
     async (event: React.FormEvent) => {
       event.preventDefault();
 
-      if (Date.now() - lastSubmittedAtRef.current < COOLDOWN_MS) {
+      const remainingSec = getRemainingCooldownSec();
+      if (Date.now() - lastSubmittedAtRef.current < COOLDOWN_MS || remainingSec > 0) {
         onNotify({
           type: 'error',
-          message: 'Mohon tunggu sebentar sebelum mengirim pesan lagi.',
+          message: `Mohon tunggu ${Math.max(1, remainingSec)} detik sebelum mengirim pesan lagi.`,
         });
         return;
       }
@@ -65,7 +77,13 @@ export function useContactForm(onNotify: (toast: ToastState) => void) {
           message,
           honeypot,
         });
-        lastSubmittedAtRef.current = Date.now();
+        const now = Date.now();
+        lastSubmittedAtRef.current = now;
+        try {
+          sessionStorage.setItem(COOLDOWN_KEY, String(now));
+        } catch {
+          // Ignore storage failures
+        }
         setSenderName('');
         setSenderEmail('');
         setMessage('');

@@ -4,6 +4,18 @@ import { isSupabaseConfigured } from '@/services/supabaseClient';
 import type { CreateCommentPayload, VisitorComment } from '@/types/comment.types';
 
 const PAGE_SIZE = 10;
+const COMMENT_COOLDOWN_MS = 30_000;
+const COMMENT_COOLDOWN_KEY = 'rv_comment_cooldown';
+
+function getRemainingCommentCooldownSec(): number {
+  try {
+    const last = Number(sessionStorage.getItem(COMMENT_COOLDOWN_KEY) || 0);
+    const diff = COMMENT_COOLDOWN_MS - (Date.now() - last);
+    return diff > 0 ? Math.ceil(diff / 1000) : 0;
+  } catch {
+    return 0;
+  }
+}
 
 interface UseCommentsResult {
   comments: VisitorComment[];
@@ -78,9 +90,19 @@ export function useComments(): UseCommentsResult {
   }, [hasMore, isLoadingMore, page]);
 
   const submitComment = useCallback(async (payload: CreateCommentPayload) => {
+    const remaining = getRemainingCommentCooldownSec();
+    if (remaining > 0) {
+      throw new Error(`Mohon tunggu ${remaining} detik sebelum mengirim komentar lagi.`);
+    }
+
     setIsSubmitting(true);
     try {
       const created = await createComment(payload);
+      try {
+        sessionStorage.setItem(COMMENT_COOLDOWN_KEY, String(Date.now()));
+      } catch {
+        // Ignore storage failures
+      }
       setComments((prev) => [created, ...prev]);
       setTotalCount((prev) => prev + 1);
     } finally {
