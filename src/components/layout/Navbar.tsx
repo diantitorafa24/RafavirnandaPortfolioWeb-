@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Coffee, Menu, Moon, Sun, X } from 'lucide-react';
+import { Coffee, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -20,6 +20,10 @@ const NAV_ITEMS = [
 
 const SECTION_IDS: string[] = [...NAV_ITEMS.map((item) => item.id), 'support'];
 
+interface NavbarProps {
+  onOpenCv?: () => void;
+}
+
 function getTargetIslandWidth(viewportWidth: number): number {
   if (viewportWidth < 640) return Math.max(280, viewportWidth - 20);
   if (viewportWidth < 1024) return Math.min(viewportWidth - 28, 720);
@@ -30,7 +34,7 @@ function getTargetIslandWidth(viewportWidth: number): number {
  * Navigation bar that starts full-width at top and smoothly morphs into a centered
  * floating Dynamic Island capsule as soon as the user scrolls past the Hero section.
  */
-export function Navbar() {
+export function Navbar({ onOpenCv }: NavbarProps) {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const { lang, toggleLang, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
@@ -179,6 +183,22 @@ export function Navbar() {
             </nav>
 
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              {onOpenCv && (
+                <button
+                  type="button"
+                  onClick={onOpenCv}
+                  aria-label={t('Lihat CV (Bahasa Indonesia)', 'View CV (English)')}
+                  title={t('Lihat CV', 'View CV')}
+                  className={cn(
+                    'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 hover:border-[#F97316] text-xs font-bold text-[#0B1D39] dark:text-white hover:text-[#F97316] transition-all duration-300 shrink-0',
+                    isIsland ? 'rounded-full' : 'rounded-lg'
+                  )}
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#F97316]" />
+                  <span>CV</span>
+                </button>
+              )}
+
               <a
                 href="#support"
                 aria-label={t('Dukung Karya Saya (Support Me)', 'Support Me')}
@@ -282,6 +302,20 @@ export function Navbar() {
                   </a>
                 );
               })}
+              {onOpenCv && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenCv();
+                  }}
+                  className="col-span-2 sm:col-span-4 px-3 py-2 rounded-xl text-sm text-center font-bold bg-[#0B1D39] dark:bg-white text-white dark:text-[#0B1D39] hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
+                >
+                  <FileText className="w-4 h-4 text-[#F97316]" />
+                  <span>{t('Lihat CV (Versi Indonesia)', 'View CV (English Version)')}</span>
+                </button>
+              )}
+
               <a
                 href="#support"
                 onClick={() => setMobileOpen(false)}

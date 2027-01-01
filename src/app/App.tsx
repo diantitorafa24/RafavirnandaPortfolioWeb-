@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { ScrollSectionRail } from '@/components/ui/ScrollSectionRail';
 import { SectionDivider } from '@/components/ui/SectionDivider';
+import { CvPreviewModal } from '@/components/ui/CvPreviewModal';
 import { KonamiToast } from '@/components/ui/KonamiToast';
 import { useKonamiMode } from '@/hooks/useKonamiMode';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -30,6 +31,7 @@ export function App() {
   const [isAdminRoute, setIsAdminRoute] = useState(
     () => window.location.pathname === '/admin'
   );
+  const [cvModalOpen, setCvModalOpen] = useState(false);
   const konamiActive = useKonamiMode();
   const {
     heroAvatarUrl,
@@ -88,7 +90,7 @@ export function App() {
         <ThemeBackground />
         <GrainOverlay />
         <Preloader />
-        <Navbar />
+        <Navbar onOpenCv={() => setCvModalOpen(true)} />
 
         <main className="relative z-10 flex-1">
           <HeroSection
@@ -129,6 +131,11 @@ export function App() {
         </main>
 
         <Footer />
+        <CvPreviewModal
+          isOpen={cvModalOpen}
+          onClose={() => setCvModalOpen(false)}
+          adminCvUrl={cvUrl}
+        />
         <KonamiToast active={konamiActive} />
       </div>
     </LanguageProvider>
