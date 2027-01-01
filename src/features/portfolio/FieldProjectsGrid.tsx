@@ -55,42 +55,46 @@ export function FieldProjectsGrid({ items }: FieldProjectsGridProps) {
               type="button"
               onClick={() => toggleExpand(item.id)}
               aria-expanded={isExpanded}
-              className="w-full text-left space-y-4 focus:outline-none"
+              className={`w-full text-left flex flex-col justify-between gap-4 focus:outline-none ${
+                !isExpanded ? 'min-h-[220px]' : ''
+              }`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
-                    isExpanded
-                      ? 'bg-[#F97316]/10 border-[#F97316]/40 text-[#F97316]'
-                      : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
-                  }`}
-                >
-                  <Server className="w-5 h-5" />
-                </span>
+              <div className="space-y-4 w-full">
+                <div className="flex items-start justify-between gap-3">
+                  <span
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
+                      isExpanded
+                        ? 'bg-[#F97316]/10 border-[#F97316]/40 text-[#F97316]'
+                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    <Server className="w-5 h-5" />
+                  </span>
 
-                <ChevronDown
-                  className={`w-4 h-4 text-text-secondary transition-transform duration-300 mt-1 ${
-                    isExpanded ? 'rotate-180 text-text-primary' : ''
-                  }`}
-                />
-              </div>
+                  <ChevronDown
+                    className={`w-4 h-4 text-text-secondary transition-transform duration-300 mt-1 ${
+                      isExpanded ? 'rotate-180 text-text-primary' : ''
+                    }`}
+                  />
+                </div>
 
-              <div className="space-y-1.5">
-                <h3 className="text-base font-bold text-text-primary leading-snug">
-                  {item.client}
-                </h3>
-                <p className="flex items-center gap-1.5 text-xs text-text-secondary">
-                  <MapPin className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{location}</span>
-                </p>
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-text-primary/90">
-                  <Briefcase className="w-3.5 h-3.5 shrink-0 text-text-secondary" />
-                  <span className="line-clamp-2">{scope}</span>
-                </p>
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-text-primary leading-snug">
+                    {item.client}
+                  </h3>
+                  <p className="flex items-center gap-1.5 text-xs text-text-secondary">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{location}</span>
+                  </p>
+                  <p className="flex items-start gap-1.5 text-xs font-semibold text-text-primary/90 min-h-[32px]">
+                    <Briefcase className="w-3.5 h-3.5 shrink-0 text-text-secondary mt-0.5" />
+                    <span className="line-clamp-2">{scope}</span>
+                  </p>
+                </div>
               </div>
 
               {!isExpanded && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap items-start content-start gap-1.5 min-h-[48px] w-full">
                   {visibleTech.map((tech) => (
                     <span
                       key={tech}
