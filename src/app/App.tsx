@@ -7,7 +7,6 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { ScrollSectionRail } from '@/components/ui/ScrollSectionRail';
 import { SectionDivider } from '@/components/ui/SectionDivider';
-import { CommandTerminalModal } from '@/components/ui/CommandTerminalModal';
 import { KonamiToast } from '@/components/ui/KonamiToast';
 import { useKonamiMode } from '@/hooks/useKonamiMode';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -31,7 +30,6 @@ export function App() {
   const [isAdminRoute, setIsAdminRoute] = useState(
     () => window.location.pathname === '/admin'
   );
-  const [terminalOpen, setTerminalOpen] = useState(false);
   const konamiActive = useKonamiMode();
   const {
     heroAvatarUrl,
@@ -58,20 +56,6 @@ export function App() {
     if (!isAdminRoute) {
       void trackPageVisit();
     }
-  }, [isAdminRoute]);
-
-  useEffect(() => {
-    if (isAdminRoute) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setTerminalOpen((prev) => !prev);
-      } else if (e.key === 'Escape') {
-        setTerminalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isAdminRoute]);
 
   const navigateTo = (path: '/' | '/admin') => {
@@ -104,7 +88,7 @@ export function App() {
         <ThemeBackground />
         <GrainOverlay />
         <Preloader />
-        <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
+        <Navbar />
 
         <main className="relative z-10 flex-1">
           <HeroSection
@@ -145,11 +129,6 @@ export function App() {
         </main>
 
         <Footer />
-        <CommandTerminalModal
-          isOpen={terminalOpen}
-          onClose={() => setTerminalOpen(false)}
-          cvUrl={cvUrl ?? undefined}
-        />
         <KonamiToast active={konamiActive} />
       </div>
     </LanguageProvider>

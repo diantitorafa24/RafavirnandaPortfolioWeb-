@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Coffee, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
+import { Coffee, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -20,10 +20,6 @@ const NAV_ITEMS = [
 
 const SECTION_IDS: string[] = [...NAV_ITEMS.map((item) => item.id), 'support'];
 
-interface NavbarProps {
-  onOpenTerminal?: () => void;
-}
-
 function getTargetIslandWidth(viewportWidth: number): number {
   if (viewportWidth < 640) return Math.max(280, viewportWidth - 20);
   if (viewportWidth < 1024) return Math.min(viewportWidth - 28, 720);
@@ -34,7 +30,7 @@ function getTargetIslandWidth(viewportWidth: number): number {
  * Navigation bar that starts full-width at top and smoothly morphs into a centered
  * floating Dynamic Island capsule as soon as the user scrolls past the Hero section.
  */
-export function Navbar({ onOpenTerminal }: NavbarProps) {
+export function Navbar() {
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const { lang, toggleLang, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
@@ -183,21 +179,6 @@ export function Navbar({ onOpenTerminal }: NavbarProps) {
             </nav>
 
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-              {onOpenTerminal && (
-                <button
-                  type="button"
-                  onClick={onOpenTerminal}
-                  aria-label={t('Buka Console Terminal (Ctrl+K)', 'Open Console Terminal (Ctrl+K)')}
-                  title="Terminal (Ctrl+K)"
-                  className={cn(
-                    'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-[#0B1D39] dark:hover:border-white transition-all duration-300 shrink-0',
-                    isIsland ? 'rounded-full' : 'rounded-lg'
-                  )}
-                >
-                  <Terminal className="w-3.5 h-3.5" />
-                </button>
-              )}
-
               <a
                 href="#support"
                 aria-label={t('Dukung Karya Saya (Support Me)', 'Support Me')}
