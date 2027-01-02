@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Mail, MapPin, QrCode, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, MapPin, QrCode, Send } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { DigitalCardModal } from '@/components/ui/DigitalCardModal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -19,6 +19,24 @@ export function ContactSection() {
   const { t } = useLanguage();
   const [toast, setToast] = useState<ToastState | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.personalDetails.email);
+      setCopiedEmail(true);
+      setToast({
+        type: 'success',
+        message: t('Alamat email berhasil disalin!', 'Email address copied!'),
+      });
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setToast({
+        type: 'error',
+        message: profileData.personalDetails.email,
+      });
+    }
+  }, [t]);
 
   const handleNotify = useCallback((nextToast: ToastState) => {
     setToast(nextToast);
@@ -111,11 +129,11 @@ export function ContactSection() {
 
             {/* Direct Email & Digital QR Card */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <a
-                href={`mailto:${profileData.personalDetails.email}`}
-                className="sm:col-span-8 group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
+              <div className="sm:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F97316]/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${profileData.personalDetails.email}`}
+                  className="group flex items-center gap-3.5 min-w-0 flex-1"
+                >
                   <span className="w-11 h-11 rounded-xl bg-[#F97316]/10 text-[#F97316] flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </span>
@@ -123,13 +141,39 @@ export function ContactSection() {
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
                       {t('Email Langsung', 'Direct Email')}
                     </p>
-                    <p className="text-sm font-bold text-[#0B1D39] dark:text-white truncate mt-0.5">
+                    <p className="text-sm font-bold text-[#0B1D39] dark:text-white group-hover:text-[#F97316] truncate mt-0.5 transition-colors">
                       {profileData.personalDetails.email}
                     </p>
                   </div>
+                </a>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyEmail()}
+                    aria-label={t('Salin alamat email', 'Copy email address')}
+                    title={t('Salin Email', 'Copy Email')}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-[#F97316] text-xs font-bold text-[#0B1D39] dark:text-white hover:text-[#F97316] transition-colors"
+                  >
+                    {copiedEmail ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span className="hidden xs:inline sm:inline">
+                      {copiedEmail ? t('Tersalin', 'Copied') : t('Salin', 'Copy')}
+                    </span>
+                  </button>
+                  <a
+                    href={`mailto:${profileData.personalDetails.email}`}
+                    aria-label={t('Buka aplikasi email', 'Open email app')}
+                    title={t('Kirim Email', 'Send Email')}
+                    className="p-2 rounded-xl text-slate-400 hover:text-[#F97316] transition-colors"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#F97316] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-              </a>
+              </div>
 
               <button
                 type="button"
