@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import { useMagnetic } from '@/hooks/useMagnetic';
 import { profileData } from '@/data/profileData';
@@ -33,20 +33,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   const { lang, t } = useLanguage();
 
-  /* Batch 3: subtle scroll parallax — portrait & floating cards drift up slower
-     than the page while the text column fades slightly. Disabled on reduced-motion. */
-  const { scrollY } = useScroll();
-  const prefersReducedMotion = useReducedMotion();
-  const portraitY = useTransform(scrollY, [0, 600], [0, -60]);
-  const portraitOpacity = useTransform(scrollY, [0, 550], [1, 0.25]);
-  const textY = useTransform(scrollY, [0, 600], [0, 40]);
-  const parallaxStyle = prefersReducedMotion
-    ? undefined
-    : { y: portraitY, opacity: portraitOpacity };
-  const textParallaxStyle = prefersReducedMotion ? undefined : { y: textY };
-
-
-  /* Batch 4: magnetic primary CTA + staggered word-reveal headline. */
+  /* Batch 4: magnetic primary CTA. */
   const magnet = useMagnetic(0.2);
 
   const isDefaultHeroBio =
@@ -84,7 +71,6 @@ export function HeroSection({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        style={textParallaxStyle}
       >
         <div className="flex flex-col gap-2">
           <HeroHeadline shortName={shortName} />
@@ -108,7 +94,6 @@ export function HeroSection({
         initial={{ opacity: 0, x: 32, scale: 0.97 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ duration: 0.55, ease: 'easeOut' }}
-        style={parallaxStyle}
         className="relative flex flex-col items-center justify-center mt-4 md:mt-0"
       >
         <HeroPortrait
